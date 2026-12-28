@@ -1,4 +1,4 @@
-/* SPDX-License-Identifier: LicenseRef-PeriR-NonCommercial-1.0 */
+/* SPDX-License-Identifier: LicenseRef-periR-NonCommercial-1.0 */
 /* libperir RF layer internals shared by perir_rf.c and perir_noos_platform.c. */
 #ifndef PERIR_RF_INTERNAL_H
 #define PERIR_RF_INTERNAL_H

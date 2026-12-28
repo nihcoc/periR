@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: LicenseRef-PeriR-NonCommercial-1.0
+// SPDX-License-Identifier: LicenseRef-periR-NonCommercial-1.0
 // Spectrum trace above a scrolling waterfall. New spectra are stored and drawn into the
 // waterfall QImage when they arrive; a 25 fps timer repaints, so the painter never waits on the
 // RX path and a burst of spectra costs one repaint.

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: LicenseRef-PeriR-NonCommercial-1.0
+// SPDX-License-Identifier: LicenseRef-periR-NonCommercial-1.0
 // libperir device layer: enumeration, open/close with the version check, capabilities,
 // ownership with the USB heartbeat, status (docs/host-api.md sections 3-5).
 #include <chrono>

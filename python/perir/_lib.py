@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: LicenseRef-PeriR-NonCommercial-1.0
+# SPDX-License-Identifier: LicenseRef-periR-NonCommercial-1.0
 """ctypes declarations of the libperir C ABI (host/library/include/perir.h).
 
 The shared library is looked up in this order: the PERIR_LIBRARY environment variable (a full

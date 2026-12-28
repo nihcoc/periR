@@ -1,4 +1,4 @@
-// PeriR - USB frame parser, host -> FPGA (Verilog-2001), sys_clk domain.
+// periR - USB frame parser, host -> FPGA (Verilog-2001), sys_clk domain.
 //
 // Frame format and resynchronisation: docs/data_formats.md section 3.1. All bytes read from
 // the FT245 go into a 4 KiB circular byte buffer. Pointers:

@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: LicenseRef-PeriR-NonCommercial-1.0
+# SPDX-License-Identifier: LicenseRef-periR-NonCommercial-1.0
 # Cross-compile libperir for 64-bit Windows on Linux with mingw-w64 (posix thread model,
 # needed for std::thread/std::mutex). Ubuntu: apt install g++-mingw-w64-x86-64-posix
 #   cmake -S host/library -B build/host-win -DCMAKE_TOOLCHAIN_FILE=host/library/cmake/mingw-w64-x86_64.cmake

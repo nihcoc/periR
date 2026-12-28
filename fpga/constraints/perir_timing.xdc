@@ -1,5 +1,5 @@
 ################################################################################
-## PeriR timing constraints (Phase 2 contents).
+## periR timing constraints (Phase 2 contents).
 ##
 ## Clocks (docs/architecture.md section 4):
 ##   FPGA_CLK  100 MHz oscillator -> MMCM -> sys_clk 100 MHz, dly_clk 200 MHz (generated)
@@ -7,7 +7,7 @@
 ##             122.88 MHz for 61.44 MS/s (ADI's FMCOMMS2 designs use 4 ns because 2R2T
 ##             doubles it). AD9364 input/output delays are not constrained: the ADI driver
 ##             tunes the interface at run time (ADI's own designs do the same).
-## The clock domains are asynchronous. Every crossing is a PeriR CDC primitive or an ADI
+## The clock domains are asynchronous. Every crossing is a periR CDC primitive or an ADI
 ## one (ADI's constraint files are read by build.tcl): synchroniser flops carry ASYNC_REG
 ## in the RTL; multi-bit crossings (Gray pointers, snapshot words) get a bus-skew limit,
 ## which still applies across asynchronous clock groups.

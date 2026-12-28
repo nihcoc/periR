@@ -1,4 +1,4 @@
-// PeriR - FPGA core below the pins (Verilog-2001).
+// periR - FPGA core below the pins (Verilog-2001).
 //
 // Contains the AD9364 interface (ADI axi_ad9361), the register fabric (perir_ctl_xbar +
 // perir_regs), the SPI bridge, the RX/TX sample paths and the PCIe branch FIFOs.

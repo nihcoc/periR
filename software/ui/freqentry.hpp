@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: LicenseRef-PeriR-NonCommercial-1.0
+// SPDX-License-Identifier: LicenseRef-periR-NonCommercial-1.0
 // Frequency entry for the touch screen: a large read-out that opens an on-screen keypad when
 // tapped, and the keypad dialog itself (digits, decimal point, backspace, unit keys commit).
 #ifndef PERIR_UI_FREQENTRY_HPP

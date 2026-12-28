@@ -1,4 +1,4 @@
-// PeriR - USB RX block builder (Verilog-2001), sys_clk domain.
+// periR - USB RX block builder (Verilog-2001), sys_clk domain.
 //
 // Reads 33-bit words from the RX USB branch FIFO (FWFT; samples after the CIC decimator, gap
 // and end markers from perir_gap_writer) and builds the payload of RX_DATA frames: the 32-byte

@@ -1,5 +1,5 @@
-// SPDX-License-Identifier: LicenseRef-PeriR-NonCommercial-1.0
-// Builds without the PCIe transport (Windows): the PeriR PCIe link exists only on the CM4.
+// SPDX-License-Identifier: LicenseRef-periR-NonCommercial-1.0
+// Builds without the PCIe transport (Windows): the periR PCIe link exists only on the CM4.
 #include "backend.h"
 
 namespace perir {

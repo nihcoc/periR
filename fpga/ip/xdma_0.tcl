@@ -1,5 +1,5 @@
 ################################################################################
-## PeriR - AMD DMA/Bridge Subsystem for PCIe (XDMA 4.1, PG195) customisation.
+## periR - AMD DMA/Bridge Subsystem for PCIe (XDMA 4.1, PG195) customisation.
 ##
 ## Sourced by fpga/tcl/build.tcl (needs env.tcl and an in-memory project for $perir_part).
 ## perir_build_xdma <dir> creates module perir_xdma under <dir>, generates it and runs its
@@ -9,7 +9,7 @@
 ## xc7a50tcsg325-2 in the Phase 3 probe):
 ##   DMA mode, endpoint, Gen2 (5.0 GT/s) x1, 100 MHz reference clock, common clock
 ##   64-bit AXI4-Stream user interface at 125 MHz, 1 H2C + 1 C2H channel, no descriptor bypass
-##   AXI4-Lite master 128 KiB = the PeriR register window -> BAR0; DMA registers -> BAR1
+##   AXI4-Lite master 128 KiB = the periR register window -> BAR0; DMA registers -> BAR1
 ##   32-bit non-prefetchable BARs (BCM2711 root complex, Q39)
 ##   MSI-X (32-entry table in BAR1 at 0x8000) with MSI fallback; 1 user interrupt
 ##   PCI identity from fpga/tcl/perir_pcie_ids.tcl (generated from config/perir_registers.yaml)

@@ -1,5 +1,5 @@
 ################################################################################
-## PeriR - SPI flash image from the bitstream.
+## periR - SPI flash image from the bitstream.
 ##
 ## vivado -mode batch -nojournal -nolog -source fpga/tcl/write_cfgmem.tcl
 ## Flash IC1: Micron MT25QU128ABA8ESF-0SIT, 128 Mbit (16 MB), 1.8 V, wired x4 to the
@@ -27,5 +27,5 @@ if {[catch {
   puts stderr "ERROR: $err"
   exit 1
 }
-puts "PeriR: flash image written to $bin"
+puts "periR: flash image written to $bin"
 exit 0

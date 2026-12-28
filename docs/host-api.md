@@ -104,7 +104,7 @@ perir_status perir_get_status(perir_device *dev, perir_dev_status *out);
 ```
 
 Rules:
-- **RF API coverage check** (from FreeSRP's command set, `freesrp-gw/src/microblaze/src/ad9364cmds.c:11-39`, and `libfreesrp/include/freesrp.hpp:87-115`): RX/TX LO frequency, RX/TX sample rate, RX/TX RF bandwidth, TX attenuation, RX gain-control mode (manual, fast/slow/hybrid AGC per `ad9361.h:1351-1357`), RX gain, RX/TX FIR enable, datapath enable. PeriR covers all of these through the setters above (TX gain is expressed as attenuation internally), plus the reads. Loopback is not offered (no test features, AGENTS.md rule 10).
+- **RF API coverage check** (from FreeSRP's command set, `freesrp-gw/src/microblaze/src/ad9364cmds.c:11-39`, and `libfreesrp/include/freesrp.hpp:87-115`): RX/TX LO frequency, RX/TX sample rate, RX/TX RF bandwidth, TX attenuation, RX gain-control mode (manual, fast/slow/hybrid AGC per `ad9361.h:1351-1357`), RX gain, RX/TX FIR enable, datapath enable. periR covers all of these through the setters above (TX gain is expressed as attenuation internally), plus the reads. Loopback is not offered (no test features, AGENTS.md rule 10).
 - **One RF owner**: `rf` code inside the library is the only AD9364 configurator. It uses ADI's AD9361 driver *semantics* (initial parameters, rate/filter/bandwidth/gain/frequency sequences, calibration triggers) implemented over SPI transactions via `SPI_CMD`/`SPI_RSP` (`docs/architecture.md` section 7). The source of those semantics (ADI no-OS driver) is fetched and its licence reviewed in Phase 5 (OPEN question 40). No IIO, no device-tree node.
 - **Sample rate** is one device setting shared by RX and TX because the AD9364 has a single base rate pair; `d` selects the host-visible stream. For USB the library solves `rate = fs_rf / R` (decimation `R` from `USB_RX_DECIM`/`USB_TX_INTERP`, range 1 to `R_MAX`) and returns `PERIR_E_RANGE` if no integer pair exists (`docs/data_formats.md` section 4.1). `applied` returns the rate actually set.
 - **Range validation** uses the table in section 4; an unsupported frequency/rate/bandwidth/gain returns `PERIR_E_RANGE`. Setters that are valid but cannot apply during streaming (rate, bandwidth, USB format) return `PERIR_E_BUSY` while the matching stream is active, unless documented otherwise.
@@ -180,7 +180,7 @@ Every transport implements the same small vtable; the `rf` layer and the stream 
 | `caps` | `SYS.CAPS` + XDMA configuration | `SYS.CAPS` + `USB_*` limits |
 | `events` | `poll()` + `IRQ_STATUS` | `EVT` frames |
 
-Transport specifics: the Windows backend loads `ftd2xx.dll` at run time (no FTDI binary is redistributed) and uses D2XX with the Channel A in 245 FIFO mode (never a virtual COM port, never WinUSB through Zadig); the Linux USB backend uses libftdi1 (LGPL-2.1, owner decision 2026-11-08, H4; the kernel's `ftdi_sio` must be detached from channel A); the PCIe backend talks only to the PeriR kernel module.
+Transport specifics: the Windows backend loads `ftd2xx.dll` at run time (no FTDI binary is redistributed) and uses D2XX with the Channel A in 245 FIFO mode (never a virtual COM port, never WinUSB through Zadig); the Linux USB backend uses libftdi1 (LGPL-2.1, owner decision 2026-11-08, H4; the kernel's `ftdi_sio` must be detached from channel A); the PCIe backend talks only to the periR kernel module.
 
 ## 9. How SoapyPeriR and the Python binding map onto this API (Phase 1 design; as built in section 9.1)
 
@@ -194,14 +194,14 @@ Transport specifics: the Windows backend loads `ftd2xx.dll` at run time (no FTDI
 | `readStreamStatus` | `perir_stream_status` with overflow/underrun mapping to `SOAPY_SDR_OVERFLOW`/`UNDERFLOW` |
 | `getStreamMTU` | `caps.mtu_samples` |
 | direct buffer API | `acquire/release` (PCIe only) |
-| `getSettingInfo` / `writeSetting` / `readSetting` | PeriR-specific options: USB decimation/interpolation, USB format (`CS16`/`CS8`), RX gain-control mode, TX attenuation, read-only status counters (decided 2026-11-01: these replace a separate PC control GUI, `docs/architecture.md` section 9) |
+| `getSettingInfo` / `writeSetting` / `readSetting` | periR-specific options: USB decimation/interpolation, USB format (`CS16`/`CS8`), RX gain-control mode, TX attenuation, read-only status counters (decided 2026-11-01: these replace a separate PC control GUI, `docs/architecture.md` section 9) |
 
 Gaps and limits are reported honestly: `getFullDuplex` from `caps.full_duplex`; antenna names and gain element names come from the library (one RX and one TX path, no RF switch on the board). Python `perir` binds the same C ABI and exposes the same calls.
 
 ### 9.1 SoapyPeriR as built (Phase 6, `soapy/SoapyPeriR/SoapyPeriR.cpp`, SoapySDR 0.8)
 | Soapy call | Behaviour |
 |---|---|
-| `find` | `perir_enumerate`; filters `transport`, `serial`, `uri`; label `PeriR <description> [<uri>]` |
+| `find` | `perir_enumerate`; filters `transport`, `serial`, `uri`; label `periR <description> [<uri>]` |
 | `make` | `uri` (or `transport` + `serial`), `force=1` (PCIe force-acquire), `rf_init=0` to skip the AD9364 initialisation; opens, acquires and initialises; on USB sets 1 MS/s so a stream fits the FT245 budget (the AD9364 default 30.72 MS/s does not) |
 | channels, antennas | 1 RX (`RX1A`), 1 TX (`TX1A`); another antenna name is logged and ignored |
 | gains | RX element `PGA` 0 to 73, 71 or 62 dB step 1 (`perir_get_gain_range` at the current frequency; a larger request is limited with a warning), gain mode = slow-attack AGC or manual (an RX gain set while the AGC runs is logged and ignored); TX element `ATT` shown as gain 0-89.75 dB step 0.25 |
@@ -240,7 +240,7 @@ Thread safety: every stream has a mutex shared by `readStream`/`writeStream` and
 |---|---|
 | `host/library/include/perir.h` | the public C ABI (section 2-7 prototypes) |
 | `host/library/src/` | `device.cpp` (enumerate, open with the `ID`/`VERSION`/`PROTO` check, caps, ownership and the USB heartbeat thread, status), `rf.cpp` (range checks, USB rate solver), `stream.cpp` + `convert.cpp` (blocks, sample index, conversion), `backend.h` (the section 8 interface) |
-| `host/library/rf/` | RF layer: `perir_rf.c` (calls into `ad9361_api`), `perir_noos_platform.c` (no-OS SPI/GPIO/delay/AXI/alloc hooks), `perir_ad9364_init.c` (ADI's default parameters with the PeriR changes), `app_config.h` |
+| `host/library/rf/` | RF layer: `perir_rf.c` (calls into `ad9361_api`), `perir_noos_platform.c` (no-OS SPI/GPIO/delay/AXI/alloc hooks), `perir_ad9364_init.c` (ADI's default parameters with the periR changes), `app_config.h` |
 | `host/transport/usb_ftdi/` | `usb_proto.*` (frame codec and resynchronising parser), `usb_backend.cpp` (I/O thread, command channel, RX queue, TX frames), `linux/ftdi_io_libftdi.cpp`, `windows/ftdi_io_d2xx.cpp` |
 | `host/transport/pcie_linux/` | `pcie_backend.cpp` and `pcie_uapi.c` (the kernel ioctls in C: the uapi's `struct perir_status` and the `perir_status` typedef cannot share a C++ scope); `pcie_none.cpp` on Windows |
 | `third_party/adi-no-os/` | unmodified no-OS `2023_R2` files, `SOURCE.md` |
@@ -260,10 +260,10 @@ Thread safety: every stream has a mutex shared by `readStream`/`writeStream` and
 - **USB rate.** One host rate for both directions: `fs_rf / R` with `USB_RX_DECIM = USB_TX_INTERP = R`; the smallest `R` (1-256) for which `fs_rf` is a whole number of Hz in the AD9364 range is chosen; no solution gives `PERIR_E_RANGE`.
 - **USB format.** `USB_FORMAT` is shared by RX and TX: the first stream opened chooses it (CS8 if that stream is CS8), the second converts to it (CS16 to CS8 with the FPGA's round-half-even rule).
 - **USB transport.** Latency timer 2 ms; one outstanding command, 500 ms timeout, read-only commands retried once, a state-changing command never resent (a PING decides between `PERIR_E_TIMEOUT` and `PERIR_E_IO`, `data_formats.md` 3.7); the host keeps up to 512 received blocks and drops the oldest beyond that (seen as a sample-index gap). On Linux the USB VID/PID default to FTDI's `0403:6010`; `PERIR_USB_VID`/`PERIR_USB_PID` override them until the EEPROM is set (Q54). On Windows the FTDI D2XX driver decides which VID/PID it binds; libperir takes every FT2232H channel A it lists.
-- **Windows.** `ftd2xx.dll` is loaded with `LoadLibraryW` at run time from the FTDI driver installation; the D2XX declarations are PeriR's, written from the D2XX Programmer's Guide; channel A of serial `X` is opened as `XA`. `perir.dll` links the MinGW runtime statically and imports only `KERNEL32.dll` and `msvcrt.dll`.
-- **AD9364 parameters** (from ADI's `projects/ad9361/src/main.c`, changes marked in the file): `ID_AD9364`, 1R1T, `xo_disable_use_ext_refclk_enable = 1` (40 MHz TCXO Y6 drives XTALN, `hardware_facts.md`), `lvds_invert1/2_control` kept at ADI's 0xFF/0x0F, the UG-672 Table 24 recommended setting that turns the chip's default data inversion off (every PeriR LVDS pair is P to P against the AD9364 ball list, so no further inversion is needed; corrected in the Phase 7 audit, the Phase 5 build had 0x00). ADI's example FIR tables are not loaded.
+- **Windows.** `ftd2xx.dll` is loaded with `LoadLibraryW` at run time from the FTDI driver installation; the D2XX declarations are periR's, written from the D2XX Programmer's Guide; channel A of serial `X` is opened as `XA`. `perir.dll` links the MinGW runtime statically and imports only `KERNEL32.dll` and `msvcrt.dll`.
+- **AD9364 parameters** (from ADI's `projects/ad9361/src/main.c`, changes marked in the file): `ID_AD9364`, 1R1T, `xo_disable_use_ext_refclk_enable = 1` (40 MHz TCXO Y6 drives XTALN, `hardware_facts.md`), `lvds_invert1/2_control` kept at ADI's 0xFF/0x0F, the UG-672 Table 24 recommended setting that turns the chip's default data inversion off (every periR LVDS pair is P to P against the AD9364 ball list, so no further inversion is needed; corrected in the Phase 7 audit, the Phase 5 build had 0x00). ADI's example FIR tables are not loaded.
 - **Minimum base rate (review item).** Without the AD9364 FIR the lowest rate is `MIN_ADC_CLK / 12` = 2.0833 MS/s (no-OS `ad9361_calculate_rf_clock_chain`); lower PCIe rates need a x4 decimating FIR, which no-OS does not design (ADI's libad9361 does). `perir_get_caps` reports 2.0833 MS/s for PCIe; on USB the CIC reaches 2.0833 MS/s / 256.
-- **Digital interface tune (Q45).** `ad9361_conv.c` drives the TX side with the core's PN data source (`DAC data select 9`) and checks the RX PN monitors; it does not use the DDS. The TX channels' data source powers up as the DDS and `ad9361_init` leaves it there, so `perir_rf_open` then runs `axi_dac_init` and selects data source 2 (the PeriR TX stream), as ADI's example program does after `ad9361_init` (added in the Phase 7 audit).
+- **Digital interface tune (Q45).** `ad9361_conv.c` drives the TX side with the core's PN data source (`DAC data select 9`) and checks the RX PN monitors; it does not use the DDS. The TX channels' data source powers up as the DDS and `ad9361_init` leaves it there, so `perir_rf_open` then runs `axi_dac_init` and selects data source 2 (the periR TX stream), as ADI's example program does after `ad9361_init` (added in the Phase 7 audit).
 
 ### Review fixes (2026-11-08, before Phase 5 approval)
 - **TX stop cut off the burst.** Clearing `TX_EN` flushes the FPGA's TX FIFO, and the stop sent the `LAST` block and cleared `TX_EN` straight away, so the end of the burst was lost. `perir_stream_stop` now waits (up to 3 s) until `TX_BLOCKS + TX_BAD_BLOCK` show every block of the stream taken and `STRM_STATUS.TX_RUNNING` is 0, then clears `TX_EN`.
@@ -275,7 +275,7 @@ Thread safety: every stream has a mutex shared by `readStream`/`writeStream` and
 | Check | Result |
 |---|---|
 | `python3 scripts/gen_registers.py --check` | up to date (now including `python/perir/_regs.py`) |
-| Linux: `cmake -S host/library -B build/host && cmake --build build/host` (GCC 11.4, libftdi1 1.5) | `libperir.so.0.1.0`, `-Wall -Wextra -Werror`, 0 warnings in PeriR sources; only `perir_*` symbols exported |
+| Linux: `cmake -S host/library -B build/host && cmake --build build/host` (GCC 11.4, libftdi1 1.5) | `libperir.so.0.1.0`, `-Wall -Wextra -Werror`, 0 warnings in periR sources; only `perir_*` symbols exported |
 | Windows: same with `-DCMAKE_TOOLCHAIN_FILE=host/library/cmake/mingw-w64-x86_64.cmake` (MinGW-w64 GCC 10.3 posix) | `perir.dll`, 0 warnings; **Built (cross-compiled), Designed-for on Windows** (never run) |
 | `python3 -m compileall python/perir` (Python 3.10.12) | clean; `import perir` loads the built `libperir.so`; ctypes structure sizes equal the C sizes (328/136/104/24/48 bytes); `perir.enumerate()` returns no devices on this machine |
 | `make -C host/driver` | the kernel module still builds |

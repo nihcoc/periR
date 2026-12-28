@@ -117,7 +117,7 @@
       ]
     },
     "perir-main": {
-      "url": "https://github.com/nihcoc/PeriR",
+      "url": "https://github.com/nihcoc/periR",
       "ref": "main",
       "commit": "47f740affc5db430763bd8c1d8741165a873f805",
       "sparse": [],

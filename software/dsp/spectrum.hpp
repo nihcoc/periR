@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: LicenseRef-PeriR-NonCommercial-1.0
+// SPDX-License-Identifier: LicenseRef-periR-NonCommercial-1.0
 // Power spectrum for the display: Hann window, FFT, exponential averaging of power, dBFS
 // (a full-scale complex tone reads 0 dB), centred (DC in the middle) and reduced to a pixel width.
 #ifndef PERIR_DSP_SPECTRUM_HPP

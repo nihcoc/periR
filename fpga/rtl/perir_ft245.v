@@ -1,4 +1,4 @@
-// PeriR - FT2232HL channel A, FT245 asynchronous FIFO master (Verilog-2001), sys_clk domain.
+// periR - FT2232HL channel A, FT245 asynchronous FIFO master (Verilog-2001), sys_clk domain.
 //
 // Async 245 only (AGENTS.md: never the synchronous FIFO mode). The FPGA drives RD#, WR# and
 // SIWU#, watches RXF# and TXE#, and drives D[7:0] only during its own write cycles. The nets

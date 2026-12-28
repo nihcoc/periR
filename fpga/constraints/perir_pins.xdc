@@ -1,5 +1,5 @@
 ################################################################################
-## PeriR pin and configuration constraints - rev B board (Phase 2 contents).
+## periR pin and configuration constraints - rev B board (Phase 2 contents).
 ##
 ## Balls: docs/interface_map.md section 8 (checked against the pads of the rev B PCB, Q50)
 ## and sections 1-2 (unchanged rev A pins). Every ball was checked against

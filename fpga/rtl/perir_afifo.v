@@ -1,4 +1,4 @@
-// PeriR - asynchronous FIFO (Verilog-2001), Gray-coded pointers, first-word-fall-through.
+// periR - asynchronous FIFO (Verilog-2001), Gray-coded pointers, first-word-fall-through.
 //
 // Used for every multi-bit clock crossing of sample data (docs/architecture.md section 4).
 // Sample paths use WIDTH = 33: bit 32 is the tag (RX gap marker, TX end of burst).

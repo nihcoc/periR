@@ -1,4 +1,4 @@
-// PeriR - clock-domain-crossing helpers (Verilog-2001).
+// periR - clock-domain-crossing helpers (Verilog-2001).
 //
 // perir_sync        : two-flop synchroniser for single-bit level signals.
 // perir_pulse_sync  : single-cycle pulse from one domain to another (toggle based).
@@ -7,7 +7,7 @@
 // perir_rst_leaf    : registered copy of a perir_rst_sync output for one region of the chip.
 //
 // Cell names deliberately avoid the patterns used by ADI's generic constraint files
-// (*rst_sync*, *xfer*), so those constraints never attach to PeriR logic.
+// (*rst_sync*, *xfer*), so those constraints never attach to periR logic.
 // docs/fpga-design.md section 6, docs/architecture.md section 4 (CDC rules).
 
 `timescale 1ns/1ps

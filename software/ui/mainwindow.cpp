@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: LicenseRef-PeriR-NonCommercial-1.0
+// SPDX-License-Identifier: LicenseRef-periR-NonCommercial-1.0
 #include "mainwindow.hpp"
 
 #include "freqentry.hpp"
@@ -112,9 +112,9 @@ QPushButton#unitKey { background: #2f4a63; font-weight: bold; }
 } // namespace
 
 MainWindow::MainWindow(const QString &uri, QWidget *parent)
-    : QWidget(parent), uri_(uri), settings_(QStringLiteral("PeriR"), QStringLiteral("perir-ui"))
+    : QWidget(parent), uri_(uri), settings_(QStringLiteral("periR"), QStringLiteral("perir-ui"))
 {
-    setWindowTitle(QStringLiteral("PeriR"));
+    setWindowTitle(QStringLiteral("periR"));
     setStyleSheet(QString::fromLatin1(kStyle));
     main_ = new QBoxLayout(QBoxLayout::TopToBottom, this);
     main_->setContentsMargins(0, 0, 0, 0);

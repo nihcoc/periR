@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: LicenseRef-PeriR-NonCommercial-1.0
+# SPDX-License-Identifier: LicenseRef-periR-NonCommercial-1.0
 # Cross-compile libperir (and the perir tool) for the CM4 (64-bit Raspberry Pi OS) on an
 # x86_64 Ubuntu host. Ubuntu: apt install g++-aarch64-linux-gnu
 #   cmake -S host/library -B build/host-arm64 -DPERIR_WITH_USB=OFF \

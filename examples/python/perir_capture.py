@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-# SPDX-License-Identifier: LicenseRef-PeriR-NonCommercial-1.0
-"""Record N complex samples from a PeriR board with the `perir` ctypes binding (libperir directly).
+# SPDX-License-Identifier: LicenseRef-periR-NonCommercial-1.0
+"""Record N complex samples from a periR board with the `perir` ctypes binding (libperir directly).
 
 Same capture as examples/soapy/record.py without SoapySDR. The file holds raw interleaved I/Q in
 the stream format: CS16 (int16, full scale 32768) or CF32 (float32, full scale 1.0). Every read

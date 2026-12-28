@@ -1,4 +1,4 @@
-// PeriR - CIC gain constants (Verilog-2001), sys_clk domain.
+// periR - CIC gain constants (Verilog-2001), sys_clk domain.
 //
 // For the rate ratio R (USB_RX_DECIM or USB_TX_INTERP, 1 .. 256) computes the constants of
 // perir_cic_scale for the CIC gain P = R^N (N = 4 for the decimator, 3 for the interpolator):

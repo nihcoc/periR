@@ -1,4 +1,4 @@
-// PeriR - RX sample path (Verilog-2001), rf_clk domain.
+// periR - RX sample path (Verilog-2001), rf_clk domain.
 //
 // perir_gap_writer : the write port of one RX branch FIFO. A sample that finds the FIFO
 //                    full is dropped and counted; once space is free a gap marker (tag
@@ -18,7 +18,7 @@
 //                    the same way pcie_end does (Phase 4).
 //
 // ADI facts (docs/data_formats.md 1.1): in 1R1T one I/Q sample arrives on adc_*_i0/q0 every
-// second l_clk cycle; samples are 12-bit values sign-extended to 16 bits. PeriR shifts them
+// second l_clk cycle; samples are 12-bit values sign-extended to 16 bits. periR shifts them
 // left by 4 so RX and TX share the full scale 32768 (data_formats.md 1.2).
 
 `timescale 1ns/1ps

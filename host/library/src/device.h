@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: LicenseRef-PeriR-NonCommercial-1.0
+// SPDX-License-Identifier: LicenseRef-periR-NonCommercial-1.0
 // libperir internal device state shared by device.cpp, rf.cpp and stream.cpp.
 #ifndef PERIR_DEVICE_H
 #define PERIR_DEVICE_H

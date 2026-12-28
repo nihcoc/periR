@@ -1,12 +1,12 @@
 # FPGA design contract (Phase 1)
 
-Status: Phase 1 design contract, **implemented and Built** with Vivado 2023.2: AD9364 side in Phase 2 (section 9), PCIe/XDMA in Phase 3 (section 10), FT2232HL Async 245 bridge in Phase 4 (section 11); all three phases are owner-approved. Nothing has run on hardware, and the target is the rev B board (laid out, not made yet, Q50). Sections 2-8 are the Phase 1 plan; where the as-built design differs, sections 9-11 are authoritative. Labels: **FACT** (cited from a source file or document), **DESIGN** (PeriR decision), **OPEN**. The architecture rationale is in `docs/architecture.md`; registers in `docs/register_map.md`; formats in `docs/data_formats.md`; pins in `docs/interface_map.md`. Pin names and balls below are repeated from `interface_map.md` and are the only allowed source for `fpga/constraints/*.xdc` (no ball from any other board).
+Status: Phase 1 design contract, **implemented and Built** with Vivado 2023.2: AD9364 side in Phase 2 (section 9), PCIe/XDMA in Phase 3 (section 10), FT2232HL Async 245 bridge in Phase 4 (section 11); all three phases are owner-approved. Nothing has run on hardware, and the target is the rev B board (laid out, not made yet, Q50). Sections 2-8 are the Phase 1 plan; where the as-built design differs, sections 9-11 are authoritative. Labels: **FACT** (cited from a source file or document), **DESIGN** (periR decision), **OPEN**. The architecture rationale is in `docs/architecture.md`; registers in `docs/register_map.md`; formats in `docs/data_formats.md`; pins in `docs/interface_map.md`. Pin names and balls below are repeated from `interface_map.md` and are the only allowed source for `fpga/constraints/*.xdc` (no ball from any other board).
 
 ## 1. Language, tools, third-party content
 
 | Item | Rule |
 |---|---|
-| PeriR RTL | Verilog-2001 `.v`, no SystemVerilog, no VHDL (AGENTS.md; spec Section 15) |
+| periR RTL | Verilog-2001 `.v`, no SystemVerilog, no VHDL (AGENTS.md; spec Section 15) |
 | Tools | Vivado 2023.2 on Ubuntu 22.04 (owner), Tcl batch flow + XDC (Phase 2) |
 | ADI | `axi_ad9361` and its dependencies from `adi-hdl` tag `2023_R2_p1` (commit `d146370c10fd`); imported source kept identifiable with licence headers; dependency list in `docs/implementation_plan.md` section B.1 |
 | AMD | XDMA (PG195) generated IP with PCIE_2_1 + GTP; `MMCME2_BASE`, `BUFG`, `IBUFDS_GTE2`, `IBUFDS`/`IBUFGDS`, `IOBUF`, `IDELAYCTRL` instantiated as library primitives (UG953, present in `references/docs/`) |
@@ -32,7 +32,7 @@ I/O standards are DESIGN inferred from bank voltages (UG471: `LVDS_25` requires 
 
 ## 3. Module inventory (DESIGN)
 
-Each PeriR module is a single Verilog-2001 file `fpga/rtl/<name>.v`. "Clock" gives the domain of the module's ports.
+Each periR module is a single Verilog-2001 file `fpga/rtl/<name>.v`. "Clock" gives the domain of the module's ports.
 
 | Module | Clock(s) | Function | Key interfaces |
 |---|---|---|---|
@@ -43,7 +43,7 @@ Each PeriR module is a single Verilog-2001 file `fpga/rtl/<name>.v`. "Clock" giv
 | `perir_cic_dec` (planned as `perir_usb_decim`) | `rf_clk` | 4-stage CIC decimator by `R` (1-256) with gain normalisation (`perir_cic_scale`, constants from `perir_cic_gain`); CS8 conversion is done later in `perir_usb_rx_block` (sys_clk) | 32-bit sample/valid in and out, end marker |
 | `perir_tx_path` | `rf_clk` | answer `dac_valid_i0`, supply FIFO samples or zeros, underrun counting | `dac_data_i0/q0` out of this module's data path |
 | `perir_cic_int` (planned as `perir_usb_interp`) | `rf_clk` | 4-stage CIC interpolator by `R` for USB TX, after the TX USB FIFO; burst tail and tag | FWFT in and out |
-| `perir_afifo` | two clocks | asynchronous FIFO, 33 bits wide for sample paths (bit 32 = tag: gap marker on RX, end-of-burst on TX), parameterised depth (`docs/architecture.md` section 4.1), flags in both domains. PeriR Gray-pointer FIFO (F3 decided in Phase 2) | write/read ports, `full`/`empty`, level |
+| `perir_afifo` | two clocks | asynchronous FIFO, 33 bits wide for sample paths (bit 32 = tag: gap marker on RX, end-of-burst on TX), parameterised depth (`docs/architecture.md` section 4.1), flags in both domains. periR Gray-pointer FIFO (F3 decided in Phase 2) | write/read ports, `full`/`empty`, level |
 | `perir_rx_block` | `pcie_clk` | build 4096-byte blocks (32-byte header + 1016 samples) for XDMA C2H; owns `SEQ` and `SAMPLE_IDX` (advanced by samples and by gap-marker counts); sets `FIRST/LAST/DISCONT/PARTIAL` | AXI4-Stream master 64 bit |
 | `perir_tx_block` | `pcie_clk` | validate H2C blocks, strip header, forward samples with the end-of-burst tag on the last sample of a `LAST` block, count `TX_BAD_BLOCK`/`TX_SEQ_GAPS` | AXI4-Stream slave 64 bit |
 | `perir_axil_cdc` | `pcie_clk` / `sys_clk` | single-outstanding AXI4-Lite clock-crossing bridge (toggle handshake) | AXI4-Lite slave (pcie_clk) to master (sys_clk) |
@@ -60,9 +60,9 @@ Not created: any soft CPU, any module that interprets AD9364 register meaning, a
 
 ## 4. ADI `axi_ad9361` instance (parameters and ports, FACT from the 2023_R2_p1 source)
 
-Parameters (`library/axi_ad9361/axi_ad9361.v:42-73`) and the values PeriR intends. All values marked DESIGN must be re-checked against the source in Phase 2 before use.
+Parameters (`library/axi_ad9361/axi_ad9361.v:42-73`) and the values periR intends. All values marked DESIGN must be re-checked against the source in Phase 2 before use.
 
-| Parameter | Default in source | PeriR value | Basis |
+| Parameter | Default in source | periR value | Basis |
 |---|---|---|---|
 | `ID` | 0 | 0 | single device |
 | `MODE_1R1T` | 0 | **1** | AD9364 is 1R1T; the docs describe it as "2RX2TX (0) / 1RX1TX (1)" (`docs/library/axi_ad9361/index.rst:224-225`); sets CONFIG bit 16 and disables channels 2/3 (`axi_ad9361_rx.v:136,268,305`, `axi_ad9361_tx.v:133,299,335`) |
@@ -120,7 +120,7 @@ As built (Phase 2-4): a non-project flow, no `create_project.tcl`.
 |---|---|---|
 | F1 | `DATA_CLK` clock path: resolved by rev B (B1); the rev B board has it on R2/R1 (MRCC) | done |
 | F2 | ADI parameter set: re-verified against `axi_ad9361.v` and `adi_xilinx_device_info_enc.tcl` in Phase 2 (DONE); DDS keep/drop still Q45 | 2 |
-| F3 | FIFO implementation: DECIDED in Phase 2, PeriR Gray-pointer FIFO `perir_afifo` (33-bit tagged word, first-word-fall-through, maps to block RAM) | done |
+| F3 | FIFO implementation: DECIDED in Phase 2, periR Gray-pointer FIFO `perir_afifo` (33-bit tagged word, first-word-fall-through, maps to block RAM) | done |
 | F8 | Block-RAM budget: 68.5 of 75 tiles after Phase 4 (section 11), 6.5 left; any new FPGA block must shrink a FIFO first (Q44) | open |
 | F4 | USB decimator structure, `R_MAX`, compensation: DONE (Q43, section 11) | done |
 | F5 | XDMA IP settings, descriptor list type, BAR sizes, IDs: DONE (section 10, Q39) | done |
@@ -159,7 +159,7 @@ Command: `cd build && vivado -mode batch -nojournal -source ../fpga/tcl/build.tc
 | Check | Result |
 |---|---|
 | `gen_registers.py --check` | up to date |
-| `verilator --lint-only -Wall` (4.038) | clean for every PeriR module without Xilinx primitives, and for `perir_core` with a port-compatible stand-in for the ADI wrapper |
+| `verilator --lint-only -Wall` (4.038) | clean for every periR module without Xilinx primitives, and for `perir_core` with a port-compatible stand-in for the ADI wrapper |
 | Synthesis + implementation | no errors, no critical warnings |
 | Timing (routed) | WNS +0.328 ns, WHS +0.041 ns, all constraints met |
 | Bus skew (4 Gray-pointer constraints) | met, 3.95-4.30 ns margin |
@@ -211,7 +211,7 @@ Command: `cd build && vivado -mode batch -nojournal -source ../fpga/tcl/build.tc
 | Synthesis + implementation | no errors, 0 critical warnings |
 | Timing (routed) | WNS +0.344 ns, WHS +0.036 ns, all constraints met; pcie_clk 8.000 ns |
 | Bus skew (4 PCIe FIFO pointer constraints, now pcie_clk <-> rf_clk) | met, 3.87-4.27 ns margin |
-| `report_cdc` | 2 critical items, both inside the AMD IP (CDC-13: `pipe_clock_i/pclk_sel_reg` to the BUFGCTRL select of the PCIe pipe clock, which the IP constrains as a false path); no critical item in PeriR logic |
+| `report_cdc` | 2 critical items, both inside the AMD IP (CDC-13: `pipe_clock_i/pclk_sel_reg` to the BUFGCTRL select of the PCIe pipe clock, which the IP constrains as a false path); no critical item in periR logic |
 | Methodology | TIMING-18 on the 25 AD9364 pins (as Phase 2); LUTAR-1 x5, all inside the XDMA IP (its reset logic and internal FIFO Generator resets) |
 | Outputs | `build/perir.bit`, `build/perir.bin`, `build/ip/perir_xdma/`, `build/BUILD_INFO.txt`, `build/reports/` |
 
@@ -243,7 +243,7 @@ Limits of this result: nothing was run on hardware; the design targets the rev B
 | `fpga/constraints/perir_usb.xdc`, `perir_waivers.xdc` | pins (LVCMOS33, 8 mA, slow), IOB, false paths for the clockless interface, bus skew for the USB FIFOs; the report_cdc waiver for D (implementation only) |
 
 ### FT245 timing (FT2232H datasheet v2.9 Table 4.2; one sys_clk cycle = 10 ns)
-| Item | Requirement | PeriR | Margin |
+| Item | Requirement | periR | Margin |
 |---|---|---|---|
 | RD# active pulse (t4) | >= 30 ns | 50 ns | 20 ns |
 | RD# to valid data (t3) | <= 14 ns | D captured 40 ns after RD# falls, while RD# is still low | >= 26 ns |

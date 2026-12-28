@@ -1,4 +1,4 @@
-// PeriR - USB command executor (Verilog-2001), sys_clk domain.
+// periR - USB command executor (Verilog-2001), sys_clk domain.
 //
 // Takes each held frame that is not TX_DATA from perir_usb_rx_frame, executes it on register
 // fabric port 2 (AXI4-Lite, one access at a time, tagged USB by perir_ctl_xbar) and builds the
@@ -12,7 +12,7 @@
 //   * a failed access                        -> the fabric's cause (s2_cause: NOT_OWNER, BUSY,
 //                                               BAD_ARG, TIMEOUT); E_INTERNAL if none given
 // Partial failure of REG_WRITE, REG_READ, FIFO_WRITE, FIFO_READ: the RSP data is the 16-bit
-// number of completed accesses (data_formats.md 3.4 states it for REG_*; PeriR applies it to
+// number of completed accesses (data_formats.md 3.4 states it for REG_*; periR applies it to
 // FIFO_* as well). Read data of a failed REG_READ/FIFO_READ is not returned.
 // Payload integers are little-endian. The frame is released (frm_done) when its RSP is
 // queued; the next frame is taken only after the sender has sent that RSP.

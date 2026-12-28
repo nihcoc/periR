@@ -1,7 +1,7 @@
-/* SPDX-License-Identifier: LicenseRef-PeriR-NonCommercial-1.0 */
+/* SPDX-License-Identifier: LicenseRef-periR-NonCommercial-1.0 */
 /*
  * libperir RF layer: AD9364 control through the ADI no-OS AD9361 driver (third_party/
- * adi-no-os, branch 2023_R2, AD9364_DEVICE) over the PeriR register window. This is the only
+ * adi-no-os, branch 2023_R2, AD9364_DEVICE) over the periR register window. This is the only
  * code that configures the AD9364 (docs/architecture.md section 7, D2). C interface so the
  * ADI sources stay plain C; the caller (src/rf.cpp) serialises every call per device.
  *

@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Fetch and pin PeriR reference repositories and documents into ./references/.
+"""Fetch and pin periR reference repositories and documents into ./references/.
 
 Python 3.8+, standard library only. Needs `git` on PATH for repositories.
 
-Layout (all paths are relative to the PeriR repository root):
+Layout (all paths are relative to the periR repository root):
   references/manifest.json        curated list of what may be fetched (committed)
   references/manifest.lock.json   resolved commit SHAs / sha256 of what was fetched (committed)
   references/repositories/<id>/   shallow (optionally sparse) clones            (git-ignored)
@@ -53,7 +53,7 @@ ID_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$")
 SHA_RE = re.compile(r"^[0-9a-f]{40}$")
 LOOPBACK = {"127.0.0.1", "localhost", "::1"}
 MAX_DOC_BYTES = 300 * 1024 * 1024
-UA = "PeriR-fetch-references/1.0 (+https://github.com/nihcoc/PeriR)"
+UA = "periR-fetch-references/1.0 (+https://github.com/nihcoc/periR)"
 
 
 # ----------------------------------------------------------------- utilities

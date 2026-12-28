@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: LicenseRef-PeriR-NonCommercial-1.0
+// SPDX-License-Identifier: LicenseRef-periR-NonCommercial-1.0
 // Builds without the USB transport (-DPERIR_WITH_USB=OFF), for the CM4: there the board is
 // reached over PCIe only, and the FT2232HL USB port serves a PC (docs/architecture.md section 9, Q13).
 #include "backend.h"

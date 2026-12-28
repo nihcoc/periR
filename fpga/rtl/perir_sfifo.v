@@ -1,4 +1,4 @@
-// PeriR - single-clock FIFO (Verilog-2001), first-word-fall-through, 2**AW words.
+// periR - single-clock FIFO (Verilog-2001), first-word-fall-through, 2**AW words.
 // Used for the SPI command and response FIFOs (docs/register_map.md section 5).
 
 `timescale 1ns/1ps

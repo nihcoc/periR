@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: LicenseRef-PeriR-NonCommercial-1.0
+// SPDX-License-Identifier: LicenseRef-periR-NonCommercial-1.0
 // libperir internal transport interface (docs/host-api.md section 8). Every backend implements
 // this class; the device, RF and stream layers call only these operations, and no backend
 // contains RF logic.

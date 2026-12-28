@@ -1,12 +1,12 @@
 # SPDX-License-Identifier: GPL-2.0
-# PeriR PCIe kernel module.
+# periR PCIe kernel module.
 #   make                     build against the running kernel (/lib/modules/$(uname -r)/build)
 #   make KDIR=/path/to/tree  build against another configured kernel tree (e.g. the CM4's);
 #                            add ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- to cross-compile
 #   make clean
 # The generated register header (include/perir_regs.h) comes from scripts/gen_registers.py.
 #
-# Kbuild cannot handle spaces in the module directory (M=), and the PeriR checkout may live in a
+# Kbuild cannot handle spaces in the module directory (M=), and the periR checkout may live in a
 # path with spaces (".../Master Prompt/"). Newer Kbuild (6.18) resolves symlinks to the real path,
 # so the sources are copied into a build directory without spaces (BUILDDIR, default
 # /tmp/perir_pcie-build-$(USER)) and the finished perir_pcie.ko is copied back here.

@@ -8,7 +8,7 @@ This file describes **rev A**. What rev B changes at the FPGA and the AD9364 is 
 
 | Tag | Meaning |
 |---|---|
-| `HW` | `references/repositories/perir-main/HARDWARE/` (clone of `github.com/nihcoc/PeriR`, branch `main`, commit `47f740affc5db430763bd8c1d8741165a873f805`). |
+| `HW` | `references/repositories/perir-main/HARDWARE/` (clone of `github.com/nihcoc/periR`, branch `main`, commit `47f740affc5db430763bd8c1d8741165a873f805`). |
 | `sch:N` | Line N of a `.kicad_sch` sheet. `FPGA`, `TRX` (Transceiver), `IF` (Interfaces), `PWR` (power), `TOP` (PeriSDR.kicad_sch). |
 | `pcb:N` | Line N of `HW/PeriSDR.kicad_pcb` (pad-to-net list). |
 | `BOM:N` | Line N of `perir-main/periR_BOM.csv`. |
@@ -108,7 +108,7 @@ Control and SPI (CONFIRMED-PCB). The `AD_SPI_*` nets exist only between U2 and U
 
 | Signal | FPGA ball (function) | Net / path | CM4 pin |
 |---|---|---|---|
-| RX (FPGA receives) P / N | E4 / E3 (MGTPRXP0_216 / MGTPRXN0_216) | `PCIE_TX_CM4_P/N`, direct, no capacitor on the PeriR board (pcb:2334-2345) | TX pins 122 / 124 |
+| RX (FPGA receives) P / N | E4 / E3 (MGTPRXP0_216 / MGTPRXN0_216) | `PCIE_TX_CM4_P/N`, direct, no capacitor on the periR board (pcb:2334-2345) | TX pins 122 / 124 |
 | TX (FPGA transmits) P / N | H2 / H1 (MGTPTXP0_216 / MGTPTXN0_216) | 0.1 uF series caps C39 (P), C38 (N), then `PCIE_RX_CM4_P/N` (pcb:2854, 2864; pcb:831, 840) | RX pins 116 / 118 |
 | REFCLK0 P / N | D6 / D5 (MGTREFCLK0P/N_216) | `PCIE_CLK_P/N`, direct from CM4, no capacitor (pcb:2174, 2184) | CLK pins 110 / 112 |
 | PERST# | C17 (bank 15, 3.3 V) | `PCIE_nRST`, no on-board pull | pin 109 (CM4 output) |
@@ -186,7 +186,7 @@ Text was extracted with small stdlib scripts, so section and page numbers below 
 | Topic | Fact | Source | Effect |
 |---|---|---|---|
 | Package GTP count | DS180 Table 5 row for XC7A50T: CSG325 = 4 GTP and 150 HR I/O; CSG324 = 0 GTP and 210 I/O. Footnote: Artix-7 integrated blocks for PCI Express support up to x4 Gen 2. | DS180 v2.6.1, Table 5 (extract lines 490-620; row reads "XC7A50T 2106 021041500170 4250", columns CPG236/CPG238, CSG324, CSG325, FTG256, FGG484) | Closes the spec's CSG325-vs-CSG324 re-confirmation (question 5). |
-| PCIe block, speed grade | The 7-series integrated block supports Gen2 x1 to x4 for speed grades -1, -2, -3 and -2L (1.0 V) in the table, and "Artix-7 devices only support x1, x2, and x4"; "Gen2 line rate is not supported for -2L (0.9V)". The column-to-family mapping of the table is not preserved in the extract, but -2 appears in every Gen2 x1-x4 column. Max payload 1024 B for x1-x4. | PG054 pp.18-19 (extract lines 930-1190 of the decoded text) | PeriR's -2 part is covered for Gen2 x1. GTP line-rate limit for -2 still to be checked in DS181 (missing). |
+| PCIe block, speed grade | The 7-series integrated block supports Gen2 x1 to x4 for speed grades -1, -2, -3 and -2L (1.0 V) in the table, and "Artix-7 devices only support x1, x2, and x4"; "Gen2 line rate is not supported for -2L (0.9V)". The column-to-family mapping of the table is not preserved in the extract, but -2 appears in every Gen2 x1-x4 column. Max payload 1024 B for x1-x4. | PG054 pp.18-19 (extract lines 930-1190 of the decoded text) | periR's -2 part is covered for Gen2 x1. GTP line-rate limit for -2 still to be checked in DS181 (missing). |
 | FPGA configuration time vs PERST# | The endpoint must accept configuration accesses within 100 ms of the end of fundamental reset; PG054's ATX model is FPGA configuration time <= T_PWRVLD + 100 ms (T_PWRVLD 100-500 ms for ATX); multiple PERST# pulses add T_PERSTPERIOD. Their sample failure used a 2 MHz CCLK, success used 50 MHz CCLK. | PG054 pp.427-435 | The CM4 is not an ATX motherboard, so its real PERST# timing is not given (CM4 datasheet extract has none). UG470 Table 1-1: XC7A50T bitstream is 17,536,096 bits. At Master SPI x4 with CCLK 50 MHz that is about 88 ms of shifting time (INFERRED arithmetic, excludes init). The default CCLK is slower, so a `ConfigRate`/x4 setting is needed in Phase 2. |
 | Master SPI mode | Master SPI is M[2:0]=001, bus widths x1, x2, x4, CCLK is an output | UG470 v1.17 Table 2-1 | Matches the board straps (M0 high, M1/M2 low). |
 | CFGBVS | CFGBVS low selects 1.8/1.5 V configuration I/O in banks 0, 14, 15; VCCO_0 must then be 1.8 V or lower; any I/O pins used for configuration in banks 14 and 15 must be powered at 1.8/1.5 V | UG470 v1.17 "Design Considerations" (extract lines 745-795) | Board: CFGBVS = GND, VCCO_0 = VCCO_14 = +1V8, bank 15 = +3V3. Consistent as long as no configuration I/O sits in bank 15. The flash pins used (D00-D03, FCS_B in bank 14, CCLK in bank 0) are outside bank 15 (CONFIRMED-PCB), so this is consistent (INFERRED check, not an AMD verification). Bank-15 dual-function pins (A16, A17, A18, A24, A27, A28, FOE_B, FWE_B, RS0, RS1) carry user signals and are not used in SPI mode. |

@@ -1,4 +1,4 @@
-// PeriR - USB TX block unpacker (Verilog-2001), sys_clk domain.
+// periR - USB TX block unpacker (Verilog-2001), sys_clk domain.
 //
 // Takes each held TX_DATA frame from perir_usb_rx_frame (payload already PCRC-checked) and
 // writes its samples into the TX USB branch FIFO as 33-bit words {tag, Q, I}. The payload is

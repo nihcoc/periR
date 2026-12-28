@@ -1,9 +1,9 @@
 // SPDX-License-Identifier: GPL-2.0
 /*
- * PeriR PCIe kernel module: AMD XDMA (PG195) endpoint of the PeriR SDR board.
+ * periR PCIe kernel module: AMD XDMA (PG195) endpoint of the periR SDR board.
  *
  * Contract: docs/architecture.md section 6, uapi in include/perir_uapi.h.
- *   BAR0  PeriR register window (128 KiB), reached through the XDMA AXI4-Lite master
+ *   BAR0  periR register window (128 KiB), reached through the XDMA AXI4-Lite master
  *   BAR1  XDMA DMA registers (H2C/C2H channel 0, IRQ block, SGDMA), MSI-X table at 0x8000
  *
  * DMA rings: per direction `nblk` blocks of 4 KiB, each one XDMA descriptor and one stream
@@ -1019,7 +1019,7 @@ static int perir_probe(struct pci_dev *pdev, const struct pci_device_id *id)
 		goto fail_disable;
 	if (pci_resource_len(pdev, 0) < PERIR_WINDOW_BYTES ||
 	    pci_resource_len(pdev, 1) < PERIR_XDMA_MSIX_TABLE) {
-		dev_err(&pdev->dev, "BAR sizes do not match the PeriR XDMA configuration\n");
+		dev_err(&pdev->dev, "BAR sizes do not match the periR XDMA configuration\n");
 		ret = -ENODEV;
 		goto fail_regions;
 	}
@@ -1072,7 +1072,7 @@ static int perir_probe(struct pci_dev *pdev, const struct pci_device_id *id)
 	if (ret)
 		goto fail_irq;
 
-	dev_info(&pdev->dev, "%s: PeriR build 0x%08x, link x%u gen%u, %s, %u blocks per ring\n",
+	dev_info(&pdev->dev, "%s: periR build 0x%08x, link x%u gen%u, %s, %u blocks per ring\n",
 		 pd->name, win_rd(pd, PERIR_REG_BUILD_ID), pd->link_width, pd->link_speed,
 		 pd->irq_mode == PERIR_IRQ_MODE_MSIX ? "MSI-X" : "MSI", nblk);
 	return 0;
@@ -1169,6 +1169,6 @@ static struct pci_driver perir_driver = {
 };
 module_pci_driver(perir_driver);
 
-MODULE_DESCRIPTION("PeriR SDR PCIe (AMD XDMA) driver");
-MODULE_AUTHOR("PeriR project");
+MODULE_DESCRIPTION("periR SDR PCIe (AMD XDMA) driver");
+MODULE_AUTHOR("periR project");
 MODULE_LICENSE("GPL");

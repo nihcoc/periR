@@ -1,12 +1,12 @@
 # Interface map (Phase 0)
 
-Schematic-derived signal map. Ball numbers are copied from the PeriR KiCad pad netlist (see evidence key in `docs/hardware_facts.md`). Every ball name of the FPGA symbol was cross-checked against AMD's `xc7a50tcsg325pkg.txt`: 324 of 324 match (open question 20, closed). The net-to-ball assignments themselves still come from the KiCad project and were not compared with the PDF drawing. Nothing here is taken from PinCushion, FreeSRP or FMCOMMS4. All entries CONFIRMED-PCB unless marked.
+Schematic-derived signal map. Ball numbers are copied from the periR KiCad pad netlist (see evidence key in `docs/hardware_facts.md`). Every ball name of the FPGA symbol was cross-checked against AMD's `xc7a50tcsg325pkg.txt`: 324 of 324 match (open question 20, closed). The net-to-ball assignments themselves still come from the KiCad project and were not compared with the PDF drawing. Nothing here is taken from PinCushion, FreeSRP or FMCOMMS4. All entries CONFIRMED-PCB unless marked.
 
 Sheet label lines (`sch:N`) are given as P / N for differential pairs, in FPGA.kicad_sch (the label of the net at the FPGA symbol), as reported by the hardware audit.
 
 ## 1. AD9364 LVDS data/clock (bank 34, 2.5 V, LVDS_25)
 
-| PeriR net | ADI `axi_ad9361` port (`axi_ad9361.v:78-98`) | FPGA balls P / N | FPGA function | sch label P / N | I/O standard (to confirm) |
+| periR net | ADI `axi_ad9361` port (`axi_ad9361.v:78-98`) | FPGA balls P / N | FPGA function | sch label P / N | I/O standard (to confirm) |
 |---|---|---|---|---|---|
 | AD_DATA_CLK | `rx_clk_in_p/n` | N1 / P1 | L9 DQS (not clock-capable) | 16285 / 15148 | LVDS_25 input |
 | AD_FB_CLK | `tx_clk_out_p/n` | V8 / V7 | L24 | 16334 / 16237 | LVDS_25 output |
@@ -33,7 +33,7 @@ Index mapping: net `AD_RX_Dn` goes to AD9364 pin `P1_Dn` (balls in `hardware_fac
 | AD_CLK_OUT | R5 (L21P DQS) | J6 | in | 15657 | 40 MHz reference echo; non-clock-capable pin |
 | CTRL_IN0-3 / CTRL_OUT0-7, GPO_0-3 | not connected | various | | TRX 15143-16415 | no FPGA consumer |
 
-Direction column is the expected FPGA role from the signal names and AD9364 pin function; the AD9364 datasheet was not available, so it is INFERRED. All AD9364 control nets sit in the 2.5 V bank 34, the same rail as `VDD_INTERFACE` (+2V5, pcb:33525). Because `axi_ad9361` has no SPI (grep in `library/axi_ad9361` finds none), the SPI master must be PeriR-authored or an AMD IP (reference: ADI KC705 uses `axi_quad_spi`, `kc705_system_bd.tcl:104,277`). One RF-control owner: the FPGA SPI bridge, reached from one host path.
+Direction column is the expected FPGA role from the signal names and AD9364 pin function; the AD9364 datasheet was not available, so it is INFERRED. All AD9364 control nets sit in the 2.5 V bank 34, the same rail as `VDD_INTERFACE` (+2V5, pcb:33525). Because `axi_ad9361` has no SPI (grep in `library/axi_ad9361` finds none), the SPI master must be periR-authored or an AMD IP (reference: ADI KC705 uses `axi_quad_spi`, `kc705_system_bd.tcl:104,277`). One RF-control owner: the FPGA SPI bridge, reached from one host path.
 
 ## 3. PCIe (Quad 216)
 
@@ -103,7 +103,7 @@ FPGA bank 15 (+3V3) matches FT VCCIO (+3V3). Channel B is unused. FT2232H datash
 
 ## 8. Rev B pinout
 
-Sections 1-7 above describe rev A as built; this section is the pinout the FPGA design targets. The owner asked on 2026-11-07 that design work proceed as if `docs/board_revision_review.md` B1-B14 were done. **The rev B PCB exists since December 2026** (`PeriR - BoardFiles/`, board repository; first fitting commit `be961cb`, step 26; last checked `11681ca`, step 34). On 2026-12-22 every `PACKAGE_PIN` line of `fpga/constraints/` (71 pins) was compared with the pads of that PCB: net, P/N polarity and the pin at the other end all match, and the PCB pads agree with the schematic netlist (Q50). A bitstream built from these constraints fits only boards from step 26 on: rev A and the earlier rev B layouts have three LVDS pairs on other pins (see "Which image fits which board" below).
+Sections 1-7 above describe rev A as built; this section is the pinout the FPGA design targets. The owner asked on 2026-11-07 that design work proceed as if `docs/board_revision_review.md` B1-B14 were done. **The rev B PCB exists since December 2026** (`periR - BoardFiles/`, board repository; first fitting commit `be961cb`, step 26; last checked `11681ca`, step 34). On 2026-12-22 every `PACKAGE_PIN` line of `fpga/constraints/` (71 pins) was compared with the pads of that PCB: net, P/N polarity and the pin at the other end all match, and the PCB pads agree with the schematic netlist (Q50). A bitstream built from these constraints fits only boards from step 26 on: rev A and the earlier rev B layouts have three LVDS pairs on other pins (see "Which image fits which board" below).
 
 | Change | Signal | FPGA ball(s) | FPGA function | Standard | Note |
 |---|---|---|---|---|---|

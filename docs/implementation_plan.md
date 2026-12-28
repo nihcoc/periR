@@ -25,7 +25,7 @@ Decisions fixed so far (details in `architecture.md` section 1):
 | RF control | host library is the single AD9364 owner, through the FPGA SPI bridge (no soft CPU) | owner, Phase 1 |
 | USB rate | FPGA decimation/interpolation on the USB branch only; PCIe keeps the full AD9364 rate | owner, Phase 1 |
 | Topology | CM4 = standalone master over PCIe; USB = PC only; no CM4-to-PC bridge | owner, 2026-10-31 |
-| Licence | PeriR licence may change; ADI driver/HDL licences recorded per file | owner, 2026-10-31 |
+| Licence | periR licence may change; ADI driver/HDL licences recorded per file | owner, 2026-10-31 |
 | Existing repo code | `FPGA_DESIGN/` and `SOFTWARE/` may be replaced | owner, 2026-10-31 |
 | Vivado host | Vivado 2023.2 on Ubuntu 22.04 | owner, 2026-10-31 |
 
@@ -33,7 +33,7 @@ Decisions fixed so far (details in `architecture.md` section 1):
 
 ### B.1 ADI HDL (`adi-hdl` tag `2023_R2_p1`, commit `d146370c10fd`, sparse)
 
-Top module `library/axi_ad9361/axi_ad9361.v`; parameters lines 42-73, ports 78-193 (`docs/fpga-design.md` section 4 for the PeriR parameter set). No SPI inside the core. Dependencies (all present in the sparse checkout):
+Top module `library/axi_ad9361/axi_ad9361.v`; parameters lines 42-73, ports 78-193 (`docs/fpga-design.md` section 4 for the periR parameter set). No SPI inside the core. Dependencies (all present in the sparse checkout):
 
 | Group | Files |
 |---|---|
@@ -42,18 +42,18 @@ Top module `library/axi_ad9361/axi_ad9361.v`; parameters lines 42-73, ports 78-1
 | Not needed | `util_cdc`, `ad_mem` |
 
 - Verilog-2001 source; licence dual "GPL-2.0 OR ADIBSD" per `.v` file, Tcl/XDC ADIBSD, Makefiles BSD-1-Clause.
-- The ADI IP packaging flow (`make`, `library.mk:95`) needs `/scripts/` and `/quiet.mk` (not in the sparse checkout, Q27) and exactly Vivado 2023.2 (`adi_ip_xilinx.tcl:271-276`). PeriR does not use it: `fpga/tcl/build.tcl` reads the dependency sources directly (Q9, decided in Phase 2).
+- The ADI IP packaging flow (`make`, `library.mk:95`) needs `/scripts/` and `/quiet.mk` (not in the sparse checkout, Q27) and exactly Vivado 2023.2 (`adi_ip_xilinx.tcl:271-276`). periR does not use it: `fpga/tcl/build.tcl` reads the dependency sources directly (Q9, decided in Phase 2).
 - (Source: fpga-architect audit; line numbers re-read by the main session for the parameter and port lists.)
 
 ### B.2 AMD IP
 
-XDMA (PG195) on the 7-series `PCIE_2_1` block; primitives `MMCME2_BASE`, `BUFG`, `IBUFDS_GTE2`, `IBUFGDS`, `IOBUF`, `IDELAYCTRL` (UG953). The CDC FIFOs are PeriR's own `perir_afifo`, not a vendor FIFO (F3, decided in Phase 2).
+XDMA (PG195) on the 7-series `PCIE_2_1` block; primitives `MMCME2_BASE`, `BUFG`, `IBUFDS_GTE2`, `IBUFGDS`, `IOBUF`, `IDELAYCTRL` (UG953). The CDC FIFOs are periR's own `perir_afifo`, not a vendor FIFO (F3, decided in Phase 2).
 
 ### B.3 FreeSRP (reference only; CMOS, not LVDS; not transferable as hardware)
 
 FreeSRP is used where it gives a working precedent for the same AD9364 + Artix-7 combination. Nothing is copied: the repository is GPL v3 and its hardware interface is CMOS.
 
-| What | FreeSRP source | How PeriR uses it | Phase |
+| What | FreeSRP source | How periR uses it | Phase |
 |---|---|---|---|
 | ADI no-OS AD9364 port and the platform hooks the driver needs | `freesrp-gw/src/microblaze/src/ad9364/platform.c:86-208`, `ad9361_api.c` | defines the shim surface inside `libperir` (SPI, GPIO/RESETB, delays, ADI core registers) | 5 |
 | AD9364 1R1T init parameters | `freesrp.c:34-220` | starting point, changed from CMOS to LVDS | 5 |
@@ -63,7 +63,7 @@ FreeSRP is used where it gives a working precedent for the same AD9364 + Artix-7
 | Host streaming design | `libfreesrp` (64 KiB transfers, 128-deep queue, worker thread, SPSC queues) | pattern for the USB backend's frame pump | 5 |
 | RF-to-transport clock crossing | `src/bd/fifo_subsystem.tcl:163-194` (independent-clock BRAM FIFO) | supports option F3 | 2/4 |
 | Clock constraints style | `src/constraints/timing_1.xdc:1-8` | clock groups pattern only | 2 |
-| CMOS interface RTL, frame decode | `src/rtl/ad9364_dev_if.v` | familiarity only (PeriR uses ADI's LVDS interface) | - |
+| CMOS interface RTL, frame decode | `src/rtl/ad9364_dev_if.v` | familiarity only (periR uses ADI's LVDS interface) | - |
 | **Not used** | `src/rtl/spi_if.v` (unused FX3-router path, LSB-first), `io_1.xdc*` (other board) | - | - |
 
 gr-osmosdr was fetched in Phase 6 (its Soapy source shaped SoapyPeriR, Q12); `freesrp-docs` was not needed and is not fetched.
@@ -89,7 +89,7 @@ Paths follow spec Section 14 (`fpga/`, `host/driver`, `host/library`, `host/tran
 | 3 | PCIe + DMA | XDMA configuration (stored), `perir_pcie_wrap`, `perir_axil_cdc`, `perir_rx_block`, `perir_tx_block`, kernel module and uapi header | Phases 1 and 2 approved | Q39, Q22, Q25, Q15, Q46; Linux host with CM4 kernel headers; fetch `rpi-linux` (group `pcie`, sparse) | `fpga/ip/xdma_0.tcl`, `fpga/rtl/perir_pcie_wrap.v`, `perir_axil_cdc.v`, `perir_rx_block.v`, `perir_tx_block.v`, `fpga/constraints/perir_pcie.xdc`, `host/driver/perir_pcie.c`, `host/driver/Makefile`, `host/driver/include/perir_uapi.h` (generated part from the register source) |
 | 4 | FT2232HL Async 245 | FT245 engine, parser, framer, USB decimator/interpolator | Phases 1 and 2 approved (independent of Phase 3) | Q1 (EEPROM part), Q43; Table 4.2 re-read | `fpga/rtl/perir_usb_ft245.v`, `perir_usb_parser.v`, `perir_usb_framer.v`, `perir_usb_decim.v`, `perir_usb_interp.v`, `fpga/constraints/perir_usb.xdc`, EEPROM settings note for `docs/guides/` |
 | 5 | Host software | `libperir` (C ABI, C++17), RF layer + ADI driver shim, transports `pcie_linux`, `usb_ftdi/linux`, `usb_ftdi/windows`, Python binding, generator C/Python outputs | Phases 3 **and** 4 approved | Q40, Q41, Q14, H1-H5; no-OS fetched at branch `2023_R2` (2026-11-08); `libftdi1-dev` for the Linux USB backend; `mingw-w64` to cross-compile the Windows D2XX backend on Ubuntu (owner 2026-11-08; Designed-for until it runs on Windows) | `host/library/include/perir.h`, `host/library/src/*`, `host/library/rf/*` (shim + ported ADI code under `third_party/adi-no-os/`), `host/transport/pcie_linux/*`, `host/transport/usb_ftdi/{linux,windows}/*`, `python/perir/*`, `pyproject.toml` |
-| 6 | SoapyPeriR, apps, UI | Soapy module, GNU Radio/Soapy examples, handheld UI and DSP | Phase 5 approved | Q11, Q12; fetch `soapy`, `sdr-apps`, `freesrp` groups (sparse where large) | `soapy/SoapyPeriR/*` (including the PeriR SoapySDR settings), `examples/*`, `software/{core,dsp,ui}/*` (handheld UI on the CM4), `perir` command-line tool; no separate PC control GUI (`architecture.md` section 9) |
+| 6 | SoapyPeriR, apps, UI | Soapy module, GNU Radio/Soapy examples, handheld UI and DSP | Phase 5 approved | Q11, Q12; fetch `soapy`, `sdr-apps`, `freesrp` groups (sparse where large) | `soapy/SoapyPeriR/*` (including the periR SoapySDR settings), `examples/*`, `software/{core,dsp,ui}/*` (handheld UI on the CM4), `perir` command-line tool; no separate PC control GUI (`architecture.md` section 9) |
 | 7 | Integration + docs | reconcile top level and interfaces, run all available builds, README and guides | Phase 6 approved | all tools installed (Q34) | `README.md`, `docs/guides/*`, final report |
 
 Notes on the plan:

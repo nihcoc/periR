@@ -1,4 +1,4 @@
-# PeriR final report (Phase 7, 2026-11-08)
+# periR final report (Phase 7, 2026-11-08)
 
 What exists, what was built, and what is still open. Labels as everywhere: **Built** (the command
 succeeded on the build host, quoted below), **Designed-for** (never run), **UNCONFIRMED**.
@@ -23,7 +23,7 @@ rev B board, which is laid out but not made yet (Q50).
 | `third_party/adi-no-os/` | 26 files | unmodified ADI no-OS `2023_R2` AD9361 driver subset |
 | `docs/` | 14 documents + `guides/` | contracts, as-built notes, open questions, user guides |
 
-About 17,600 lines of PeriR-authored source (RTL, constraints, Tcl, C/C++, Python, build files),
+About 17,600 lines of periR-authored source (RTL, constraints, Tcl, C/C++, Python, build files),
 without `third_party/`.
 
 ## 2. Changes by phase (git history, local `main`, nothing pushed)
@@ -49,7 +49,7 @@ Every phase was self-reviewed for run-time bugs and approved by the owner before
 | Flash image | `vivado -mode batch -nojournal -source ../../fpga/tcl/write_cfgmem.tcl` | exit 0; `perir.bin` (mt25qu128, SPIx4) |
 | Kernel module x86_64 | `make -C host/driver` (Ubuntu 6.8.0-138 headers) | exit 0 (Kbuild notes that GCC differs from the one that built the Ubuntu kernel) |
 | Kernel module arm64 | `make -C host/driver KDIR=<rpi-6.18.y tree> ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu-` (Raspberry Pi kernel 6.18.60, `bcm2711_defconfig`, commit `31a348853`) | exit 0, no warnings, after a full `Image modules` build of that tree (needed for `Module.symvers`); `perir_pcie.ko` ELF aarch64, vermagic `6.18.60-v8 SMP preempt mod_unload modversions aarch64`, alias `pci:v000010EEd00007A11sv000010EEsd00005052` |
-| `libperir` + `perir` tool, Linux | `cmake -S host/tools -B build/phase7/tools && cmake --build ...` | exit 0, `-Werror`; `perir list` prints "no PeriR devices found" |
+| `libperir` + `perir` tool, Linux | `cmake -S host/tools -B build/phase7/tools && cmake --build ...` | exit 0, `-Werror`; `perir list` prints "no periR devices found" |
 | `libperir` + `perir` tool, Windows | same with `host/library/cmake/mingw-w64-x86_64.cmake` | exit 0; `perir.exe`, `perir.dll` (imports `KERNEL32.dll`, `msvcrt.dll`) |
 | `libperir` + `perir` tool, CM4 arm64 | same with `-DPERIR_WITH_USB=OFF` and `host/library/cmake/aarch64-linux-gnu.cmake` (GCC 11.4) | exit 0, 0 warnings; ELF aarch64, needs only libc/libstdc++/libm/libgcc_s |
 | SoapyPeriR | `cmake -S soapy/SoapyPeriR -B build/phase7/soapy && cmake --build ...` | exit 0; `SoapySDRUtil --info` lists `perir` among the factories |
@@ -82,7 +82,7 @@ for Windows, MSVC builds (not supported: GCC built-ins).
 - **TX data source.** The `axi_ad9361` TX channels power up with the DDS selected (data select 0),
   and ADI's driver does not change it, so after `perir_rf_init` the AD9364 (in FDD) would have sent
   the DDS output, never the host's samples. `perir_rf_open` now runs `axi_dac_init` and selects data
-  source 2 (the PeriR TX stream, zeros when idle), as ADI's example program does.
+  source 2 (the periR TX stream, zeros when idle), as ADI's example program does.
 - **TX amplifier enable.** No host code set `AD_CTRL.TX_PA_EN` (rev B), so the TX amplifier would
   never have been powered. The stream layer now sets it when a TX stream starts and clears it when
   the stream stops; the FPGA still forces it off when it forces the streams off.
@@ -174,7 +174,7 @@ All references are pinned in `references/manifest.lock.json` and listed in `docs
 |---|---|---|
 | Rev B is laid out and its pads match the constraints, but no board has been made | Q50, `docs/interface_map.md` 8 | owner (board) |
 | FT2232H EEPROM programming (245 FIFO, D2XX, self powered, suspend on DBUS7 low); VID:PID | Q54 | owner (programming) |
-| Overall PeriR licence; ADI HDL branch (GPL-2.0 or ADIBSD); the dual licence on host files | Q16 | owner |
+| Overall periR licence; ADI HDL branch (GPL-2.0 or ADIBSD); the dual licence on host files | Q16 | owner |
 | LVDS_25 level margin | Q31 | owner |
 | C2H engine restart after a stop with a fetched descriptor | Q53 | hardware |
 | PCIe sample rates below 2.083 MS/s need a fixed AD9364 x4 FIR | `docs/host-api.md` H1 | owner choice |

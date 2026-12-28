@@ -1,4 +1,4 @@
-// PeriR - FPGA top level for the rev B board (Verilog-2001). Phase 2, 3 and 4 contents.
+// periR - FPGA top level for the rev B board (Verilog-2001). Phase 2, 3 and 4 contents.
 //
 // Pins: docs/interface_map.md section 8 (checked against the pads of the rev B PCB, Q50) and
 // sections 1-2, 4; constraints in fpga/constraints/perir_pins.xdc, perir_pcie.xdc and

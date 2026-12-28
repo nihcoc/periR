@@ -1,6 +1,6 @@
-# SPDX-License-Identifier: LicenseRef-PeriR-NonCommercial-1.0
-# PeriR FT2232HL USB access for libperir (libftdi1) on Linux.
-# VID:PID 0403:6010 is FTDI's FT2232H default; it is UNCONFIRMED for PeriR until the board's
+# SPDX-License-Identifier: LicenseRef-periR-NonCommercial-1.0
+# periR FT2232HL USB access for libperir (libftdi1) on Linux.
+# VID:PID 0403:6010 is FTDI's FT2232H default; it is UNCONFIRMED for periR until the board's
 # EEPROM is programmed (channel A = 245 FIFO, D2XX driver; docs/known_open_questions.md Q54).
 # If the EEPROM gets another PID, change it here and set PERIR_USB_PID for libperir.
 #

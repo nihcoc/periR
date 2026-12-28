@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: LicenseRef-PeriR-NonCommercial-1.0
+// SPDX-License-Identifier: LicenseRef-periR-NonCommercial-1.0
 // Sample conversion (docs/data_formats.md 1.2). CS16 -> CS8 uses the FPGA's rule: divide by
 // 256, round half to even, saturate to -128..127. CF32 -> CS16 rounds to nearest and
 // saturates. Samples are interleaved I, Q, little-endian on the wire.

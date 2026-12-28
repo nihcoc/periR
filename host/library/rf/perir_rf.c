@@ -1,4 +1,4 @@
-/* SPDX-License-Identifier: LicenseRef-PeriR-NonCommercial-1.0 */
+/* SPDX-License-Identifier: LicenseRef-periR-NonCommercial-1.0 */
 /*
  * libperir RF layer: AD9364 configuration with the ADI no-OS AD9361 driver (unmodified, in
  * third_party/adi-no-os) over the platform hooks of perir_noos_platform.c. Every entry point
@@ -92,7 +92,7 @@ int32_t perir_rf_open(struct perir_rf **out, const struct perir_rf_io *io, uint3
     /* The axi_ad9361 TX channels power up with the DDS as their data source (data select 0,
      * ADI up_dac_channel.v), and ad9361_init leaves them so: the AD9364, now in FDD, would
      * transmit the DDS tone. As in ADI's projects/ad9361/src/main.c, initialise the DAC core
-     * after ad9361_init, then select the user data path (data select 2, the PeriR TX stream,
+     * after ad9361_init, then select the user data path (data select 2, the periR TX stream,
      * which sends zeros while no stream runs). */
     begin(rf);
     r = axi_dac_init(&rf->phy->tx_dac, &perir_tx_dac_init);

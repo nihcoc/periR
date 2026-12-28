@@ -1,8 +1,8 @@
 options:
   parameters:
-    author: PeriR
+    author: periR
     category: '[GRC Hier Blocks]'
-    description: 'PeriR RX spectrum: gr-soapy Soapy Custom Source (driver=perir, SoapyPeriR)
+    description: 'periR RX spectrum: gr-soapy Soapy Custom Source (driver=perir, SoapyPeriR)
       into a QT GUI frequency sink and waterfall. Designed-for: not run on hardware.'
     gen_cmake: 'On'
     gen_linking: dynamic
@@ -17,7 +17,7 @@ options:
     run_options: prompt
     sizing_mode: fixed
     thread_safe_setters: ''
-    title: PeriR RX FFT
+    title: periR RX FFT
     window_size: (1000,1000)
   states:
     coordinate: [8, 8]
@@ -108,7 +108,7 @@ blocks:
     gui_hint: 2,0,1,2
     label: Relative Gain
     legend: 'True'
-    name: '"PeriR spectrum"'
+    name: '"periR spectrum"'
     nconnections: '1'
     norm_window: 'False'
     showports: 'False'
@@ -139,7 +139,7 @@ blocks:
     int_max: '0'
     int_min: '-140'
     legend: 'True'
-    name: '"PeriR waterfall"'
+    name: '"periR waterfall"'
     nconnections: '1'
     showports: 'False'
     type: complex

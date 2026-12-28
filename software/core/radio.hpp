@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: LicenseRef-PeriR-NonCommercial-1.0
+// SPDX-License-Identifier: LicenseRef-periR-NonCommercial-1.0
 // Radio: one libperir session for the handheld UI (AGENTS.md rule 12: the UI reaches the
 // hardware only through perir.h). Opens and acquires the device, runs perir_rf_init, applies
 // settings, runs the RX stream in its own thread into a lock-free ring, computes spectra in a

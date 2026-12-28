@@ -1,12 +1,12 @@
-# PeriR examples (Phase 6)
+# periR examples (Phase 6)
 
-Small clients that show how an application reaches a PeriR board: through SoapySDR (the
+Small clients that show how an application reaches a periR board: through SoapySDR (the
 SoapyPeriR module, driver key `perir`) or straight through `libperir` (C ABI
 `host/library/include/perir.h`, Python binding `python/perir`). None of them touches FTDI, PCIe
 or registers (AGENTS.md rule 12).
 
 **Status: Designed-for.** Every example is written against the documented APIs and passes the build
-checks listed at the end. None has been run against a PeriR board.
+checks listed at the end. None has been run against a periR board.
 
 | Example | Uses | What it does |
 |---|---|---|
@@ -131,4 +131,4 @@ Run 2026-11-08 on Ubuntu 22.04.5 (Python 3.10.12, GCC 11.4, GNU Radio 3.10.1.1, 
 
 The GNU Radio, `record.py` and `tx_tone.py` examples also ran through the real SoapyPeriR module on a
 stand-in `libperir` that makes up samples (December 2026). Not done: no example has run against a
-PeriR board.
+periR board.

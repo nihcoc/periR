@@ -1,4 +1,4 @@
-// PeriR - USB frame sender, FPGA -> host (Verilog-2001), sys_clk domain.
+// periR - USB frame sender, FPGA -> host (Verilog-2001), sys_clk domain.
 //
 // Builds frames (docs/data_formats.md 3.1) byte by byte for perir_ft245:
 //   A5 5A | PVER | TYPE | OPCODE | SEQ | LEN | HCRC | payload | PCRC     (integers little-endian)

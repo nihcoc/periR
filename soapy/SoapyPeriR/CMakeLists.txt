@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: LicenseRef-PeriR-NonCommercial-1.0
+# SPDX-License-Identifier: LicenseRef-periR-NonCommercial-1.0
 # SoapyPeriR: SoapySDR module "perir" on libperir. Built against SoapySDR 0.8 (Q11); the
 # module is installed where SoapySDR's own CMake helper puts modules for this SoapySDR
 # (lib/SoapySDR/modules0.8 under the install prefix; `SoapySDRUtil --info` lists the

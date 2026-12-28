@@ -1,6 +1,6 @@
 # Register map (Phase 1 contract)
 
-Status: Phase 1 design contract (approved 2026-11-07), **implemented and Built** in the FPGA (Phases 2-4); nothing has run on hardware. Labels: **FACT** (cited source), **DESIGN** (PeriR decision), **OPEN** (undecided). The machine-readable source is `config/perir_registers.yaml` (since Phase 2): `scripts/gen_registers.py` generates the Verilog header, the C headers (`host/driver/include/perir_regs.h`), the PCI identity Tcl and section 11 of this document; Phase 5 adds the Python constants (spec Section 24). The sections above section 11 are hand-written and give the full meaning of each field.
+Status: Phase 1 design contract (approved 2026-11-07), **implemented and Built** in the FPGA (Phases 2-4); nothing has run on hardware. Labels: **FACT** (cited source), **DESIGN** (periR decision), **OPEN** (undecided). The machine-readable source is `config/perir_registers.yaml` (since Phase 2): `scripts/gen_registers.py` generates the Verilog header, the C headers (`host/driver/include/perir_regs.h`), the PCI identity Tcl and section 11 of this document; Phase 5 adds the Python constants (spec Section 24). The sections above section 11 are hand-written and give the full meaning of each field.
 
 ## 1. Address spaces
 
@@ -9,16 +9,16 @@ The host sees two kinds of register space on the PCIe endpoint, and one on USB.
 | Space | Where | Defined by | Used by |
 |---|---|---|---|
 | XDMA DMA registers | PCIe BAR "DMA", 32-bit register bus | AMD PG195 (FACT, `PG195.pdf` Register Space, pp.76-77) | kernel driver only (Phase 3) |
-| **PeriR register window** | PCIe BAR "AXI-Lite master" of XDMA (32-bit AXI4-Lite, PG195: AXI4-Lite interfaces are fixed 32-bit wide) **and** USB `REG_*` commands | this document (DESIGN) | host library (never applications) |
-| ADI `axi_ad9361` registers | inside the PeriR window at `0x10000` | ADI HDL `2023_R2_p1` (FACT) | host library RF control |
+| **periR register window** | PCIe BAR "AXI-Lite master" of XDMA (32-bit AXI4-Lite, PG195: AXI4-Lite interfaces are fixed 32-bit wide) **and** USB `REG_*` commands | this document (DESIGN) | host library (never applications) |
+| ADI `axi_ad9361` registers | inside the periR window at `0x10000` | ADI HDL `2023_R2_p1` (FACT) | host library RF control |
 
-BAR layout (decided 2026-11-01, Q39; accepted by XDMA 4.1 in Vivado 2023.2 in Phase 3): 32-bit non-prefetchable BARs, **BAR0 = PeriR register window** (XDMA AXI4-Lite master, 128 KiB), **BAR1 = XDMA DMA registers** (PG195 32-bit BAR table, p.16), MSI-X table at BAR1 + 0x8000; device ID `7A11`, subsystem `10EE:5052` (`docs/architecture.md` section 6.3). PG195 states register space defaults to BAR0 and may be placed in BAR0-BAR5 (`PG195` MSI-X capabilities text).
+BAR layout (decided 2026-11-01, Q39; accepted by XDMA 4.1 in Vivado 2023.2 in Phase 3): 32-bit non-prefetchable BARs, **BAR0 = periR register window** (XDMA AXI4-Lite master, 128 KiB), **BAR1 = XDMA DMA registers** (PG195 32-bit BAR table, p.16), MSI-X table at BAR1 + 0x8000; device ID `7A11`, subsystem `10EE:5052` (`docs/architecture.md` section 6.3). PG195 states register space defaults to BAR0 and may be placed in BAR0-BAR5 (`PG195` MSI-X capabilities text).
 
 ### 1.1 XDMA register-space targets (FACT, PG195 p.77)
 
-The DMA register bus uses address bits [15:12] as the target: `0` H2C channels, `1` C2H channels, `2` IRQ block, `3` Config block, `4` H2C SGDMA, `5` C2H SGDMA, `6` SGDMA common, `8` MSI-X; bits [11:8] select the channel for the H2C, C2H, H2C SGDMA and C2H SGDMA targets; bits [7:0] are the byte offset. PeriR uses H2C channel 0 and C2H channel 0 only (section 6 of `docs/architecture.md`). Register-level definitions are PG195's and are not repeated.
+The DMA register bus uses address bits [15:12] as the target: `0` H2C channels, `1` C2H channels, `2` IRQ block, `3` Config block, `4` H2C SGDMA, `5` C2H SGDMA, `6` SGDMA common, `8` MSI-X; bits [11:8] select the channel for the H2C, C2H, H2C SGDMA and C2H SGDMA targets; bits [7:0] are the byte offset. periR uses H2C channel 0 and C2H channel 0 only (section 6 of `docs/architecture.md`). Register-level definitions are PG195's and are not repeated.
 
-## 2. PeriR register window layout (DESIGN)
+## 2. periR register window layout (DESIGN)
 
 Window size 128 KiB (`0x00000`-`0x1FFFF`), byte addresses, all registers 32 bits, naturally aligned. A byte address inside the window that is not listed below is **unmapped**: reads and writes return an AXI error response (`SLVERR`), which USB reports as `E_BAD_ARG`. There is no silent success for unmapped addresses. **Over PCIe** a failed read (any `SLVERR`, or an address beyond the window) is answered as a normal completion with data `0xFFFFFFFF`, because an error completion could abort the CM4 CPU (Phase 3 review, `fpga/rtl/perir_axil_cdc.v`); a PCIe write error is not reported to the host (posted writes). **Over USB** the fabric gives the reason with the error, and the response carries `E_NOT_OWNER`, `E_BUSY`, `E_TIMEOUT` or `E_BAD_ARG` (mapping in `docs/data_formats.md` section 3.4, Phase 4). `RX_BLOCKS`, `RX_DROPPED`, `TX_BLOCKS`, `TX_BAD_BLOCK` and `TX_SEQ_GAPS` are the sums of the PCIe and USB branch counters; only one branch runs per direction at a time. The build sets `CAPS` = `0x1FF` (PCIE, USB, RX, TX, USB_RX_DECIM, USB_TX_INTERP, CS8, SPI_BRIDGE, ADI_1R1T) and `CAPS2.R_MAX` = 256.
 

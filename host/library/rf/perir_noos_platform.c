@@ -1,8 +1,8 @@
-/* SPDX-License-Identifier: LicenseRef-PeriR-NonCommercial-1.0 */
+/* SPDX-License-Identifier: LicenseRef-periR-NonCommercial-1.0 */
 /*
- * PeriR platform layer for the ADI no-OS AD9361 driver: the SPI, GPIO, delay and AXI-register
+ * periR platform layer for the ADI no-OS AD9361 driver: the SPI, GPIO, delay and AXI-register
  * hooks the driver calls (no_os_spi_platform_ops, no_os_gpio_platform_ops, no_os_udelay,
- * no_os_mdelay, no_os_get_time, no_os_axi_io_read/write), mapped onto the PeriR register window:
+ * no_os_mdelay, no_os_get_time, no_os_axi_io_read/write), mapped onto the periR register window:
  *
  *   SPI   AD9364 transfers become single-byte SPI_CMD words (docs/register_map.md section 5).
  *         A multi-byte access (instruction NB > 0) is split into bytes with the address
@@ -14,7 +14,7 @@
  *         each), so a delay starts after the writes before it on the FPGA and costs no extra
  *         USB round trip.
  *   GPIO  number 0 = RESETB (AD_CTRL.RESETB_RELEASE), number 1 = SYNC_IN (AD_CTRL.SYNC_IN).
- *   AXI   no_os_axi_io_* address = base + offset inside the PeriR window (ADI core at 0x10000).
+ *   AXI   no_os_axi_io_* address = base + offset inside the periR window (ADI core at 0x10000).
  *         These functions carry no device context, so the RF layer sets perir_rf_current
  *         (thread-local) while it holds the device lock.
  *   ALLOC no_os_malloc/calloc/free and the no_os_mutex_* calls are defined here instead of
@@ -288,7 +288,7 @@ static int32_t gpio_dir(struct no_os_gpio_desc *desc, uint8_t *dir)
 static int32_t gpio_in(struct no_os_gpio_desc *desc)
 {
     (void)desc;
-    return -ENOSYS;     /* both PeriR control pins are FPGA outputs */
+    return -ENOSYS;     /* both periR control pins are FPGA outputs */
 }
 
 const struct no_os_gpio_platform_ops perir_gpio_ops = {

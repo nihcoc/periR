@@ -1,4 +1,4 @@
-// PeriR - TX sample path (Verilog-2001), rf_clk domain.
+// periR - TX sample path (Verilog-2001), rf_clk domain.
 //
 // Answers each dac_valid_i0 request of the ADI core from the selected TX FIFO (first-word-
 // fall-through, 33 bits: bit 32 marks the last sample of a burst). docs/architecture.md 3.2:

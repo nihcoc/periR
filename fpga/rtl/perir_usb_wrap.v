@@ -1,4 +1,4 @@
-// PeriR - USB transport: FT2232HL Async 245 bridge, protocol and USB stream path
+// periR - USB transport: FT2232HL Async 245 bridge, protocol and USB stream path
 // (Verilog-2001). Phase 4.
 //
 //   sys_clk  perir_ft245         FT245 asynchronous FIFO master (pins)

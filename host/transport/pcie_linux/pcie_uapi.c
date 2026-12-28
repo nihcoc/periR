@@ -1,4 +1,4 @@
-/* SPDX-License-Identifier: LicenseRef-PeriR-NonCommercial-1.0 */
+/* SPDX-License-Identifier: LicenseRef-periR-NonCommercial-1.0 */
 /* Thin ioctl wrappers for the PCIe backend (see pcie_uapi.h). */
 #define _GNU_SOURCE
 #include <errno.h>

@@ -27,7 +27,7 @@ utilisation, IO, bus skew), `ip/` (generated XDMA IP) and checkpoints. `build/` 
 
 | Script | Purpose | Arguments | Environment | Output | Exit |
 |---|---|---|---|---|---|
-| `env.tcl` | shared settings, sourced by the others: part, source lists (PeriR RTL, ADI RTL and XDC), Vivado version check, register-generator check | none | `ADI_HDL_DIR` (default `references/repositories/adi-hdl`), `PERIR_BUILD` (default `build/`), `PERIR_PYTHON` (interpreter for the generator) | - | stops with a message if Vivado is not 2023.2 or a source is missing |
+| `env.tcl` | shared settings, sourced by the others: part, source lists (periR RTL, ADI RTL and XDC), Vivado version check, register-generator check | none | `ADI_HDL_DIR` (default `references/repositories/adi-hdl`), `PERIR_BUILD` (default `build/`), `PERIR_PYTHON` (interpreter for the generator) | - | stops with a message if Vivado is not 2023.2 or a source is missing |
 | `build.tcl` | non-project flow: XDMA IP generation (`fpga/ip/xdma_0.tcl`), synthesis, implementation, bitstream, reports, `BUILD_INFO.txt` | `-stage synth\|impl\|bit` (default `bit`), `-keep_core` (Phase 2 only, not needed now) | as `env.tcl` | `perir.bit`, `reports/`, checkpoints | 0 on success; 1 on any error, a stale generated header, failed routing, negative setup/hold slack or a violated bus-skew limit |
 | `write_cfgmem.tcl` | SPI-flash image for IC1 (Micron MT25QU128, 16 MB, 1.8 V, x4): Vivado memory part `mt25qu128-spi-x1_x2_x4`, `SPIx4` | none | `PERIR_BUILD` | `perir.bin`, `perir.prm` | 0 / 1 |
 | `program_device.tcl` | JTAG through the Vivado Hardware Manager: load `perir.bit`, or write `perir.bin` to the flash | `-flash` | `PERIR_HW_SERVER` (default `localhost:3121`), `PERIR_BUILD` | - | 0 / 1. **Designed-for** (no board yet) |
@@ -72,7 +72,7 @@ The FT2232HL only offers the Async 245 FIFO the FPGA expects when its EEPROM sel
 EEPROM once on a Windows PC with FTDI's **FT_PROG** utility (FTDI application note AN_124, "User
 Guide for FT_PROG"): for **Port A** set the hardware mode to **245 FIFO** and the driver to
 **D2XX Direct** (not Virtual COM Port); give the device a serial number and description you will
-recognise. In the hardware settings also choose **Self Powered** and **Suspend on DBUS7 Low**: PeriR has
+recognise. In the hardware settings also choose **Self Powered** and **Suspend on DBUS7 Low**: periR has
 its own supply and senses the USB cable on BCBUS7 (FT2232H data sheet v2.9, section 6.2, example 1).
 The menu names are as FTDI documents them (UNCONFIRMED against a specific FT_PROG
 version). Keep FTDI's VID:PID 0403:6010 unless you also change `host/udev/99-perir-ftdi.rules` and

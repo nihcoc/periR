@@ -10,7 +10,7 @@ Artix-7 FPGA · AD9364 transceiver · Raspberry Pi Compute Module 4
 
 [Hardware](#hardware) · [Status](#hardware-status-rev-b-untested) · [Software](#software) · [Schematics](#schematics) · [Layers](#board-layers) · [Parts](#bill-of-materials) · [Journal](perir-journal.md)
 
-<img width="850" alt="3D render of the PeriR rev B board" src="IMAGES/board_angle.png" />
+<img width="850" alt="3D render of the periR rev B board" src="IMAGES/board_angle.png" />
 
 *3D render of rev B with every part fitted. The Compute Module 4 plugs in on the back and is not shown.*
 
@@ -22,7 +22,7 @@ Artix-7 FPGA · AD9364 transceiver · Raspberry Pi Compute Module 4
 >
 > I use AI in this project, mainly [Claude](https://claude.com/claude-code) by Anthropic.
 >
-> - **Rev A hardware ([earlier files](https://github.com/nihcoc/PeriR/tree/a63ae45/HARDWARE)):** the schematics and PCB layout are my own work. I used AI to find datasheets and reference designs, help choose parts and clear up concepts, as noted in my [hardware journal](perir-journal.md).
+> - **Rev A hardware ([earlier files](https://github.com/nihcoc/periR/tree/a63ae45/HARDWARE)):** the schematics and PCB layout are my own work. I used AI to find datasheets and reference designs, help choose parts and clear up concepts, as noted in my [hardware journal](perir-journal.md).
 > - **Rev B hardware (current files):** Claude reviewed my rev A design, then made the schematic and PCB layout changes at my direction.
 > - **Firmware and software:** Claude wrote most of the FPGA design, the CM4 PCIe driver, the host library and apps, and their documentation, building on existing Analog Devices and AMD code. I made the design decisions and approved each phase. (I haven't verified any of the code as of December 2026. Consider it as a placeholder for now.)
 
@@ -115,7 +115,7 @@ Impedances were worked out for the JLC06161H-3313A stack-up with the [JLCPCB cal
 
 ## Hardware Status: Rev B (untested)
 
-Rev B is laid out but not made, and it may still change. The files in [`HARDWARE/`](HARDWARE) are rev B. The rev A files are [here](https://github.com/nihcoc/PeriR/tree/a63ae45/HARDWARE).
+Rev B is laid out but not made, and it may still change. The files in [`HARDWARE/`](HARDWARE) are rev B. The rev A files are [here](https://github.com/nihcoc/periR/tree/a63ae45/HARDWARE).
 
 ### Changes from Rev A
 
@@ -164,7 +164,7 @@ Everything needed to go from antenna samples to an SDR app is in this repo. It a
 | [`docs/`](docs) | Architecture, register map, data formats, API and guides |
 
 <p align="center">
-<img width="850" alt="PeriR radio app: spectrum and waterfall on the left, tuning, gain and transmit controls on the right" src="software/doc/ui-1280x720.png" />
+<img width="850" alt="periR radio app: spectrum and waterfall on the left, tuning, gain and transmit controls on the right" src="software/doc/ui-1280x720.png" />
 <br><sub>The radio app on a wide screen, fed a simulated signal. Not real reception.</sub>
 </p>
 
@@ -314,7 +314,7 @@ About **$485** excluding shipping for the rev A parts, including the CM4 and boa
 
 ## Licence
 
-PeriR is free for personal, educational and other non-commercial use under the [PeriR licence](LICENSE). The design files are public, but this is a source-available licence, not open source hardware: making or selling it commercially is not covered. The kernel driver is GPL-2.0, its shared headers are GPL-2.0 or MIT, and the generated GNU Radio example is GPL-3.0. Analog Devices code keeps its own licence. Details are in the [third-party notices](docs/third-party-notices.md).
+periR is free for personal, educational and other non-commercial use under the [periR licence](LICENSE). The design files are public, but this is a source-available licence, not open source hardware: making or selling it commercially is not covered. The kernel driver is GPL-2.0, its shared headers are GPL-2.0 or MIT, and the generated GNU Radio example is GPL-3.0. Analog Devices code keeps its own licence. Details are in the [third-party notices](docs/third-party-notices.md).
 
 ---
 

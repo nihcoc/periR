@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: LicenseRef-PeriR-NonCommercial-1.0
+// SPDX-License-Identifier: LicenseRef-periR-NonCommercial-1.0
 // Sample conversion between the wire formats (CS16, CS8) and the host formats (CS8, CS16,
 // CF32): docs/data_formats.md 1.2. Pure conversion, no resampling.
 #ifndef PERIR_CONVERT_H

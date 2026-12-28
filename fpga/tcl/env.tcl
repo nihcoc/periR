@@ -1,5 +1,5 @@
 ################################################################################
-## PeriR - shared Vivado environment (sourced by the other fpga/tcl scripts).
+## periR - shared Vivado environment (sourced by the other fpga/tcl scripts).
 ##
 ## Inputs (environment variables, all optional):
 ##   ADI_HDL_DIR   ADI HDL checkout, default <repo>/references/repositories/adi-hdl
@@ -10,7 +10,7 @@
 
 set perir_vivado_required "2023.2"
 if {[version -short] ne $perir_vivado_required} {
-  puts stderr "ERROR: PeriR needs Vivado $perir_vivado_required, this is [version -short]"
+  puts stderr "ERROR: periR needs Vivado $perir_vivado_required, this is [version -short]"
   exit 1
 }
 
@@ -30,7 +30,7 @@ if {[info exists ::env(PERIR_BUILD)]} {
 }
 set perir_reports [file join $perir_build reports]
 
-# ---------------------------------------------------------------- PeriR sources
+# ---------------------------------------------------------------- periR sources
 set perir_rtl_dir [file join $perir_root fpga rtl]
 set perir_rtl [list \
   perir_sync.v perir_snapshot.v perir_afifo.v perir_sfifo.v \
@@ -119,7 +119,7 @@ proc perir_check_files {} {
   }
 }
 
-# Run a PeriR Python script with the system interpreter. Vivado puts its own Python first
+# Run a periR Python script with the system interpreter. Vivado puts its own Python first
 # on PATH and sets PYTHONHOME/PYTHONPATH, so this uses $PERIR_PYTHON if set, otherwise the
 # first python3 (or python) on PATH outside the Vivado installation, with those two
 # variables removed for the child process. Returns the script output; errors propagate.

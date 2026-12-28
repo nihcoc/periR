@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: LicenseRef-PeriR-NonCommercial-1.0
+// SPDX-License-Identifier: LicenseRef-periR-NonCommercial-1.0
 // libperir streams (docs/host-api.md section 6): one RX and one TX stream per device. The
 // backend moves whole blocks (32-byte header + wire samples, docs/data_formats.md 2.2); this
 // layer checks headers, tracks the sample index, converts formats and builds TX blocks.

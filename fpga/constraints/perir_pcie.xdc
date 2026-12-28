@@ -1,5 +1,5 @@
 ################################################################################
-## PeriR PCIe constraints (Phase 3).
+## periR PCIe constraints (Phase 3).
 ##
 ## Pins: docs/interface_map.md section 2 (rev A and rev B identical): GTP Quad 216 lane 0,
 ## RX E4/E3 (MGTPRXP0/N0_216), TX H2/H1 (MGTPTXP0/N0_216), REFCLK0 D6/D5 (100 MHz from the

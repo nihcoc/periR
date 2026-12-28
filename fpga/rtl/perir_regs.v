@@ -1,4 +1,4 @@
-// PeriR - register blocks SYS, SPI, STRM, USBB, ADCTL (Verilog-2001), sys_clk domain.
+// periR - register blocks SYS, SPI, STRM, USBB, ADCTL (Verilog-2001), sys_clk domain.
 //
 // Contract: docs/register_map.md (generated summary in section 11, addresses from
 // fpga/rtl/perir_regs.vh) and docs/architecture.md section 5 (ownership, lease).

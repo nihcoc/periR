@@ -1,4 +1,4 @@
-// PeriR - TX block parser for the XDMA H2C stream (Verilog-2001), pcie_clk domain.
+// periR - TX block parser for the XDMA H2C stream (Verilog-2001), pcie_clk domain.
 //
 // Takes 4096-byte blocks (docs/data_formats.md 2.2-2.3) from H2C channel 0 as AXI4-Stream
 // packets of 64-bit beats (beat layout as in perir_rx_block) and writes their samples into

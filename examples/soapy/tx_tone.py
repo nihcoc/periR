@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-# SPDX-License-Identifier: LicenseRef-PeriR-NonCommercial-1.0
-"""Transmit one complex tone burst from a PeriR board through SoapySDR (SoapyPeriR, driver key `perir`).
+# SPDX-License-Identifier: LicenseRef-periR-NonCommercial-1.0
+"""Transmit one complex tone burst from a periR board through SoapySDR (SoapyPeriR, driver key `perir`).
 
 The burst is --duration seconds of exp(j*2*pi*tone*t) at --amplitude (0..1 of full scale), sent in
 MTU-sized writeStream calls; the last call carries SOAPY_SDR_END_BURST. writeStream blocks up to

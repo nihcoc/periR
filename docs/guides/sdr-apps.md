@@ -1,6 +1,6 @@
 # SDR applications
 
-Every application reaches PeriR through **SoapyPeriR**, the SoapySDR module with driver key
+Every application reaches periR through **SoapyPeriR**, the SoapySDR module with driver key
 `perir`, which calls only `libperir` (AGENTS.md rule 12). **Status: Designed-for** in every
 application below: written against each application's Soapy usage (sources inspected, Q12), never
 run with a board.
@@ -58,12 +58,12 @@ Soapy Custom Source/Sink with device string `driver=perir`. Example:
 ## GNU Radio (any version) and GQRX through gr-osmosdr
 
 Device string `soapy=0,driver=perir` (gr-osmosdr's Soapy backend; GQRX uses gr-osmosdr). gr-osmosdr
-also calls DC-offset, IQ-balance and time functions, which PeriR leaves unsupported.
+also calls DC-offset, IQ-balance and time functions, which periR leaves unsupported.
 
 ## SDR++
 
 `soapy_source` module, only in SDR++ builds that include SoapySDR support (it is off by default in
-some release builds, Q12). Select the PeriR device in the source list.
+some release builds, Q12). Select the periR device in the source list.
 
 ## SDRangel
 
@@ -71,12 +71,12 @@ SoapySDR input/output plugins (`plugins/samplesource/soapysdrinput`); select the
 
 ## CubicSDR
 
-Native SoapySDR support; the device appears as "PeriR ... [uri]".
+Native SoapySDR support; the device appears as "periR ... [uri]".
 
 ## SoapyRemote
 
 Run `SoapySDRServer --bind` on the CM4 and use `driver=remote,remote=<cm4 address>,remote:driver=perir`
-on the PC. The link is unencrypted; no CM4-to-PC network setup is defined by PeriR (Q13).
+on the PC. The link is unencrypted; no CM4-to-PC network setup is defined by periR (Q13).
 
 ## Python
 

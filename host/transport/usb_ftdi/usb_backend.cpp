@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: LicenseRef-PeriR-NonCommercial-1.0
+// SPDX-License-Identifier: LicenseRef-periR-NonCommercial-1.0
 // USB backend (docs/host-api.md section 8, docs/data_formats.md section 3). One I/O thread
 // reads the FT245 byte stream, parses frames and routes them: RSP to the waiting command,
 // RX_DATA to the RX block queue, EVT to the event flag. Commands follow 3.7: one outstanding

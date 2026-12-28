@@ -1,8 +1,8 @@
 # Data formats (Phase 1 contract)
 
-Status: Phase 1 design contract (approved 2026-11-07). The FPGA side of every format here is **Built** (blocks in Phase 3, the USB protocol, CIC and CS8 in Phase 4); the host side is Phase 5. Nothing has run on hardware. Labels: **FACT** = taken from a cited source; **DESIGN** = a PeriR decision made in Phase 1 (to be implemented and reviewed); **OPEN** = not yet decided (see `docs/known_open_questions.md`). The register-level definitions are in `docs/register_map.md`; the architecture is in `docs/architecture.md`.
+Status: Phase 1 design contract (approved 2026-11-07). The FPGA side of every format here is **Built** (blocks in Phase 3, the USB protocol, CIC and CS8 in Phase 4); the host side is Phase 5. Nothing has run on hardware. Labels: **FACT** = taken from a cited source; **DESIGN** = a periR decision made in Phase 1 (to be implemented and reviewed); **OPEN** = not yet decided (see `docs/known_open_questions.md`). The register-level definitions are in `docs/register_map.md`; the architecture is in `docs/architecture.md`.
 
-All multi-byte integers on every PeriR wire and in every PeriR register are **little-endian** (DESIGN). Bit 0 is the least significant bit.
+All multi-byte integers on every periR wire and in every periR register are **little-endian** (DESIGN). Bit 0 is the least significant bit.
 
 ## 1. Sample formats
 
@@ -12,7 +12,7 @@ All multi-byte integers on every PeriR wire and in every PeriR register are **li
 - `adc_valid_*`/`dac_valid_*` are 'reflective' of the sampling rate and the cores run at the interface clock (`index.rst:161-174`). For AD9364 in 1R1T the interface clock is twice the sample rate: the ADI reference design divides `l_clk` by 2 in 1R1T and by 4 in 2R2T (`projects/fmcomms2/common/fmcomms2_bd.tcl:70-71`). So in 1R1T one I/Q sample appears on the channel-0 ports (`adc_data_i0`, `adc_data_q0`, `adc_valid_i0`, `adc_valid_q0`) every second `l_clk` cycle.
 - The core exposes `adc_r1_mode` and `dac_r1_mode` as outputs driven by its own register bits (`axi_ad9361.v:149,164`), so single-channel mode must also be set in the ADI registers by the host library (register addresses in the ADI register map, not defined here).
 
-### 1.2 PeriR wire sample format (DESIGN)
+### 1.2 periR wire sample format (DESIGN)
 
 | Property | Value |
 |---|---|
@@ -21,7 +21,7 @@ All multi-byte integers on every PeriR wire and in every PeriR register are **li
 | Order | interleaved **I then Q**: bytes `I[7:0], I[15:8], Q[7:0], Q[15:8]` (one sample = 4 bytes = one 32-bit little-endian word `{Q[15:0], I[15:0]}`) |
 | Scaling RX | the FPGA shifts the ADI 16-bit RX word **left by 4** (the 4 LSBs are zero), so a full-scale 12-bit converter value (+/-2048) appears as +/-32768. Reason: both directions then have the same native full scale (32768) and the host library reports one full-scale value. The shift loses no information (the 4 LSBs are always zero). |
 | Scaling TX | the host sends full-scale 16-bit samples; the ADI TX core takes the 12 MSBs (FACT above), so TX needs no shift. The 4 LSBs written by the host are ignored by the converter. |
-| Native full scale | 32768 for RX and TX (SoapySDR `getNativeStreamFormat` -> `CS16`, `fullScale = 32768`). SoapyPlutoSDR instead reports 2048 for RX (`PlutoSDR_Streaming.cpp:29-38`); PeriR deliberately differs. |
+| Native full scale | 32768 for RX and TX (SoapySDR `getNativeStreamFormat` -> `CS16`, `fullScale = 32768`). SoapyPlutoSDR instead reports 2048 for RX (`PlutoSDR_Streaming.cpp:29-38`); periR deliberately differs. |
 | Second format | `CS8` (OPTIONAL, USB only): each component is the CS16 value divided by 256, **rounded half to even** (convergent rounding) and **saturated** to -128..+127; 2 bytes per sample (`I` then `Q`). Truncation (taking `[15:8]`) is not used because it always rounds down and adds a -0.5 LSB DC offset, a visible spike at the centre of an 8-bit spectrum; convergent rounding has no bias on average. Saturation is needed because values from `+0x7F80` up round to +128. |
 | Host-side formats | `CF32` and `CS16` are produced by the library from `CS16` (and `CS8` -> `CS16`) by pure conversion; `CF32 = CS16 / 32768.0f`. No resampling on the host (spec Section 4B). |
 
@@ -68,8 +68,8 @@ Direction semantics:
 
 - One block is one AXI4-Stream packet: `tlast` is asserted on the last beat of the 4096-byte block. The H2C and C2H stream interfaces are 64-bit wide in this design (PG195: 7-series Gen2 supports 64- and 128-bit datapaths).
 - C2H (RX): `tkeep` all ones for the whole 4096 bytes; the host uses the XDMA writeback entry (`WB Magic 0x52B4`, `Length`, `EOP`) to learn the packet length (PG195 pp.34-35). The writeback address must not cross a 4 KB boundary (PG195 pp.34-35).
-- H2C (TX): data delivered to the FPGA is packed per descriptor, with `tkeep` all ones except the last beat of a descriptor whose length is not a multiple of the datapath width; the DMA does not pack data across descriptors (PG195 pp.34-35). PeriR uses 4096-byte descriptors, so `tkeep` is always all ones.
-- The PeriR DMA ring contract (ownership, descriptor counts, interrupts) is in `docs/architecture.md` section 6.
+- H2C (TX): data delivered to the FPGA is packed per descriptor, with `tkeep` all ones except the last beat of a descriptor whose length is not a multiple of the datapath width; the DMA does not pack data across descriptors (PG195 pp.34-35). periR uses 4096-byte descriptors, so `tkeep` is always all ones.
+- The periR DMA ring contract (ownership, descriptor counts, interrupts) is in `docs/architecture.md` section 6.
 
 ## 3. USB byte-stream protocol (DESIGN)
 
@@ -109,7 +109,7 @@ Unknown `TYPE` or `OPCODE`: the FPGA answers `RSP` with `STATUS = E_UNSUPPORTED`
 
 ### 3.3 Command opcodes
 
-All register addresses are byte addresses in the PeriR register window of `docs/register_map.md`, 32-bit aligned. Reads and writes go through the same owner-checked register fabric as PCIe accesses (`docs/architecture.md` section 5).
+All register addresses are byte addresses in the periR register window of `docs/register_map.md`, 32-bit aligned. Reads and writes go through the same owner-checked register fabric as PCIe accesses (`docs/architecture.md` section 5).
 
 | `OPCODE` | Name | Request payload | Response data |
 |---|---|---|---|

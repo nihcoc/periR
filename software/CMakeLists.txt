@@ -1,5 +1,5 @@
-# SPDX-License-Identifier: LicenseRef-PeriR-NonCommercial-1.0
-# perir-ui: the PeriR handheld UI (Qt 5 Widgets, C++17). Reaches the hardware only through
+# SPDX-License-Identifier: LicenseRef-periR-NonCommercial-1.0
+# perir-ui: the periR handheld UI (Qt 5 Widgets, C++17). Reaches the hardware only through
 # libperir (host/library, AGENTS.md rule 12). Build:
 #   cmake -S software -B build/software && cmake --build build/software
 cmake_minimum_required(VERSION 3.16)

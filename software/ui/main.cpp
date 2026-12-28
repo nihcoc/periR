@@ -1,6 +1,6 @@
-// SPDX-License-Identifier: LicenseRef-PeriR-NonCommercial-1.0
+// SPDX-License-Identifier: LicenseRef-periR-NonCommercial-1.0
 // perir-ui [uri] [--fullscreen] [--screenshot <file>]
-// The PeriR handheld UI. uri defaults to pcie:0 (the CM4); usb:<serial> works as well. Runs on
+// The periR handheld UI. uri defaults to pcie:0 (the CM4); usb:<serial> works as well. Runs on
 // an HDMI monitor or DSI panel with -platform eglfs (always full screen) and on a desktop, where
 // --fullscreen or F11 fills the screen. --screenshot grabs the window
 // (720x1280) into a PNG once it is laid out and exits.
@@ -18,11 +18,11 @@
 int main(int argc, char **argv)
 {
     QApplication app(argc, argv);
-    QApplication::setOrganizationName(QStringLiteral("PeriR"));
+    QApplication::setOrganizationName(QStringLiteral("periR"));
     QApplication::setApplicationName(QStringLiteral("perir-ui"));
 
     QCommandLineParser cli;
-    cli.setApplicationDescription(QStringLiteral("PeriR handheld SDR UI"));
+    cli.setApplicationDescription(QStringLiteral("periR handheld SDR UI"));
     cli.addHelpOption();
     cli.addPositionalArgument(QStringLiteral("uri"), QStringLiteral("device URI (default pcie:0)"), QStringLiteral("[uri]"));
     QCommandLineOption shot(QStringLiteral("screenshot"),

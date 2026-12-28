@@ -1,5 +1,5 @@
 ################################################################################
-## PeriR - program the FPGA over JTAG (Vivado Hardware Manager).
+## periR - program the FPGA over JTAG (Vivado Hardware Manager).
 ##
 ## vivado -mode batch -nojournal -nolog -source fpga/tcl/program_device.tcl -tclargs [-flash]
 ##   (no option)  load build/perir.bit into the FPGA (lost at power-off)
@@ -29,7 +29,7 @@ if {[catch {
     if {![file exists $bit]} { error "$bit not found" }
     set_property PROGRAM.FILE $bit $dev
     program_hw_devices $dev
-    puts "PeriR: FPGA programmed with $bit"
+    puts "periR: FPGA programmed with $bit"
   } else {
     if {![file exists $bin]} { error "$bin not found; run fpga/tcl/write_cfgmem.tcl first" }
     set mem [create_hw_cfgmem -hw_device $dev [lindex [get_cfgmem_parts {mt25qu128-spi-x1_x2_x4}] 0]]
@@ -42,7 +42,7 @@ if {[catch {
     create_hw_bitstream -hw_device $dev [get_property PROGRAM.HW_CFGMEM_BITFILE $dev]
     program_hw_devices $dev
     program_hw_cfgmem -hw_cfgmem $mem
-    puts "PeriR: SPI flash written with $bin"
+    puts "periR: SPI flash written with $bin"
   }
   close_hw_target
   disconnect_hw_server

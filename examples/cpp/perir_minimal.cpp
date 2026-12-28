@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: LicenseRef-PeriR-NonCommercial-1.0
+// SPDX-License-Identifier: LicenseRef-periR-NonCommercial-1.0
 // The smallest C++ client of libperir (host/library/include/perir.h): open the first device,
 // acquire it, initialise the AD9364, set the RX rate and frequency, read one buffer from an RX
 // stream, print the device status and close. Designed-for: not run on hardware.

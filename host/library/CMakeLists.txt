@@ -1,5 +1,5 @@
-# SPDX-License-Identifier: LicenseRef-PeriR-NonCommercial-1.0
-# libperir: PeriR host library (docs/host-api.md). Linux: libperir.so with the PCIe and libftdi1
+# SPDX-License-Identifier: LicenseRef-periR-NonCommercial-1.0
+# libperir: periR host library (docs/host-api.md). Linux: libperir.so with the PCIe and libftdi1
 # USB backends. Windows: perir.dll with the D2XX USB backend (ftd2xx.dll loaded at run time),
 # native MSVC/MinGW or cross-compiled with cmake/mingw-w64-x86_64.cmake.
 cmake_minimum_required(VERSION 3.16)
@@ -14,7 +14,7 @@ set(CMAKE_C_VISIBILITY_PRESET hidden)
 set(CMAKE_CXX_VISIBILITY_PRESET hidden)
 
 option(PERIR_RF_VERBOSE "print ADI driver messages to stdout" OFF)
-option(PERIR_WERROR "treat warnings in PeriR sources as errors" ON)
+option(PERIR_WERROR "treat warnings in periR sources as errors" ON)
 option(PERIR_WITH_USB "build the FT2232HL USB transport (OFF for the CM4, which uses PCIe only)" ON)
 
 get_filename_component(PERIR_ROOT "${CMAKE_CURRENT_SOURCE_DIR}/../.." ABSOLUTE)
@@ -41,13 +41,13 @@ set(NOOS_INCLUDES
   ${NOOS}/drivers/axi_core/axi_dac_core
   ${NOOS}/include)
 target_include_directories(perir_noos PRIVATE ${NOOS_INCLUDES})
-# the ADI sources are compiled as published; their warnings are not PeriR's to fix
+# the ADI sources are compiled as published; their warnings are not periR's to fix
 target_compile_options(perir_noos PRIVATE -w)
 if(PERIR_RF_VERBOSE)
   target_compile_definitions(perir_noos PRIVATE PERIR_RF_VERBOSE)
 endif()
 
-# ---------------------------------------------------------------- PeriR sources
+# ---------------------------------------------------------------- periR sources
 set(PERIR_C_SOURCES
   rf/perir_rf.c
   rf/perir_noos_platform.c

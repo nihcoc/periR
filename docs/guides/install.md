@@ -1,11 +1,11 @@
 # Installation
 
-What to install on each machine that builds or uses PeriR. Versions are the ones the
+What to install on each machine that builds or uses periR. Versions are the ones the
 project was built with (`docs/final_report.md`); other versions are UNCONFIRMED.
 
 Status labels used in every guide: **Built** (the command ran successfully on the project's
 build host), **Designed-for** (written against the documented interface, never run),
-**UNCONFIRMED**. Nothing in PeriR has been run on a board yet; the FPGA design targets the
+**UNCONFIRMED**. Nothing in periR has been run on a board yet; the FPGA design targets the
 rev B board, which is laid out but not made yet (`docs/known_open_questions.md` Q50).
 
 ## Machines
@@ -20,7 +20,7 @@ rev B board, which is laid out but not made yet (`docs/known_open_questions.md` 
 ## Getting the sources
 
 ```bash
-git clone <your PeriR repository> PeriR && cd PeriR
+git clone <your periR repository> periR && cd periR
 python3 scripts/fetch_references.py list
 python3 scripts/fetch_references.py fetch --group core
 python3 scripts/fetch_references.py fetch --id adi-hdl --locked

@@ -1,4 +1,4 @@
-// PeriR - CIC gain normalisation (Verilog-2001), rf_clk domain.
+// periR - CIC gain normalisation (Verilog-2001), rf_clk domain.
 //
 // y = round(v / P) for the CIC gain P (R^4 for the decimator, R^3 for the interpolator),
 // computed as y = round(v * m / 2^(s + 16)) with s = floor(log2 P) and m = round(2^(s+16) / P)

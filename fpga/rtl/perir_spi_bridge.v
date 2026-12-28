@@ -1,4 +1,4 @@
-// PeriR - AD9364 SPI bridge (Verilog-2001), sys_clk domain.
+// periR - AD9364 SPI bridge (Verilog-2001), sys_clk domain.
 //
 // Contract: docs/register_map.md section 5 (SPI_CTRL, SPI_STATUS, SPI_CMD, SPI_RSP, SPI_LEVEL)
 // and docs/architecture.md section 7.

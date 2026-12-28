@@ -1,4 +1,4 @@
-// PeriR - AXI4-Lite clock crossing, XDMA master (pcie_clk) -> register fabric (sys_clk).
+// periR - AXI4-Lite clock crossing, XDMA master (pcie_clk) -> register fabric (sys_clk).
 // Verilog-2001.
 //
 // One transaction at a time (docs/architecture.md section 4: single-outstanding handshake
@@ -10,7 +10,7 @@
 // side samples them (they only change while the toggles say the other side is not looking);
 // they need no constraint beyond the clock groups in fpga/constraints/perir_pcie.xdc.
 //
-// Window: the PeriR register window is 128 KiB (17 address bits). An XDMA address at or above
+// Window: the periR register window is 128 KiB (17 address bits). An XDMA address at or above
 // it never reaches the fabric. Every access is a single 32-bit word (PG195: the 7-series Gen2
 // AXI4-Lite master issues 1-DW transactions).
 //

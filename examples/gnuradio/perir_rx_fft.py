@@ -5,9 +5,9 @@
 # SPDX-License-Identifier: GPL-3.0
 #
 # GNU Radio Python Flow Graph
-# Title: PeriR RX FFT
-# Author: PeriR
-# Description: PeriR RX spectrum: gr-soapy Soapy Custom Source (driver=perir, SoapyPeriR) into a QT GUI frequency sink and waterfall. Designed-for: not run on hardware.
+# Title: periR RX FFT
+# Author: periR
+# Description: periR RX spectrum: gr-soapy Soapy Custom Source (driver=perir, SoapyPeriR) into a QT GUI frequency sink and waterfall. Designed-for: not run on hardware.
 # GNU Radio version: 3.10.1.1
 
 from packaging.version import Version as StrictVersion
@@ -44,9 +44,9 @@ from gnuradio import qtgui
 class perir_rx_fft(gr.top_block, Qt.QWidget):
 
     def __init__(self):
-        gr.top_block.__init__(self, "PeriR RX FFT", catch_exceptions=True)
+        gr.top_block.__init__(self, "periR RX FFT", catch_exceptions=True)
         Qt.QWidget.__init__(self)
-        self.setWindowTitle("PeriR RX FFT")
+        self.setWindowTitle("periR RX FFT")
         qtgui.util.check_set_qss()
         try:
             self.setWindowIcon(Qt.QIcon.fromTheme('gnuradio-grc'))
@@ -121,7 +121,7 @@ class perir_rx_fft(gr.top_block, Qt.QWidget):
             window.WIN_BLACKMAN_hARRIS, #wintype
             center_freq, #fc
             samp_rate, #bw
-            "PeriR waterfall", #name
+            "periR waterfall", #name
             1, #number of inputs
             None # parent
         )
@@ -160,7 +160,7 @@ class perir_rx_fft(gr.top_block, Qt.QWidget):
             window.WIN_BLACKMAN_hARRIS, #wintype
             center_freq, #fc
             samp_rate, #bw
-            "PeriR spectrum", #name
+            "periR spectrum", #name
             1,
             None # parent
         )

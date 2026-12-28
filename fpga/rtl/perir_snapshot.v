@@ -1,4 +1,4 @@
-// PeriR - free-running snapshot of a multi-bit value into another clock domain.
+// periR - free-running snapshot of a multi-bit value into another clock domain.
 //
 // The source domain keeps publishing its value: whenever the previous copy has been
 // acknowledged it captures the value and flips a request toggle; the destination

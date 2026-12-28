@@ -30,7 +30,7 @@
         "pcie",
         "hw-refs"
       ],
-      "note": "CM4 + XC7A35T-2FGG484C baseboard. Hardware precedent only; NOT PeriR's package/pinout."
+      "note": "CM4 + XC7A35T-2FGG484C baseboard. Hardware precedent only; NOT periR's package/pinout."
     },
     {
       "id": "adi-hdl",
@@ -73,7 +73,7 @@
         "core",
         "pcie"
       ],
-      "note": "Migen/LiteX-generated; reference unless generated Verilog is reproducible under PeriR constraints."
+      "note": "Migen/LiteX-generated; reference unless generated Verilog is reproducible under periR constraints."
     },
     {
       "id": "ft245-interface",
@@ -252,7 +252,7 @@
       "groups": [
         "ftdi"
       ],
-      "note": "SystemVerilog FT245 async/sync cores: reference only (PeriR RTL must be Verilog-2001); verify license."
+      "note": "SystemVerilog FT245 async/sync cores: reference only (periR RTL must be Verilog-2001); verify license."
     },
     {
       "id": "libftdi",
@@ -379,7 +379,7 @@
     },
     {
       "id": "perir-main",
-      "url": "https://github.com/nihcoc/PeriR",
+      "url": "https://github.com/nihcoc/periR",
       "ref": "main",
       "groups": [
         "core"

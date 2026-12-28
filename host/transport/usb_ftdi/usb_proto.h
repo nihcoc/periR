@@ -1,5 +1,5 @@
-// SPDX-License-Identifier: LicenseRef-PeriR-NonCommercial-1.0
-// PeriR USB byte-stream protocol, host side (docs/data_formats.md section 3): frame encoder
+// SPDX-License-Identifier: LicenseRef-periR-NonCommercial-1.0
+// periR USB byte-stream protocol, host side (docs/data_formats.md section 3): frame encoder
 // and a parser that accepts arbitrary read chunks and resynchronises exactly as the FPGA does
 // (on any header or payload failure one byte is discarded and the scan restarts).
 #ifndef PERIR_USB_PROTO_H

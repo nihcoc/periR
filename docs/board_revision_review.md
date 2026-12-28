@@ -4,7 +4,7 @@ Status: review of the rev A design as committed in `perir-main` (`references/rep
 
 **Method.** Every pad of `PeriSDR.kicad_pcb` (KiCad 10, 1,627 pads) was extracted with its net and pin function, and the connectivity was checked against the vendor documents in `references/docs/`: AMD UG470 (configuration), UG472 (clocking), UG482 (GTP), the package file `xc7a50tcsg325pkg.txt`; the AD9364 data sheet Rev. C, UG-672 and UG-673; the FT2232H data sheet v2.9; the CM4 data sheet. This is a **connectivity review only**: layout (impedance, length matching, decoupling placement, stack-up), RF matching and thermal design were not reviewed. Items marked *VERIFY* depend on a part data sheet that is not in `references/` (PGA-102+, TPS62130A, MT25QU128, TCM1-63AX+, ECS-TXO-32CSMV). Pad references below are `ref.pad`.
 
-**Addendum 2026-11-11.** Section 7 adds an impedance and length-matching review of the newer board file `PeriR - BoardFiles/PeriSDR.kicad_pcb` (saved 2026-09-26; pad-to-net identical to the `perir-main` copy) against the JLC06161H-3313A stack-up the owner has chosen (items B21-B28).
+**Addendum 2026-11-11.** Section 7 adds an impedance and length-matching review of the newer board file `periR - BoardFiles/PeriSDR.kicad_pcb` (saved 2026-09-26; pad-to-net identical to the `perir-main` copy) against the JLC06161H-3313A stack-up the owner has chosen (items B21-B28).
 
 ## 1. Must fix
 
@@ -158,7 +158,7 @@ The L3 numbers assume B21 is done (GND on L4 under the bus). If L4 stays a power
 
 ## 8. Owner decisions for the rev B work (2026-11-11)
 
-Rev B is edited in `PeriR - BoardFiles/` (top-level `PeriSDR.kicad_*`; its own git repository, rev A baseline commit `0c27225`). KiCad 10.0.8 `kicad-cli` is used for ERC/DRC.
+Rev B is edited in `periR - BoardFiles/` (top-level `PeriSDR.kicad_*`; its own git repository, rev A baseline commit `0c27225`). KiCad 10.0.8 `kicad-cli` is used for ERC/DRC.
 
 | Item | Decision (owner) |
 |---|---|
@@ -172,7 +172,7 @@ Rev B is edited in `PeriR - BoardFiles/` (top-level `PeriSDR.kicad_*`; its own g
 
 Defaults taken where the owner was not asked (change on request): B3 LED topology per the CM4 data sheet; B13 `FSW` level per the TPS62130A data sheet; B10 `AUXADC` to GND; B15 `VCCBATT` to GND; B16 pull-ups on flash `RESET#` and `FCS_B`; B18 XADC `VP`/`VN` to `GNDADC`; B19 `CLK_OUT` not moved; J13 stays removed (the PCB has two SMAs); EEPROM is a 3.3 V 93LC46B-class SOIC-8 (Q1).
 
-**Status 2026-11-11 (evening).** The rev B **schematic** is done in `PeriR - BoardFiles/` (B1-B6, B9-B12, B14-B18, C322; B15 ties `VCCBATT` to +1V8 rather than GND; C95 joins on the TCXO side of the new series capacitor C327; B13 needs no change, the TPS62130A data sheet recommends `FSW` on `PG`). The owner then asked for `PeriSDR.kicad_pcb` to be put back to the rev A baseline, so the **PCB is rev A and does not match the rev B schematic**. The scripted PCB attempt (part placement, eFuse/USB/RF copper) is kept in the board repository history (commits `dde2ef3`..`84b5651`) and `tools/revb/`, not in the current file. The 74 pins in `fpga/constraints/perir_pins.xdc` match the rev B schematic netlist.
+**Status 2026-11-11 (evening).** The rev B **schematic** is done in `periR - BoardFiles/` (B1-B6, B9-B12, B14-B18, C322; B15 ties `VCCBATT` to +1V8 rather than GND; C95 joins on the TCXO side of the new series capacitor C327; B13 needs no change, the TPS62130A data sheet recommends `FSW` on `PG`). The owner then asked for `PeriSDR.kicad_pcb` to be put back to the rev A baseline, so the **PCB is rev A and does not match the rev B schematic**. The scripted PCB attempt (part placement, eFuse/USB/RF copper) is kept in the board repository history (commits `dde2ef3`..`84b5651`) and `tools/revb/`, not in the current file. The 74 pins in `fpga/constraints/perir_pins.xdc` match the rev B schematic netlist.
 
 **Status 2026-12-22.** The rev B **PCB** is done (board repository commit `83e02f0`, steps 5-23) and matches the schematic. **B11 changed:** `CTRL_IN0-3` are tied to GND at the AD9364 instead of going to N2/N4/L2/P5, so the FPGA design no longer has these outputs. The remaining 70 constrained pins match the PCB pads. Matching on the PCB (track lengths): AD9364 receive pairs 31.8-35.4 mm, transmit pairs 36.2-36.4 mm, at most 0.11 mm within a pair. That is about 25 ps across the receive bus at most, far inside what the interface tuning at run time covers, so no I/O timing constraint changed.
 

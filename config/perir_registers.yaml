@@ -1,4 +1,4 @@
-# PeriR register and protocol definition: the single source.
+# periR register and protocol definition: the single source.
 #
 # scripts/gen_registers.py turns this file into
 #   fpga/rtl/perir_regs.vh          (Verilog defines, Phase 2)
@@ -85,7 +85,7 @@ constants:
 # (the XDMA customisation), so the IP and the kernel module cannot disagree.
 pcie:
   VENDOR_ID:           {value: 0x10EE,   desc: "AMD vendor ID (acceptable for a non-commercial board, Q39)"}
-  DEVICE_ID:           {value: 0x7A11,   desc: "PeriR device ID (non-default, so AMD's XDMA driver does not bind)"}
+  DEVICE_ID:           {value: 0x7A11,   desc: "periR device ID (non-default, so AMD's XDMA driver does not bind)"}
   SUBSYS_VENDOR_ID:    {value: 0x10EE,   desc: "subsystem vendor ID"}
   SUBSYS_ID:           {value: 0x5052,   desc: 'subsystem ID, ASCII "PR"'}
   CLASS_CODE:          {value: 0x118000, desc: "signal-processing controller, other (the IP default 070001 is a 16450 UART class)"}
@@ -94,7 +94,7 @@ pcie:
   IRQ_EVERY_DEFAULT:   {value: 8,        desc: "Completed bit (interrupt) on every K-th descriptor"}
 
 # XDMA DMA register space in BAR1 (PG195 v4.1, "PCIe to DMA Address Format":
-# address = target[15:12] | channel[11:8] | byte offset[7:0]). Only what PeriR uses. C header only.
+# address = target[15:12] | channel[11:8] | byte offset[7:0]). Only what periR uses. C header only.
 xdma:
   H2C0_BASE:           {value: 0x0000, desc: "target 0x0 H2C channel 0 (PG195 H2C Channel Registers)"}
   C2H0_BASE:           {value: 0x1000, desc: "target 0x1 C2H channel 0"}

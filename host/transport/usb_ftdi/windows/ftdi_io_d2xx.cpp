@@ -1,7 +1,7 @@
-// SPDX-License-Identifier: LicenseRef-PeriR-NonCommercial-1.0
+// SPDX-License-Identifier: LicenseRef-periR-NonCommercial-1.0
 // FT2232HL channel A over FTDI D2XX on Windows (spec Section 6: D2XX on Windows, never a
 // virtual COM port, never WinUSB/Zadig). ftd2xx.dll comes with FTDI's driver package and is
-// loaded at run time, so PeriR ships no FTDI binary or header: the few declarations below are
+// loaded at run time, so periR ships no FTDI binary or header: the few declarations below are
 // written from the D2XX Programmer's Guide (function prototypes in its chapters 3-4, constant
 // values in its appendix: FT_OK 0, FT_OPEN_BY_SERIAL_NUMBER 1, FT_DEVICE_2232H 6,
 // FT_PURGE_RX 1, FT_PURGE_TX 2). On a multi-port device D2XX appends the channel letter to the

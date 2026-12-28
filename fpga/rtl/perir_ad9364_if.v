@@ -1,4 +1,4 @@
-// PeriR - AD9364 interface: wrapper around the unmodified ADI axi_ad9361 core (Verilog-2001).
+// periR - AD9364 interface: wrapper around the unmodified ADI axi_ad9361 core (Verilog-2001).
 //
 // ADI HDL tag 2023_R2_p1 (commit d146370c10fd), library/axi_ad9361/axi_ad9361.v, used from
 // $ADI_HDL_DIR without changes (licence: GPL-2.0 OR ADIBSD per file; docs/third-party-notices.md).

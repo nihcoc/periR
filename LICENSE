@@ -1,14 +1,14 @@
-# PeriR Non-Commercial Hardware License v1.0
+# periR Non-Commercial Hardware License v1.0
 
 **Copyright © 2026 Alfred Jacob Vipin. All rights reserved except as expressly granted below.**
 
 ## 1. Purpose
 
-This License governs the use, reproduction, modification, and distribution of the PeriR hardware and associated design materials.
+This License governs the use, reproduction, modification, and distribution of the periR hardware and associated design materials.
 
-The purpose of this License is to make the PeriR design freely available for personal, educational, research, and other non-commercial purposes while reserving commercial manufacturing, sale, and commercial exploitation rights to the copyright holder.
+The purpose of this License is to make the periR design freely available for personal, educational, research, and other non-commercial purposes while reserving commercial manufacturing, sale, and commercial exploitation rights to the copyright holder.
 
-PeriR is **source-available hardware** under this License and is not represented as Open Source Hardware under the Open Source Hardware Definition.
+periR is **source-available hardware** under this License and is not represented as Open Source Hardware under the Open Source Hardware Definition.
 
 ## 2. Definitions
 
@@ -16,11 +16,11 @@ For purposes of this License:
 
 ### 2.1 "Licensor"
 
-"Licensor" means Alfred Jacob Vipin, the copyright holder of the PeriR materials covered by this License.
+"Licensor" means Alfred Jacob Vipin, the copyright holder of the periR materials covered by this License.
 
-### 2.2 "PeriR"
+### 2.2 "periR"
 
-"PeriR" means the hardware project identified as "PeriR" by the Licensor, including any specific release, revision, or version identified by the project repository.
+"periR" means the hardware project identified as "periR" by the Licensor, including any specific release, revision, or version identified by the project repository.
 
 ### 2.3 "Licensed Materials"
 
@@ -40,7 +40,7 @@ For purposes of this License:
 * Documentation and technical drawings
 * Other files expressly identified by the Licensor as being covered by this License
 
-Materials belonging to third parties are not included merely because they are distributed alongside PeriR.
+Materials belonging to third parties are not included merely because they are distributed alongside periR.
 
 ### 2.4 "Derivative Design"
 
@@ -55,19 +55,19 @@ A Derivative Design includes, without limitation:
 * Designs incorporating substantial portions of the Licensed Materials
 * Designs that reproduce substantial functional or expressive portions of the Licensed Materials
 
-A design that merely communicates with, interoperates with, or is independently designed to be compatible with PeriR is not automatically a Derivative Design.
+A design that merely communicates with, interoperates with, or is independently designed to be compatible with periR is not automatically a Derivative Design.
 
 ### 2.5 "Personal Use"
 
 "Personal Use" means use by an individual for purposes that are not primarily intended to generate monetary compensation or commercial advantage.
 
-Personal Use includes building, testing, studying, modifying, and operating PeriR for one's own use.
+Personal Use includes building, testing, studying, modifying, and operating periR for one's own use.
 
 ### 2.6 "Educational Use"
 
 "Educational Use" means use for teaching, learning, coursework, school projects, university projects, student competitions, laboratory exercises, demonstrations, or academic research where the use is not primarily intended to generate commercial revenue.
 
-Educational institutions may reproduce reasonable quantities of PeriR hardware for educational activities.
+Educational institutions may reproduce reasonable quantities of periR hardware for educational activities.
 
 ### 2.7 "Research Use"
 
@@ -87,17 +87,17 @@ Non-Commercial Use includes Personal Use, Educational Use, and qualifying Resear
 
 Commercial Use includes, without limitation:
 
-1. Manufacturing PeriR hardware for sale.
-2. Manufacturing kits substantially based on PeriR for sale.
-3. Selling PeriR hardware or Derivative Designs.
-4. Offering PeriR hardware as a commercial product.
-5. Incorporating substantial portions of PeriR into a commercial hardware product.
-6. Manufacturing PeriR hardware on behalf of another party for commercial distribution.
+1. Manufacturing periR hardware for sale.
+2. Manufacturing kits substantially based on periR for sale.
+3. Selling periR hardware or Derivative Designs.
+4. Offering periR hardware as a commercial product.
+5. Incorporating substantial portions of periR into a commercial hardware product.
+6. Manufacturing periR hardware on behalf of another party for commercial distribution.
 7. Licensing or sublicensing the Licensed Materials for commercial purposes.
 8. Using the Licensed Materials as a substantial part of a commercial service.
 9. Offering a commercial product whose primary value is derived from the Licensed Materials.
 
-Commercial Use does **not** include merely discussing PeriR, reviewing it, publishing research about it, or independently creating a compatible product that does not constitute a Derivative Design.
+Commercial Use does **not** include merely discussing periR, reviewing it, publishing research about it, or independently creating a compatible product that does not constitute a Derivative Design.
 
 ### 2.10 "Manufacture"
 
@@ -109,13 +109,13 @@ Commercial Use does **not** include merely discussing PeriR, reviewing it, publi
 
 ### 2.12 "Attribution"
 
-"Attribution" means clearly identifying PeriR and the Licensor as the original source of the Licensed Materials.
+"Attribution" means clearly identifying periR and the Licensor as the original source of the Licensed Materials.
 
 The minimum attribution shall state:
 
-> "Based on PeriR by Alfred Jacob Vipin."
+> "Based on periR by Alfred Jacob Vipin."
 
-Where reasonably practical, the attribution should also include a link to the official PeriR repository.
+Where reasonably practical, the attribution should also include a link to the official periR repository.
 
 ## 3. Copyright Grant
 
@@ -139,13 +139,13 @@ Students, teachers, educational institutions, and researchers may use the Licens
 
 Students may:
 
-* build PeriR hardware;
-* modify PeriR hardware;
+* build periR hardware;
+* modify periR hardware;
 * manufacture individual boards for educational projects;
-* use PeriR in school or university projects;
-* use PeriR in non-commercial competitions;
+* use periR in school or university projects;
+* use periR in non-commercial competitions;
 * publish photographs and demonstrations of their builds;
-* publish technical reports and research involving PeriR; and
+* publish technical reports and research involving periR; and
 * create and share Non-Commercial Derivative Designs.
 
 Attribution must be retained.
@@ -159,7 +159,7 @@ You may distribute the Licensed Materials and Non-Commercial Derivative Designs 
 3. You provide attribution to the Licensor.
 4. You clearly identify modifications that you have made.
 5. You do not imply that the Licensor endorses, manufactures, warrants, or supports your modified version.
-6. You do not remove or obscure PeriR attribution notices.
+6. You do not remove or obscure periR attribution notices.
 
 Reasonable costs associated with physical reproduction, such as materials, PCB fabrication, shipping, or media costs, may be recovered on a cost-recovery basis provided that the transaction is not primarily intended to generate commercial profit.
 
@@ -169,13 +169,13 @@ You may create Derivative Designs for Non-Commercial Use.
 
 When distributing a Derivative Design, you must:
 
-* identify that the design is derived from PeriR;
+* identify that the design is derived from periR;
 * retain the original copyright notice;
-* identify the changes made to PeriR;
+* identify the changes made to periR;
 * include a copy of this License or a reference to it; and
 * preserve the required attribution.
 
-You may not represent a Derivative Design as the original PeriR design.
+You may not represent a Derivative Design as the original periR design.
 
 ## 7. Commercial Use Requires Separate Permission
 
@@ -183,11 +183,11 @@ The rights granted by this License do **not** include Commercial Use.
 
 No person or organization may, without a separate written commercial license from the Licensor:
 
-* manufacture PeriR for commercial sale;
-* sell PeriR hardware;
-* sell kits substantially based on PeriR;
+* manufacture periR for commercial sale;
+* sell periR hardware;
+* sell kits substantially based on periR;
 * manufacture a Derivative Design for commercial sale;
-* incorporate substantial portions of PeriR into a commercial product; or
+* incorporate substantial portions of periR into a commercial product; or
 * commercially license or sublicense the Licensed Materials.
 
 A person or organization wishing to engage in Commercial Use must contact the Licensor and obtain a separate written commercial license before commencing such use.
@@ -208,12 +208,12 @@ No commercial license is granted merely because a person requests one.
 
 ## 8. Attribution
 
-Any public distribution, publication, demonstration, or presentation substantially involving PeriR must provide reasonable attribution.
+Any public distribution, publication, demonstration, or presentation substantially involving periR must provide reasonable attribution.
 
 The following attribution is sufficient:
 
-> **PeriR by Alfred Jacob Vipin
-> Original project: https://github.com/nihcoc/PeriR/
+> **periR by Alfred Jacob Vipin
+> Original project: https://github.com/nihcoc/periR/
 
 Attribution must not be presented in a manner that suggests endorsement, sponsorship, certification, or partnership with the Licensor unless separately authorized in writing.
 
@@ -221,7 +221,7 @@ Attribution must not be presented in a manner that suggests endorsement, sponsor
 
 This License does not grant permission to use trademarks, logos, project names, or other branding belonging to the Licensor except as reasonably necessary to provide attribution.
 
-"PeriR" and associated project branding may not be used to imply that a modified or independently manufactured product is an official PeriR product without written permission.
+"periR" and associated project branding may not be used to imply that a modified or independently manufactured product is an official periR product without written permission.
 
 The Licensor may require substantially modified products to use a different product name.
 
@@ -233,7 +233,7 @@ Such materials are not automatically covered by this License.
 
 You must comply with the applicable license terms of those third-party materials.
 
-Where practical, the PeriR repository will identify significant third-party materials and their applicable licenses.
+Where practical, the periR repository will identify significant third-party materials and their applicable licenses.
 
 ## 11. Patents
 
@@ -271,7 +271,7 @@ The Licensor may reinstate this License at their discretion if the violation is 
 
 ## 15. No Endorsement
 
-Use of PeriR does not imply that the Licensor endorses, sponsors, manufactures, warrants, or supports any person, organization, product, or Derivative Design.
+Use of periR does not imply that the Licensor endorses, sponsors, manufactures, warrants, or supports any person, organization, product, or Derivative Design.
 
 ## 16. Reservation of Rights
 
@@ -289,7 +289,7 @@ You may continue using an older release under its original license unless that l
 
 ## 18. No Requirement to Release Future Versions
 
-The Licensor is not obligated to publish future versions, improvements, updates, revisions, source files, or additional documentation for PeriR.
+The Licensor is not obligated to publish future versions, improvements, updates, revisions, source files, or additional documentation for periR.
 
 ## 19. Severability
 
@@ -312,8 +312,8 @@ A separate written commercial license signed by the Licensor may override the te
 For commercial licensing, permissions, or other inquiries:
 
 **Licensor:** Alfred Jacob Vipin
-**Project:** PeriR
-**Repository:** https://github.com/nihcoc/PeriR
+**Project:** periR
+**Repository:** https://github.com/nihcoc/periR
 **Contact:** alfredjacobv@gmail.com
 
 ---

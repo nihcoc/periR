@@ -1,4 +1,4 @@
-// PeriR - USB RX CIC decimator (Verilog-2001), rf_clk domain.
+// periR - USB RX CIC decimator (Verilog-2001), rf_clk domain.
 //
 // Owner decision Q43 (2026-11-08): 4-stage CIC, differential delay 1, R = 1 .. 256, no
 // compensation FIR (docs/data_formats.md 4.1). Structure for I and Q:

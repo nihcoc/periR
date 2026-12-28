@@ -1,6 +1,6 @@
-/* SPDX-License-Identifier: LicenseRef-PeriR-NonCommercial-1.0 */
+/* SPDX-License-Identifier: LicenseRef-periR-NonCommercial-1.0 */
 /*
- * C wrappers around the PeriR kernel module ioctls (host/driver/include/perir_uapi.h). They
+ * C wrappers around the periR kernel module ioctls (host/driver/include/perir_uapi.h). They
  * live in a C file because the uapi's `struct perir_status` and libperir's `perir_status`
  * typedef cannot share one C++ scope (C keeps struct tags apart). Each call returns 0 or a
  * negative errno.

@@ -1,5 +1,5 @@
-// SPDX-License-Identifier: LicenseRef-PeriR-NonCommercial-1.0
-// PeriR's own radix-2 FFT (iterative, decimation in time, in place). No external DSP library.
+// SPDX-License-Identifier: LicenseRef-periR-NonCommercial-1.0
+// periR's own radix-2 FFT (iterative, decimation in time, in place). No external DSP library.
 #ifndef PERIR_DSP_FFT_HPP
 #define PERIR_DSP_FFT_HPP
 

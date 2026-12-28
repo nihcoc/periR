@@ -1,5 +1,5 @@
 ################################################################################
-## PeriR - headless non-project build: synthesis, implementation, bitstream.
+## periR - headless non-project build: synthesis, implementation, bitstream.
 ##
 ## vivado -mode batch -nojournal -nolog -source fpga/tcl/build.tcl -tclargs [options]
 ##   -stage synth|impl|bit   last stage to run (default bit)
@@ -72,7 +72,7 @@ if {[catch {
   write_checkpoint -force [file join $perir_build post_synth.dcp]
   report_utilization    -file [file join $perir_reports synth_utilization.rpt]
   report_timing_summary -file [file join $perir_reports synth_timing.rpt]
-  if {$stage eq "synth"} { puts "PeriR: synthesis finished"; exit 0 }
+  if {$stage eq "synth"} { puts "periR: synthesis finished"; exit 0 }
 
   # ------------------------------------------------------------ implementation
   opt_design
@@ -95,13 +95,13 @@ if {[catch {
   if {$unrouted > 0} { fail "$unrouted nets are not fully routed" }
   set wns [get_property SLACK [get_timing_paths -max_paths 1 -nworst 1 -setup]]
   set whs [get_property SLACK [get_timing_paths -max_paths 1 -nworst 1 -hold]]
-  puts "PeriR: WNS = $wns ns, WHS = $whs ns"
+  puts "periR: WNS = $wns ns, WHS = $whs ns"
   if {$wns ne "" && $wns < 0} { fail "setup timing not met (WNS $wns ns)" }
   if {$whs ne "" && $whs < 0} { fail "hold timing not met (WHS $whs ns)" }
   # bus-skew limits on the Gray-pointer crossings must be met too
   set skew_rpt [report_bus_skew -return_string]
   if {[regexp {VIOLATED} $skew_rpt]} { fail "bus-skew constraints not met (reports/bus_skew.rpt)" }
-  if {$stage eq "impl"} { puts "PeriR: implementation finished"; exit 0 }
+  if {$stage eq "impl"} { puts "periR: implementation finished"; exit 0 }
 
   # ------------------------------------------------------------ bitstream
   write_bitstream -force [file join $perir_build perir.bit]
@@ -117,7 +117,7 @@ if {[catch {
   puts $fh "whs_ns      $whs"
   puts $fh "date        [clock format [clock seconds] -format {%Y-%m-%d %H:%M:%S}]"
   close $fh
-  puts "PeriR: bitstream written to [file join $perir_build perir.bit]"
+  puts "periR: bitstream written to [file join $perir_build perir.bit]"
 } err]} {
   puts stderr "ERROR: $err"
   exit 1

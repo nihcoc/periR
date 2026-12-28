@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: LicenseRef-PeriR-NonCommercial-1.0
+// SPDX-License-Identifier: LicenseRef-periR-NonCommercial-1.0
 // USB frame codec (docs/data_formats.md 3.1): SYNC A5 5A | PVER | TYPE | OPCODE | SEQ | LEN |
 // HCRC | payload | PCRC, integers little-endian, CRC-16/CCITT-FALSE (poly 0x1021, init 0xFFFF)
 // over bytes 2..9 and over the payload.

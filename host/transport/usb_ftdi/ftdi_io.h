@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: LicenseRef-PeriR-NonCommercial-1.0
+// SPDX-License-Identifier: LicenseRef-periR-NonCommercial-1.0
 // Byte pipe to FT2232HL channel A in 245 FIFO mode (the mode is selected by the EEPROM, Q54).
 // Implemented with libftdi1 on Linux (linux/ftdi_io_libftdi.cpp) and with FTDI D2XX, loaded at
 // run time, on Windows (windows/ftdi_io_d2xx.cpp). Never a virtual COM port.
@@ -15,7 +15,7 @@
 
 namespace perir {
 
-// FTDI's default FT2232H identity; UNCONFIRMED for PeriR until the EEPROM is programmed (Q54).
+// FTDI's default FT2232H identity; UNCONFIRMED for periR until the EEPROM is programmed (Q54).
 // PERIR_USB_VID / PERIR_USB_PID (hex) in the environment override them.
 constexpr uint16_t kFtdiVid = 0x0403;
 constexpr uint16_t kFtdiPid = 0x6010;

@@ -1,5 +1,5 @@
-// SPDX-License-Identifier: LicenseRef-PeriR-NonCommercial-1.0
-// PCIe backend: the PeriR kernel module's character device /dev/perirN (uapi contract in
+// SPDX-License-Identifier: LicenseRef-periR-NonCommercial-1.0
+// PCIe backend: the periR kernel module's character device /dev/perirN (uapi contract in
 // host/driver/include/perir_uapi.h, docs/architecture.md section 6). Register access and
 // ownership by ioctl; sample blocks through the mmapped DMA rings (RX_WAIT/RX_RELEASE,
 // TX_WAIT/TX_SUBMIT); events through poll() POLLPRI. Ring mappings are made only while this
@@ -58,7 +58,7 @@ public:
     }
 
     perir_transport transport() const override { return PERIR_TRANSPORT_PCIE; }
-    std::string description() const override { return "PeriR PCIe /dev/perir" + std::to_string(index_); }
+    std::string description() const override { return "periR PCIe /dev/perir" + std::to_string(index_); }
     bool direct_rx_buffers() const override { return true; }
 
     perir_status reg_read(uint32_t addr, uint32_t *value) override
@@ -258,7 +258,7 @@ perir_status pcie_enumerate(std::vector<EnumeratedDevice> &out)
         EnumeratedDevice e{};
         e.info.transport = PERIR_TRANSPORT_PCIE;
         std::snprintf(e.info.uri, sizeof e.info.uri, "pcie:%u", i);
-        std::snprintf(e.info.description, sizeof e.info.description, "PeriR PCIe Gen%u x%u", info.link_speed,
+        std::snprintf(e.info.description, sizeof e.info.description, "periR PCIe Gen%u x%u", info.link_speed,
                       info.link_width);
         std::snprintf(e.info.serial, sizeof e.info.serial, "pcie%u", i);
         e.info.fpga_version = pcie_u_reg_read(fd, PERIR_REG_VERSION, &ver) ? 0 : ver;

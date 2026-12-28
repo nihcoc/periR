@@ -1,5 +1,5 @@
-// SPDX-License-Identifier: LicenseRef-PeriR-NonCommercial-1.0
-// SoapyPeriR: SoapySDR 0.8 module for the PeriR SDR (driver key "perir"). Every call goes to
+// SPDX-License-Identifier: LicenseRef-periR-NonCommercial-1.0
+// SoapyPeriR: SoapySDR 0.8 module for the periR SDR (driver key "perir"). Every call goes to
 // libperir (host/library/include/perir.h); this module holds no transport, register or RF
 // logic (AGENTS.md rule 12, spec Section 25, docs/host-api.md section 9).
 //
@@ -112,7 +112,7 @@ public:
 
     // ------------------------------------------------------------ identification
     std::string getDriverKey() const override { return "perir"; }
-    std::string getHardwareKey() const override { return "PeriR"; }
+    std::string getHardwareKey() const override { return "periR"; }
 
     SoapySDR::Kwargs getHardwareInfo() const override
     {
@@ -639,7 +639,7 @@ SoapySDR::KwargsList find_perir(const SoapySDR::Kwargs &args)
         k["uri"] = d.uri;
         k["transport"] = t;
         k["serial"] = d.serial;
-        k["label"] = std::string("PeriR ") + d.description + " [" + d.uri + "]";
+        k["label"] = std::string("periR ") + d.description + " [" + d.uri + "]";
         out.push_back(k);
     }
     return out;

@@ -1,6 +1,6 @@
-/* SPDX-License-Identifier: LicenseRef-PeriR-NonCommercial-1.0 */
+/* SPDX-License-Identifier: LicenseRef-periR-NonCommercial-1.0 */
 /*
- * libperir: the PeriR host library, one C ABI for every transport (PCIe on the CM4, USB
+ * libperir: the periR host library, one C ABI for every transport (PCIe on the CM4, USB
  * through the FT2232HL on Linux and Windows). Contract: docs/host-api.md. SoapyPeriR, the
  * Python binding and every application use only this header (AGENTS.md rule 12).
  *
@@ -156,7 +156,7 @@ typedef struct {
 
 PERIR_API perir_status perir_get_status(perir_device *dev, perir_dev_status *out);
 
-/* diagnostics: raw register access in the PeriR window (owner rules apply in the FPGA) */
+/* diagnostics: raw register access in the periR window (owner rules apply in the FPGA) */
 PERIR_API perir_status perir_reg_read(perir_device *dev, uint32_t addr, uint32_t *value);
 PERIR_API perir_status perir_reg_write(perir_device *dev, uint32_t addr, uint32_t value);
 

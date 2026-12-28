@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: LicenseRef-PeriR-NonCommercial-1.0
+# SPDX-License-Identifier: LicenseRef-periR-NonCommercial-1.0
 # perir command-line tool. Linux, or Windows with the same toolchain file as libperir:
 #   cmake -S host/tools -B build/tools && cmake --build build/tools
 cmake_minimum_required(VERSION 3.16)

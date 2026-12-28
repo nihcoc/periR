@@ -1,5 +1,5 @@
-# SPDX-License-Identifier: LicenseRef-PeriR-NonCommercial-1.0
-"""Python binding for libperir, the PeriR host library (docs/host-api.md).
+# SPDX-License-Identifier: LicenseRef-periR-NonCommercial-1.0
+"""Python binding for libperir, the periR host library (docs/host-api.md).
 
 A thin ctypes layer over the C ABI: no RF, transport or register logic lives here (AGENTS.md
 rule 12). Errors raise PerirError carrying the C error name. Thread safety follows the C
@@ -69,7 +69,7 @@ def _struct_dict(s) -> Dict:
 
 
 def enumerate() -> List[Dict]:  # noqa: A001  (mirrors perir_enumerate)
-    """All PeriR devices on every transport, as dicts (transport, uri, description, serial)."""
+    """All periR devices on every transport, as dicts (transport, uri, description, serial)."""
     L = _lib_handle()
     count = ctypes.c_size_t(0)
     _check(L.perir_enumerate(None, 0, ctypes.byref(count)), "perir_enumerate")
@@ -86,7 +86,7 @@ def enumerate() -> List[Dict]:  # noqa: A001  (mirrors perir_enumerate)
 
 
 class Device:
-    """One opened PeriR device ("pcie:0", "usb:<serial>", or "usb"/"pcie" for the first)."""
+    """One opened periR device ("pcie:0", "usb:<serial>", or "usb"/"pcie" for the first)."""
 
     def __init__(self, uri: str = "usb"):
         self._L = _lib_handle()

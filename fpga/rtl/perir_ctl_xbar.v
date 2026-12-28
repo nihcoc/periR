@@ -1,9 +1,9 @@
-// PeriR - control crossbar (Verilog-2001), sys_clk domain.
+// periR - control crossbar (Verilog-2001), sys_clk domain.
 //
 // Two AXI4-Lite slave ports (master 1 = PCIe through perir_axil_cdc in Phase 3,
 // master 2 = USB command parser in Phase 4) are served one transaction at a time,
 // alternating when both wait. Each access is tagged with its transport code and sent to
-//   * perir_regs        for the PeriR blocks (0x00000-0x0FFFF), which enforces ownership;
+//   * perir_regs        for the periR blocks (0x00000-0x0FFFF), which enforces ownership;
 //   * the ADI axi_ad9361 slave for the ADI window (0x10000-0x1FFFF, 16-bit address);
 //     writes there are allowed only from the current owner (checked here).
 // Errors (non-owner write, unmapped address, partial write, ADI timeout) complete with

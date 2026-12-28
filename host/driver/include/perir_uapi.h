@@ -1,6 +1,6 @@
 /* SPDX-License-Identifier: (GPL-2.0 WITH Linux-syscall-note) OR MIT */
 /*
- * PeriR PCIe kernel module user interface (/dev/perirN).
+ * periR PCIe kernel module user interface (/dev/perirN).
  *
  * Register, protocol and XDMA constants come from the generated perir_regs.h
  * (scripts/gen_registers.py, single source config/perir_registers.yaml); this file only adds
@@ -71,7 +71,7 @@ struct perir_info {
 #define PERIR_IRQ_MODE_MSI  2u
 
 struct perir_reg {
-	__u32 addr;            /* byte address in the PeriR window, 32-bit aligned */
+	__u32 addr;            /* byte address in the periR window, 32-bit aligned */
 	__u32 value;
 };
 

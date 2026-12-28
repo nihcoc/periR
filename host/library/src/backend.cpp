@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: LicenseRef-PeriR-NonCommercial-1.0
+// SPDX-License-Identifier: LicenseRef-periR-NonCommercial-1.0
 // Default multi-access operations: one register access per word. USB overrides them with
 // batched frames.
 #include "backend.h"

@@ -1,4 +1,4 @@
-// PeriR - RX block builder for the XDMA C2H stream (Verilog-2001), pcie_clk domain.
+// periR - RX block builder for the XDMA C2H stream (Verilog-2001), pcie_clk domain.
 //
 // Reads 33-bit words from the RX PCIe branch FIFO (first-word-fall-through) and sends
 // 4096-byte blocks (docs/data_formats.md 2.2-2.3) as AXI4-Stream packets of 512 64-bit beats:

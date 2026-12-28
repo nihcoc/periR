@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: LicenseRef-PeriR-NonCommercial-1.0
+// SPDX-License-Identifier: LicenseRef-periR-NonCommercial-1.0
 // FT2232HL channel A over libftdi1 (LGPL-2.1, linked dynamically; owner decision H4,
 // docs/host-api.md). libftdi detaches the kernel's ftdi_sio from the interface it opens.
 // The 245 FIFO mode itself comes from the EEPROM (BITMODE_RESET keeps that mode, Q54).

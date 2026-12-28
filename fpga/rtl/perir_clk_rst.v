@@ -1,4 +1,4 @@
-// PeriR - board clock and reset generation (Verilog-2001).
+// periR - board clock and reset generation (Verilog-2001).
 //
 // FPGA_CLK: 100 MHz 1.8 V oscillator Y2 on P14 (IO_L12P_T1_MRCC_14), docs/hardware_facts.md.
 // One MMCME2_BASE (UG953): VCO = 100 MHz x 10 = 1000 MHz, inside 600-1440 MHz for the -2

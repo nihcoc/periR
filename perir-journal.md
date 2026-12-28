@@ -1,4 +1,4 @@
-# PeriR — Journal Export
+# periR — Journal Export
 
 - Exported at: 2026-08-25T12:12:30Z
 - Project ID: 317
@@ -612,7 +612,7 @@ Wish me luck for routing this!
 
 ### Content
 
-So, I’ve decided to make PeriR an MVP and returned to my original plan on making CM4 SDR HAT. This is because I wanted to qualify for the event and DDR routing seems out my level, especially routing two of em. 
+So, I’ve decided to make periR an MVP and returned to my original plan on making CM4 SDR HAT. This is because I wanted to qualify for the event and DDR routing seems out my level, especially routing two of em. 
 So, I got started right away with power schematics cus it was the only thing I didn’t complete on the HAT before Zynq. I used the TPS62130A separately for each rail instead of the 3 in 1 buck cus it would make drawing planes easier and less constraint. 
 Then I got started with the general placement of the major components, then the bypass and decoupling and then resistors. It went fast cus I practiced with the previous design. 
 Power Planes were also a breeze cus of the practice.

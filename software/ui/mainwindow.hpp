@@ -1,5 +1,5 @@
-// SPDX-License-Identifier: LicenseRef-PeriR-NonCommercial-1.0
-// The PeriR window. Wider than tall (HDMI monitor): spectrum and waterfall on the left, controls on
+// SPDX-License-Identifier: LicenseRef-periR-NonCommercial-1.0
+// The periR window. Wider than tall (HDMI monitor): spectrum and waterfall on the left, controls on
 // the right. Otherwise (720x1280 portrait): spectrum on top, controls below. Keys: Left/Right tune
 // one step, Up/Down ten steps, +/- RX gain, Space RX start/stop, a digit opens the keypad, F11 full
 // screen, Ctrl+Q quits. Tab goes through the other controls and Esc leaves them; on a control, Space

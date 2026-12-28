@@ -1,5 +1,5 @@
 ################################################################################
-## PeriR USB constraints (Phase 4): FT2232HL channel A in Async 245 mode.
+## periR USB constraints (Phase 4): FT2232HL channel A in Async 245 mode.
 ##
 ## Pins: docs/interface_map.md section 4 (rev A and rev B identical). Bank 15 is 3.3 V
 ## (VCCO_15 from U12 +3V3, the same rail as the FT2232H VCCIO), so LVCMOS33.

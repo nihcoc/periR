@@ -1,6 +1,6 @@
 # USB 2.0 on Windows
 
-On a Windows PC PeriR is reached over the FT2232HL USB port with FTDI's **D2XX** driver.
+On a Windows PC periR is reached over the FT2232HL USB port with FTDI's **D2XX** driver.
 **Status: Designed-for.** `perir.dll` and `perir.exe` were cross-compiled on Linux with MinGW-w64
 and have never been run on Windows; MSVC builds are not yet supported (`perir.h`/`convert.cpp` use
 GCC built-ins).
@@ -8,7 +8,7 @@ GCC built-ins).
 ## 1. Driver and EEPROM
 
 1. Install FTDI's D2XX driver package for Windows (from FTDI's D2XX drivers page). It provides
-   `ftd2xx.dll` in the system directory; PeriR never ships FTDI binaries.
+   `ftd2xx.dll` in the system directory; periR never ships FTDI binaries.
 2. Program the board's FT2232H EEPROM once with FTDI's FT_PROG: **Port A = 245 FIFO, driver =
    D2XX Direct** (not Virtual COM Port). Details and the open EEPROM questions: `fpga-build.md`
    section "FT2232H EEPROM", Q1/Q54.
@@ -39,15 +39,15 @@ statically and imports only `KERNEL32.dll` and `msvcrt.dll`; `ftd2xx.dll` is loa
 Put `perir.dll` next to the program that uses it (`perir.exe`, or the folder given to Python):
 
 ```
-C:\PeriR\perir.exe
-C:\PeriR\perir.dll
+C:\periR\perir.exe
+C:\periR\perir.dll
 ```
 
 `ftd2xx.dll` stays where FTDI's installer put it. Python (3.8+ no longer searches `PATH` for DLLs):
 
 ```bat
-set PERIR_DLL_DIR=C:\PeriR
-set PERIR_LIBRARY=C:\PeriR\perir.dll
+set PERIR_DLL_DIR=C:\periR
+set PERIR_LIBRARY=C:\periR\perir.dll
 python -c "import perir; print(perir.enumerate())"
 ```
 

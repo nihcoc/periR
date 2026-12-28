@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: LicenseRef-PeriR-NonCommercial-1.0
+// SPDX-License-Identifier: LicenseRef-periR-NonCommercial-1.0
 // perir: command-line tool on libperir (docs/architecture.md section 9). Every run opens the
 // device, acquires it when the command changes something, acts and releases it again.
 // libperir keeps no AD9364 state between runs and every RF call needs an initialised device,
@@ -26,7 +26,7 @@ const char *kUsage =
     "usage: perir [-d URI] [--force] COMMAND ...\n"
     "  URI: pcie:N, usb:SERIAL, pcie or usb (first device); default: the first listed\n"
     "commands:\n"
-    "  list                                 list PeriR devices\n"
+    "  list                                 list periR devices\n"
     "  info                                 capabilities of the device\n"
     "  status                               owner, counters and error counters\n"
     "  reg read ADDR | reg write ADDR VALUE register window access (diagnostics)\n"
@@ -122,7 +122,7 @@ int cmd_list()
     if (r)
         return fail("enumerate", r);
     if (!n)
-        std::printf("no PeriR devices found\n");
+        std::printf("no periR devices found\n");
     for (size_t i = 0; i < n && i < d.size(); i++)
         std::printf("%-20s %-40s serial %s\n", d[i].uri, d[i].description, d[i].serial);
     return 0;

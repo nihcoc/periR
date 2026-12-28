@@ -1,10 +1,10 @@
-# PeriR board description (schematic-derived)
+# periR board description (schematic-derived)
 
 Source: supplied five-page `references/perisder.pdf`. This document separates what is visible in the schematic/project facts from what still requires pin-level verification.
 
 ## Overall system
 
-PeriR is a custom handheld SDR board built around an Artix-7 FPGA, an AD9364 1R1T RF transceiver, and a Raspberry Pi Compute Module 4. The FPGA is the digital bridge between the RF transceiver and the host. The CM4 is the embedded Linux application processor and PCIe root complex. The FT2232HL provides a separate USB 2.0 High-Speed to parallel FIFO bridge for a secondary control/low-rate transport path.
+periR is a custom handheld SDR board built around an Artix-7 FPGA, an AD9364 1R1T RF transceiver, and a Raspberry Pi Compute Module 4. The FPGA is the digital bridge between the RF transceiver and the host. The CM4 is the embedded Linux application processor and PCIe root complex. The FT2232HL provides a separate USB 2.0 High-Speed to parallel FIFO bridge for a secondary control/low-rate transport path.
 
 ### Major parts and responsibilities
 
@@ -45,7 +45,7 @@ Shows the CM4 interface, USB 2.0 connector/path, FT2232HL, and status LEDs. The 
 
 ### RX
 
-AD9364 -> LVDS DDR -> ADI `axi_ad9361` receive datapath -> PeriR buffering/stream logic -> PCIe endpoint DMA requester -> CM4 memory -> host library -> SDR application/SoapySDR.
+AD9364 -> LVDS DDR -> ADI `axi_ad9361` receive datapath -> periR buffering/stream logic -> PCIe endpoint DMA requester -> CM4 memory -> host library -> SDR application/SoapySDR.
 
 ### TX
 

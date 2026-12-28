@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: LicenseRef-PeriR-NonCommercial-1.0
+# SPDX-License-Identifier: LicenseRef-periR-NonCommercial-1.0
 # Builds perir_minimal against libperir. By default libperir is built from host/library in the
 # same tree (add_subdirectory); -DPERIR_PREBUILT=<dir with libperir.so> links an existing build
 # (for example build/host) instead.

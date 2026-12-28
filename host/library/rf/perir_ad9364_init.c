@@ -1,7 +1,7 @@
 /***************************************************************************//**
- *   @file   perir_ad9364_init.c (PeriR copy of the default_init_param block of no-OS
+ *   @file   perir_ad9364_init.c (periR copy of the default_init_param block of no-OS
  *           projects/ad9361/src/main.c, branch 2023_R2, commit b2bf5aed6930)
- *   @brief  AD9364 initialisation parameters for the PeriR board (ADI defaults, PeriR changes marked "PeriR:").
+ *   @brief  AD9364 initialisation parameters for the periR board (ADI defaults, periR changes marked "periR:").
  *   @author DBogdan (dragos.bogdan@analog.com)
 ********************************************************************************
  * Copyright 2013(c) Analog Devices, Inc.
@@ -49,13 +49,13 @@ extern const struct no_os_spi_platform_ops perir_spi_ops;
 extern const struct no_os_gpio_platform_ops perir_gpio_ops;
 
 #define GPIO_OPS   &perir_gpio_ops
-#define GPIO_PARAM NULL          /* PeriR: set per device by perir_rf_open */
+#define GPIO_PARAM NULL          /* periR: set per device by perir_rf_open */
 #define SPI_OPS    &perir_spi_ops
-#define SPI_PARAM  NULL          /* PeriR: set per device by perir_rf_open */
-#define SPI_DEVICE_ID 0          /* PeriR: set per device by perir_rf_open */
+#define SPI_PARAM  NULL          /* periR: set per device by perir_rf_open */
+#define SPI_DEVICE_ID 0          /* periR: set per device by perir_rf_open */
 #define SPI_CS     0
 
-/* PeriR: the ADI core sits in the PeriR register window (docs/register_map.md section 2);
+/* periR: the ADI core sits in the periR register window (docs/register_map.md section 2);
  * 1R1T AD9364 settings as in ADI's main() for AD9364_DEVICE (2 channels, rate 1, no slave) */
 struct axi_adc_init perir_rx_adc_init = {
 	.name = "cf-ad9361-lpc",
@@ -72,11 +72,11 @@ struct axi_dac_init perir_tx_dac_init = {
 
 const AD9361_InitParam perir_ad9364_default_init = {
 	/* Device selection */
-	ID_AD9364,	// dev_sel  PeriR: AD9364
+	ID_AD9364,	// dev_sel  periR: AD9364
 	/* Reference Clock */
 	40000000UL,	//reference_clk_rate
 	/* Base Configuration */
-	0,		//PeriR: 1R1T  two_rx_two_tx_mode_enable *** adi,2rx-2tx-mode-enable
+	0,		//periR: 1R1T  two_rx_two_tx_mode_enable *** adi,2rx-2tx-mode-enable
 	1,		//one_rx_one_tx_mode_use_rx_num *** adi,1rx-1tx-mode-use-rx-num
 	1,		//one_rx_one_tx_mode_use_tx_num *** adi,1rx-1tx-mode-use-tx-num
 	1,		//frequency_division_duplex_mode_enable *** adi,frequency-division-duplex-mode-enable
@@ -116,7 +116,7 @@ const AD9361_InitParam perir_ad9364_default_init = {
 	10000,	//tx_attenuation_mdB *** adi,tx-attenuation-mdB
 	0,		//update_tx_gain_in_alert_enable *** adi,update-tx-gain-in-alert-enable
 	/* Reference Clock Control */
-	1,		//PeriR: external 40 MHz TCXO Y6 on XTALN (hardware_facts.md)  xo_disable_use_ext_refclk_enable *** adi,xo-disable-use-ext-refclk-enable
+	1,		//periR: external 40 MHz TCXO Y6 on XTALN (hardware_facts.md)  xo_disable_use_ext_refclk_enable *** adi,xo-disable-use-ext-refclk-enable
 	{8, 5920},	//dcxo_coarse_and_fine_tune[2] *** adi,dcxo-coarse-and-fine-tune
 	CLKOUT_DISABLE,	//clk_output_mode_select *** adi,clk-output-mode-select
 	/* Gain Control */
@@ -264,7 +264,7 @@ const AD9361_InitParam perir_ad9364_default_init = {
 #endif
 	1,		//lvds_rx_onchip_termination_enable *** adi,lvds-rx-onchip-termination-enable
 	0,		//rx1rx2_phase_inversion_en *** adi,rx1-rx2-phase-inversion-enable
-	0xFF,	//lvds_invert1_control (ADI default kept: UG-672 Table 24 recommends 0xFF/0x0F, which turns the chip's default data inversion off; PeriR pairs are P-to-P) *** adi,lvds-invert1-control
+	0xFF,	//lvds_invert1_control (ADI default kept: UG-672 Table 24 recommends 0xFF/0x0F, which turns the chip's default data inversion off; periR pairs are P-to-P) *** adi,lvds-invert1-control
 	0x0F,	//lvds_invert2_control (see above) *** adi,lvds-invert2-control
 	/* GPO Control */
 	0,		//gpo_manual_mode_enable *** adi,gpo-manual-mode-enable

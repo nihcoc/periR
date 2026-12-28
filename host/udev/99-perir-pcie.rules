@@ -1,5 +1,5 @@
-# SPDX-License-Identifier: LicenseRef-PeriR-NonCommercial-1.0
-# PeriR PCIe device nodes (/dev/perirN, misc devices created by the perir_pcie kernel module)
+# SPDX-License-Identifier: LicenseRef-periR-NonCommercial-1.0
+# periR PCIe device nodes (/dev/perirN, misc devices created by the perir_pcie kernel module)
 # for members of the plugdev group, so libperir, SoapyPeriR and perir-ui run without root.
 # Install on the CM4:  sudo cp 99-perir-pcie.rules /etc/udev/rules.d/ && sudo udevadm control --reload
 # then reload the module (sudo rmmod perir_pcie; sudo insmod perir_pcie.ko).

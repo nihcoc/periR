@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: LicenseRef-PeriR-NonCommercial-1.0
+// SPDX-License-Identifier: LicenseRef-periR-NonCommercial-1.0
 // libperir RF calls (docs/host-api.md section 5): range checks, the USB rate solver and the
 // mapping of the API onto the RF layer (rf/perir_rf.c, ADI no-OS). All under the device lock.
 #include <cmath>

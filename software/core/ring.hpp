@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: LicenseRef-PeriR-NonCommercial-1.0
+// SPDX-License-Identifier: LicenseRef-periR-NonCommercial-1.0
 // Single-producer single-consumer lock-free sample ring. The RX thread writes, the spectrum
 // worker reads; when the ring is full the writer drops the new samples and counts them, so the
 // reader (and the UI behind it) never holds up the stream.
