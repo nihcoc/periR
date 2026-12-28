@@ -173,9 +173,9 @@ Events are not queued: as built (Phase 4) each event type is one pending flag, s
 |---|---|---|
 | FT2232H USB-to-parallel-FIFO rate, async | "up to 8 Mbyte/Sec" | `DS_FT2232H.pdf` v2.9 features |
 | Async cycle time | minimum from Table 4.2: RD#/WR# active pulse >= 30 ns plus RXF#/TXE# inactive >= 49 ns -> about 79 ns per byte (about 12.7 MB/s theoretical). As built (Phase 4): about 110-130 ns per byte including the 50 ns strobes and the synchroniser latency, i.e. about 8 MB/s at most (calculated, not measured) | FT2232H Table 4.2 min/max columns (re-read in Phase 4); `docs/fpga-design.md` section 11 |
-| USB `CS16` | 8 MB/s / (4 B + 46 B header per 248-sample block) = about 1.91 MS/s, **one direction alone** | arithmetic; the library uses this limit (`docs/host-api.md` 9.2) |
-| USB `CS8` | 8 MB/s / (2 B + 46 B per 248-sample block) = about 3.8 MS/s, **one direction alone** | arithmetic |
-| USB RX and TX at the same time | about 0.95 MS/s CS16 (1.9 MS/s CS8) **each** | the 8 MB/s is a combined figure, see below |
+| USB `CS16` | 8 MB/s / (4 B + 46 B header per 248-sample block) = 8,000,000 / 4.1855 = about 1.91 MS/s, **one direction alone** | arithmetic; the library uses this limit (`docs/host-api.md` 9.2) |
+| USB `CS8` | 8 MB/s / (2 B + 46 B header per 248-sample block) = 8,000,000 / 2.1855 = about 3.66 MS/s, **one direction alone** | arithmetic; the library uses this limit too (`usb_wire_bytes` in `host/library/src/stream.cpp`), also when `USB_BLOCK_SAMPLES` is set higher |
+| USB RX and TX at the same time | about 0.95 MS/s CS16 (1.83 MS/s CS8) **each** | the 8 MB/s is a combined figure, see below |
 | PCIe sample stream at 61.44 MS/s | 61.44e6 x 4 B = 245.76 MB/s per direction | arithmetic; PCIe Gen2 x1 gives 500 MB/s raw per direction, about 400 MB/s after TLP overhead at 128-byte payloads (INFERRED). RX at this rate is the design target; TX (FPGA reads from CM4 memory) and full duplex at this rate are UNCONFIRMED (`docs/architecture.md` section 3.3) |
 
 **The USB budget is shared.** The FT2232H Async 245 interface is one 8-bit data bus used in both directions (read and write cycles alternate on the same `D[7:0]`, FT2232H Table 3.7), so the 8 MB/s covers RX data, TX data and command traffic together. With RX and TX streaming at once each direction gets at most about half. PCIe has separate lanes per direction and is not affected.

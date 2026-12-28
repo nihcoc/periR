@@ -102,7 +102,8 @@ struct perir_status {
 	struct perir_ring_status tx;
 	__u64 user_irqs;       /* FPGA user interrupts seen */
 	__u32 owner;           /* 1 = this handle owns the device */
-	__u32 link_up;         /* PCIe link up as seen by the driver (device present) */
+	__u32 link_up;         /* 1 = the device answers PCIe config reads; 0 = link down or device
+	                        * gone, and the ring values are the last known ones */
 };
 
 #define PERIR_IOC_MAGIC 0xB7

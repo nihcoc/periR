@@ -176,7 +176,7 @@
 #define PERIR_CAPS2_R_MAX_MASK 0x0000FFFFu
 #define PERIR_CAPS2_SPI_FIFO_LOG2_LSB 16
 #define PERIR_CAPS2_SPI_FIFO_LOG2_MASK 0x00FF0000u
-#define PERIR_REG_STATUS 0x00018u /* RO: live status; values from stopped clock domains are last snapshots (Q51) */
+#define PERIR_REG_STATUS 0x00018u /* RO: live status; values from stopped clock domains are last snapshots (Q51). DLY_RDY = MMCM locked only, AD9364_RUNNING = RESETB released only */
 #define PERIR_STATUS_MMCM_LOCKED_LSB 0
 #define PERIR_STATUS_MMCM_LOCKED_MASK 0x00000001u
 #define PERIR_STATUS_DLY_RDY_LSB 1
@@ -262,7 +262,7 @@
 #define PERIR_SPI_CTRL_RSP_RESET_MASK 0x00000008u
 #define PERIR_SPI_CTRL_CLK_DIV_LSB 8
 #define PERIR_SPI_CTRL_CLK_DIV_MASK 0x0000FF00u
-#define PERIR_REG_SPI_STATUS 0x01004u /* RO: SPI engine and FIFO status; bits 5-7 sticky */
+#define PERIR_REG_SPI_STATUS 0x01004u /* RO: SPI engine and FIFO status; bits 5-7 sticky. CMD_OVERFLOW = FIFO overflow or unknown OP (3) */
 #define PERIR_SPI_STATUS_RESET 0x0000000Au
 #define PERIR_SPI_STATUS_BUSY_LSB 0
 #define PERIR_SPI_STATUS_BUSY_MASK 0x00000001u
@@ -428,7 +428,7 @@
 #define PERIR_AD_CTRL_TX_PA_EN_MASK 0x00000020u
 #define PERIR_AD_CTRL_GAIN_UPDATE_LSB 10
 #define PERIR_AD_CTRL_GAIN_UPDATE_MASK 0x00000400u
-#define PERIR_REG_AD_STATUS 0x04004u /* RO: AD9364 interface status */
+#define PERIR_REG_AD_STATUS 0x04004u /* RO: AD9364 interface status. DLY_RDY = MMCM locked only */
 #define PERIR_AD_STATUS_RF_CLK_ALIVE_LSB 0
 #define PERIR_AD_STATUS_RF_CLK_ALIVE_MASK 0x00000001u
 #define PERIR_AD_STATUS_DLY_RDY_LSB 1

@@ -154,6 +154,6 @@ Rev B changes with **no FPGA pin impact**: B2 (FT2232H TEST to GND), B4 (QSPI D0
 
 ## Interface points that block XDC creation
 
-1. AD_DATA_CLK is on a non-clock-capable pair, confirmed by AMD's package file (`IO_L9P/N_T1_DQS_34`, see open question 18).
+1. (Closed on rev B) `AD_DATA_CLK` is on a clock-capable pair: L12 (P4/P3) up to PCB step 25, L13 (R2/R1) from step 26 on. On rev A it was on the non-clock-capable pair `IO_L9P/N_T1_DQS_34` (open question 18).
 2. LVDS_25 worst-case level margin between the FPGA outputs (DS181 Table 11) and the AD9364 LVDS input range (data sheet), question 31. The I/O standard itself is settled: `LVDS_25` in HR bank 34 at 2.5 V, `DIFF_TERM TRUE` on the AD9364-to-FPGA pairs (UG471).
 3. (Closed) Package-file check of every ball: done, 324 of 324 match. (Closed) ACBUS5/6 in Async 245: no defined function, treat as inputs (open question 2).

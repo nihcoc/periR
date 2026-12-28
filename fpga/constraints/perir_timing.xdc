@@ -9,8 +9,8 @@
 ##             tunes the interface at run time (ADI's own designs do the same).
 ## The clock domains are asynchronous. Every crossing is a periR CDC primitive or an ADI
 ## one (ADI's constraint files are read by build.tcl): synchroniser flops carry ASYNC_REG
-## in the RTL; multi-bit crossings (Gray pointers, snapshot words) get a bus-skew limit,
-## which still applies across asynchronous clock groups.
+## in the RTL; Gray-coded FIFO pointers get a bus-skew limit, which still applies across
+## asynchronous clock groups; snapshot words need none (see below).
 ################################################################################
 
 create_clock -name fpga_clk -period 10.000 [get_ports FPGA_CLK]

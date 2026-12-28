@@ -59,6 +59,18 @@ vivado -mode batch -nojournal -source ../fpga/tcl/program_device.tcl            
 vivado -mode batch -nojournal -source ../fpga/tcl/program_device.tcl -tclargs -flash   # SPI flash
 ```
 
+Both commands take the image from `build/` and stop with "not found" if there is none. To load an
+image from another build folder, set `PERIR_BUILD` to its full path. For the current board (PCB step 26
+and later) the checked image is the local build in `build/delay-matched-pins/` (build outputs are not in
+git; a fresh clone has to build its own first):
+
+```bash
+export PERIR_BUILD="$PWD/delay-matched-pins"     # still in build/
+sha256sum "$PERIR_BUILD/perir.bin"               # 07ae522468a91320...d69643
+```
+
+Images in the other build folders have the pins of earlier boards and must not be loaded on this one.
+
 The DONE LED (D10) runs from 1.8 V through 1.33 kOhm in total (R5 and R37), so it is very dim at
 best. Take the result from the Vivado output, not from the LED.
 

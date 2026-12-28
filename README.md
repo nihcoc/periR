@@ -22,7 +22,7 @@ Artix-7 FPGA · AD9364 transceiver · Raspberry Pi Compute Module 4
 >
 > I use AI in this project, mainly [Claude](https://claude.com/claude-code) by Anthropic.
 >
-> - **Rev A hardware ([earlier files](https://github.com/nihcoc/periR/tree/a63ae45/HARDWARE)):** the schematics and PCB layout are my own work. I used AI to find datasheets and reference designs, help choose parts and clear up concepts, as noted in my [hardware journal](perir-journal.md).
+> - **Rev A hardware ([earlier files](https://github.com/nihcoc/periR/tree/efbe96b/HARDWARE)):** the schematics and PCB layout are my own work. I used AI to find datasheets and reference designs, help choose parts and clear up concepts, as noted in my [hardware journal](perir-journal.md).
 > - **Rev B hardware (current files):** Claude reviewed my rev A design, then made the schematic and PCB layout changes at my direction.
 > - **Firmware and software:** Claude wrote most of the FPGA design, the CM4 PCIe driver, the host library and apps, and their documentation, building on existing Analog Devices and AMD code. I made the design decisions and approved each phase. (I haven't verified any of the code as of December 2026. Consider it as a placeholder for now.)
 
@@ -51,7 +51,7 @@ flowchart TB
 | **Transceiver** | AD9364, 1 TX + 1 RX, 70 MHz – 6 GHz, 200 kHz – 56 MHz bandwidth |
 | **FPGA** | Xilinx Artix-7 XC7A50T-2CSG325I |
 | **Computer** | Raspberry Pi Compute Module 4 Lite, boots from microSD |
-| **Sample rate (by design)** | Up to 61.44 MS/s over PCIe, about 1.9 MS/s (16-bit) or 3.8 MS/s (8-bit) over USB 2.0 |
+| **Sample rate (by design)** | Up to 61.44 MS/s over PCIe, about 1.9 MS/s (16-bit) or 3.66 MS/s (8-bit) over USB 2.0 |
 | **Board** | 6 layers, about 137 × 81 mm, JLC06161H-3313A stack-up |
 | **Power** | 5V barrel jack, about 5.5A limit |
 
@@ -115,7 +115,7 @@ Impedances were worked out for the JLC06161H-3313A stack-up with the [JLCPCB cal
 
 ## Hardware Status: Rev B (untested)
 
-Rev B is laid out but not made, and it may still change. The files in [`HARDWARE/`](HARDWARE) are rev B. The rev A files are [here](https://github.com/nihcoc/periR/tree/a63ae45/HARDWARE).
+Rev B is laid out but not made, and it may still change. The files in [`HARDWARE/`](HARDWARE) are rev B. The rev A files are [here](https://github.com/nihcoc/periR/tree/efbe96b/HARDWARE).
 
 ### Changes from Rev A
 

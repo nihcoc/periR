@@ -14,7 +14,7 @@
 set_property -dict {PACKAGE_PIN P14 IOSTANDARD LVCMOS18} [get_ports FPGA_CLK]
 
 # ---------------------------------------------------------------- AD9364 LVDS receive (bank 34)
-# rev B since PCB step 26 (board commit be961cb): DATA_CLK on the clock-capable pair L13 (R2/R1),
+# rev B since PCB step 26 (board commit f8cff57): DATA_CLK on the clock-capable pair L13 (R2/R1),
 # RX_D0 on L12 (P4/P3), TX_D5 on L9 (N1/P1). Earlier boards have these three pairs elsewhere:
 # an image must never be loaded on a board of the other pinout (docs/interface_map.md section 8).
 set_property -dict {PACKAGE_PIN R2 IOSTANDARD LVDS_25 DIFF_TERM TRUE} [get_ports AD_DATA_CLK_P]

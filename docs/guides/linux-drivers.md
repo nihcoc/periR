@@ -14,9 +14,13 @@ Raspberry Pi `rpi-6.18.y` kernel tree (`docs/final_report.md`); never loaded on 
 
 ```bash
 sudo apt install linux-headers-rpi-v8 build-essential   # headers for the running 64-bit kernel
-# (package name from Raspberry Pi's documentation, not tried here; older releases: raspberrypi-kernel-headers)
+# (package name from Raspberry Pi's documentation, checked 2026-12-28, not tried here;
+#  older releases: raspberrypi-kernel-headers)
+ls /lib/modules/$(uname -r)/build                       # must exist, or reboot into the updated kernel
 cd host/driver
-make                    # builds against /lib/modules/$(uname -r)/build
+make                                                    # builds against /lib/modules/$(uname -r)/build
+modinfo -F vermagic perir_pcie.ko                       # the first word must equal the output of:
+uname -r
 ```
 
 The module must be built for the exact kernel the CM4 runs (`uname -r`). The Makefile copies the
@@ -50,6 +54,9 @@ ls -l /dev/perir*                          # one node per board: /dev/perir0
 sudo cp host/udev/99-perir-pcie.rules /etc/udev/rules.d/ && sudo udevadm control --reload
 sudo rmmod perir_pcie                      # unload
 ```
+
+`PERIR_IOC_STATUS` reports `link_up` = 0 when the FPGA no longer answers on PCIe; the driver then
+leaves the device registers alone and returns the last known ring values.
 
 The udev rule gives the `plugdev` group access to `/dev/perirN`. No `config.txt` setting or
 device-tree overlay is needed for an enumerated endpoint (Phase 3 reading of the CM4 kernel
@@ -98,5 +105,5 @@ build/tools/perir list
 - The EEPROM must select 245 FIFO for channel A (`fpga-build.md`); without it the FPGA bridge cannot
   work (Q54).
 - Rates: about 8 MB/s shared by RX, TX and commands: at most about 1.91 MS/s CS16 (or about
-  3.8 MS/s CS8) in one direction; a second stream that would exceed the budget is refused
+  3.66 MS/s CS8) in one direction; a second stream that would exceed the budget is refused
   (`docs/host-api.md` H5).

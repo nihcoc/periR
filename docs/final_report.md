@@ -10,7 +10,7 @@ rev B board, which is laid out but not made yet (Q50).
 | Area | Files | Content |
 |---|---|---|
 | `config/`, `scripts/` | `perir_registers.yaml`, `gen_registers.py`, `fetch_references.py` | single register/protocol/format source generating Verilog, C, Python, Tcl and the register-map table; reference fetcher |
-| `fpga/rtl/` | 29 Verilog-2001 modules | clocks/resets, ADI `axi_ad9361` wrapper (1R1T LVDS), RX/TX paths, CDC FIFOs and snapshots, SPI bridge, register blocks and crossbar, XDMA wrapper with block builder/parser and AXI-Lite CDC, FT245 bridge with USB protocol, CIC decimator/interpolator, CS8 |
+| `fpga/rtl/` | 28 Verilog-2001 files with 33 modules | clocks/resets, ADI `axi_ad9361` wrapper (1R1T LVDS), RX/TX paths, CDC FIFOs and snapshots, SPI bridge, register blocks and crossbar, XDMA wrapper with block builder/parser and AXI-Lite CDC, FT245 bridge with USB protocol, CIC decimator/interpolator, CS8 |
 | `fpga/constraints/`, `fpga/ip/`, `fpga/tcl/` | 5 XDC, `xdma_0.tcl`, 5 Tcl scripts | rev B pins, timing/CDC, PCIe and USB constraints; XDMA configuration; headless Vivado flow |
 | `host/driver/` | `perir_pcie.c`, `Makefile`, `Kbuild`, `include/` | CM4 PCIe kernel module and uapi |
 | `host/library/` | `include/perir.h`, `src/`, `rf/`, `cmake/` | `libperir`: device, ownership, RF (ADI no-OS platform layer, AD9364 parameters), streams, conversion; toolchain files for MinGW-w64 and aarch64 |
@@ -87,7 +87,8 @@ for Windows, MSVC builds (not supported: GCC built-ins).
   never have been powered. The stream layer now sets it when a TX stream starts and clears it when
   the stream stops; the FPGA still forces it off when it forces the streams off.
 - **USB rate figures** in `architecture.md`, `data_formats.md` and `host-api.md` updated to the
-  as-built 1.91 MS/s CS16 / 3.8 MS/s CS8 and the 2.083 MS/s PCIe minimum.
+  as-built 1.91 MS/s CS16 / 3.66 MS/s CS8 (first written as 3.8, corrected on 2026-12-28) and the
+  2.083 MS/s PCIe minimum.
 
 ### Second audit fixes (December 2026)
 Behaviour was reproduced in simulation or on stand-in devices, before and after each fix, unless
@@ -163,6 +164,22 @@ RX gain: `perir_get_gain_range` (API 1.1) reports the maximum the ADI driver acc
 frequency, 73 dB up to 1300 MHz, 71 dB up to 4000 MHz and 62 dB above. SoapyPeriR, the UI, the
 `perir` tool and the Python binding use it; before, SoapyPeriR reported 74.5 dB everywhere, which the
 driver refuses at every frequency.
+
+### Fixes from the firmware and HDL review (2026-12-28)
+- **CM4 driver rebuilt** for arm64 with the deadlock fix (`d89ca9f`): Raspberry Pi kernel 6.18.60,
+  `31a348853`, `bcm2711_defconfig`, GCC 11.4.0, `W=1 -Werror`, exit 0, no warnings; vermagic
+  `6.18.60-v8 SMP preempt mod_unload modversions aarch64`. It is in `build/cm4-driver-2026-12-28/`
+  (not in git) and loads only on that exact kernel; for Raspberry Pi OS build it on the CM4. Never loaded.
+- **`PERIR_IOC_STATUS.link_up`** was always 1. It now comes from a PCIe config read, and with the link
+  down the driver no longer reads the device registers for this call. Built, not run.
+- **USB `CS8` rate** corrected from 3.8 to 3.66 MS/s in the documents, the limit the library enforces.
+- **Old image.** The 2026-11-08 image with the pins of earlier boards is no longer in `build/`, where
+  `program_device.tcl` looks by default.
+- **Descriptions.** `DLY_RDY`, `AD9364_RUNNING` and `CMD_OVERFLOW` keep their names, because the C and
+  Python constants are public; the register file, its generated copies and `register_map.md` now say
+  what they mean. Comments corrected in the timing and pin constraints and in the register file.
+- The Verilog and constraint changes are comments only, so `build/delay-matched-pins/` is still the
+  image to use; no new FPGA build. All builds and tests of `build/audit-tests/run_all.sh` passed again.
 
 ## 4. Versions
 

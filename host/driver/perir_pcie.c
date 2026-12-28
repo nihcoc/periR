@@ -713,9 +713,12 @@ static bool reg_addr_ok(u32 addr)
 	return addr < PERIR_WINDOW_BYTES && (addr & 3u) == 0;
 }
 
-static void ring_status(struct perir_dev *pd, struct perir_ring *r, struct perir_ring_status *s)
+/* present = false: report the last known values without touching the device */
+static void ring_status(struct perir_dev *pd, struct perir_ring *r, struct perir_ring_status *s,
+			bool present)
 {
-	ring_update(pd, r);
+	if (present)
+		ring_update(pd, r);
 	s->state = r->state;
 	s->xdma_status = r->xdma_status;
 	s->completed = r->completed;
@@ -799,13 +802,18 @@ static long perir_ioctl(struct file *f, unsigned int cmd, unsigned long arg)
 			ret = -EINVAL;
 		goto unlock;
 	case PERIR_IOC_STATUS:
-		ring_status(pd, &pd->rx, &u.st.rx);
-		ring_status(pd, &pd->tx, &u.st.tx);
+		/*
+		 * Config space first: with the link down the CM4's root complex driver answers a
+		 * config read with all ones, while a memory read of the BARs can abort the CPU
+		 * (pcie-brcmstb.c, brcm_pcie_map_bus).
+		 */
+		u.st.link_up = pci_device_is_present(pd->pdev);
+		ring_status(pd, &pd->rx, &u.st.rx, u.st.link_up);
+		ring_status(pd, &pd->tx, &u.st.tx, u.st.link_up);
 		u.st.user_irqs = atomic64_read(&pd->user_irqs);
 		u.st.owner = pd->owner == f;
-		u.st.link_up = 1;
 		/* the caller has seen the user interrupt: unmask it again (W1S, PG195 0x08) */
-		if (u.st.owner && atomic_xchg(&pd->user_irq_pending, 0))
+		if (u.st.link_up && u.st.owner && atomic_xchg(&pd->user_irq_pending, 0))
 			dma_wr(pd->bar1, PERIR_XDMA_IRQ_BASE + PERIR_XDMA_IRQ_USER_INT_EN + 4, 1u);
 		goto unlock;
 	case PERIR_IOC_ACQUIRE:

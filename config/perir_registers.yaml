@@ -2,8 +2,10 @@
 #
 # scripts/gen_registers.py turns this file into
 #   fpga/rtl/perir_regs.vh          (Verilog defines, Phase 2)
+#   host/driver/include/perir_regs.h (C constants for the driver, libperir and tools)
+#   python/perir/_regs.py           (Python constants)
+#   fpga/tcl/perir_pcie_ids.tcl      (PCIe IDs for the XDMA IP)
 #   docs/register_map.md            (generated summary table between marker comments)
-# and later the C uapi header (Phase 3) and Python constants (Phase 5).
 # Edit this file, then run: python3 scripts/gen_registers.py
 # The prose and rationale stay in docs/register_map.md.
 #
@@ -207,7 +209,7 @@ blocks:
         offset: 0x018
         access: RO
         reset: live
-        desc: live status; values from stopped clock domains are last snapshots (Q51)
+        desc: live status; values from stopped clock domains are last snapshots (Q51). DLY_RDY = MMCM locked only, AD9364_RUNNING = RESETB released only
         fields:
           - {name: MMCM_LOCKED, bits: [0, 0]}
           - {name: DLY_RDY, bits: [1, 1]}
@@ -308,7 +310,7 @@ blocks:
         offset: 0x004
         access: RO
         reset: 0x0000000A
-        desc: SPI engine and FIFO status; bits 5-7 sticky
+        desc: SPI engine and FIFO status; bits 5-7 sticky. CMD_OVERFLOW = FIFO overflow or unknown OP (3)
         fields:
           - {name: BUSY, bits: [0, 0]}
           - {name: CMD_EMPTY, bits: [1, 1]}
@@ -476,7 +478,7 @@ blocks:
         offset: 0x004
         access: RO
         reset: live
-        desc: AD9364 interface status
+        desc: AD9364 interface status. DLY_RDY = MMCM locked only
         fields:
           - {name: RF_CLK_ALIVE, bits: [0, 0]}
           - {name: DLY_RDY, bits: [1, 1]}

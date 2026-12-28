@@ -70,7 +70,7 @@ The FT2232H Async 245 interface moves about 8 MB/s, shared by RX, TX and command
 | Stream | Maximum |
 |---|---|
 | RX or TX alone, CS16 / CF32 | about 1.91 MS/s |
-| RX or TX alone, CS8 | about 3.8 MS/s |
+| RX or TX alone, CS8 | about 3.66 MS/s |
 | RX and TX together | about half each; a stream that would exceed the budget is refused |
 | Lowest rate | about 8.1 kS/s (AD9364 2.083 MS/s / CIC 256) |
 

@@ -72,7 +72,7 @@ periR logic is Verilog-2001; AMD provides XDMA, the MMCM/clock primitives and FI
 | **RX at 61.44 MS/s** (C2H, FPGA writes into CM4 memory, posted writes) | 246 of about 400 MB/s: **design target** |
 | **TX at 61.44 MS/s** (H2C, the FPGA reads from CM4 memory) | bounded by how fast the BCM2711 answers read requests and how many it keeps outstanding, not documented for the CM4: **UNCONFIRMED**. Full-duplex 61.44 MS/s is UNCONFIRMED for the same reason. `libperir` reports the TX and full-duplex limits it is built with and lowers them if Phase 3 finds a documented limit; no benchmark is part of the project (AGENTS.md rule 10) |
 | LVDS DATA_CLK limit | 245.76 MHz (AD9364 data sheet, LVDS timing, period 4.069 ns); in 1R1T `l_clk` is twice the sample rate (FACT above) |
-| USB stream | about 8 MB/s upper bound (FT2232H datasheet features), **shared by RX, TX and commands** (one 8-bit bus) -> about 1.91 MS/s CS16 / 3.8 MS/s CS8 in one direction after frame and block headers (as built), about half of that each with RX and TX at once |
+| USB stream | about 8 MB/s upper bound (FT2232H datasheet features), **shared by RX, TX and commands** (one 8-bit bus) -> about 1.91 MS/s CS16 / 3.66 MS/s CS8 in one direction after frame and block headers (as built), about half of that each with RX and TX at once |
 
 ## 4. Clock domains, CDC and resets (DESIGN)
 
@@ -237,7 +237,7 @@ A control program that is not the owner is read-only by design: it can show stat
 ## 10. Error and capability semantics (summary)
 
 - Every operation returns an explicit status; unsupported operations return `PERIR_E_UNSUPPORTED`, never success (`docs/host-api.md` section 6).
-- `libperir` reports transport capabilities honestly (`perir_caps`): minimum/maximum sample rate for the open transport, supported formats, block size, duplex, and whether direct buffers exist. USB reports at most about 1.91 MS/s CS16 / 3.8 MS/s CS8 for one direction and about half of that per direction when RX and TX run together (shared bus, `docs/data_formats.md` section 4), PCIe the AD9364 range.
+- `libperir` reports transport capabilities honestly (`perir_caps`): minimum/maximum sample rate for the open transport, supported formats, block size, duplex, and whether direct buffers exist. USB reports at most about 1.91 MS/s CS16 / 3.66 MS/s CS8 for one direction and about half of that per direction when RX and TX run together (shared bus, `docs/data_formats.md` section 4), PCIe the AD9364 range.
 - Stream status is reported with each read: `DISCONT`, dropped-sample count, sequence, sample index.
 
 ## 11. Risks and open points specific to this architecture
