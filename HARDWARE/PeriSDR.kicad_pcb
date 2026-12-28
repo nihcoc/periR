@@ -579,7 +579,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C307380.pdf"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -732,7 +732,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C60474.pdf"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -893,7 +893,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C852624.pdf"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -1220,7 +1220,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C29266.pdf"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -1379,7 +1379,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C60474.pdf"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -1526,7 +1526,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://docs.amd.com/v/u/en-US/ds181_Artix_7_Data_Sheet"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -5027,7 +5027,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.minicircuits.com/pdfs/TCM1-63AX+.pdf"
 			(at 0 0 45)
 			(layer "F.Fab")
 			(hide yes)
@@ -5416,7 +5416,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://pim.murata.com/en-us/pim/details/?partNum=GRM188R60J476ME15D"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -5575,7 +5575,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C852624.pdf"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -5841,7 +5841,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C165980.pdf"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -6026,7 +6026,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C60474.pdf"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -6185,7 +6185,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C2906865.pdf"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -6492,7 +6492,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C60474.pdf"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -6808,7 +6808,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C2906901.pdf"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -7485,7 +7485,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C852624.pdf"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -7644,7 +7644,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C29266.pdf"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -7792,7 +7792,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C505464.pdf"
 			(at 0 0 45)
 			(layer "F.Fab")
 			(hide yes)
@@ -7947,7 +7947,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://pim.murata.com/en-us/pim/details/?partNum=GRM188R60J476ME15D"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -8106,7 +8106,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C505464.pdf"
 			(at 0 0 45)
 			(layer "F.Fab")
 			(hide yes)
@@ -8250,7 +8250,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://product.samsungsem.com/mlcc/CL05A475KP5NRN.do"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -8398,7 +8398,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C852624.pdf"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -8557,7 +8557,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C852624.pdf"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -8864,7 +8864,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C505464.pdf"
 			(at 0 0 315)
 			(layer "F.Fab")
 			(hide yes)
@@ -9008,7 +9008,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C76941.pdf"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -9161,7 +9161,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C852624.pdf"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -9664,7 +9664,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://suddendocs.samtec.com/prints/sma-j-p-x-st-em1-mkt.pdf"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -10079,7 +10079,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.we-online.com/catalog/datasheet/685119134923.pdf"
+		(property "Datasheet" "https://www.we-online.com/components/products/datasheet/685119134923.pdf"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -10528,7 +10528,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C852624.pdf"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -11177,7 +11177,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C513708.pdf"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -11325,7 +11325,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C852624.pdf"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -12263,7 +12263,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C76941.pdf"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -12416,7 +12416,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C76941.pdf"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -12569,7 +12569,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://product.samsungsem.com/mlcc/CL10A106KP8NNN.do"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -12717,7 +12717,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C513708.pdf"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -12865,7 +12865,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C307380.pdf"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -13018,7 +13018,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C505464.pdf"
 			(at 0 0 45)
 			(layer "F.Fab")
 			(hide yes)
@@ -13173,7 +13173,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C60474.pdf"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -13321,7 +13321,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C165980.pdf"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -13506,7 +13506,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C165980.pdf"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -13912,7 +13912,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C852624.pdf"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -14071,7 +14071,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C165980.pdf"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -14255,7 +14255,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://pim.murata.com/asset/pim4/inductor/JELF243A-0082_PDF_INDUCTOR"
 			(at 0 0 135)
 			(layer "F.Fab")
 			(hide yes)
@@ -14703,7 +14703,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C307380.pdf"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -15004,7 +15004,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C60474.pdf"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -15163,7 +15163,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C60474.pdf"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -15324,7 +15324,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://product.samsungsem.com/mlcc/CL05A475KP5NRN.do"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -15483,7 +15483,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C29266.pdf"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -15642,7 +15642,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C29266.pdf"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -15801,7 +15801,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C852624.pdf"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -15960,7 +15960,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://product.samsungsem.com/mlcc/CL10A106KP8NNN.do"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -16117,7 +16117,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://suddendocs.samtec.com/prints/sma-j-p-x-st-em1-mkt.pdf"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -16532,7 +16532,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://product.samsungsem.com/mlcc/CL10A106KP8NNN.do"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -16691,7 +16691,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C505464.pdf"
 			(at 0 0 37.13745438)
 			(layer "F.Fab")
 			(hide yes)
@@ -16988,7 +16988,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C852624.pdf"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -17147,7 +17147,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C165980.pdf"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -17332,7 +17332,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C1884625.pdf"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -17480,7 +17480,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C505464.pdf"
 			(at 0 0 135)
 			(layer "F.Fab")
 			(hide yes)
@@ -17635,7 +17635,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C852624.pdf"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -17942,7 +17942,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://product.samsungsem.com/mlcc/CL05A475KP5NRN.do"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -22442,7 +22442,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C307380.pdf"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -22584,7 +22584,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C165980.pdf"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -22769,7 +22769,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.minicircuits.com/pdfs/TCM1-63AX+.pdf"
 			(at 0 0 135)
 			(layer "F.Fab")
 			(hide yes)
@@ -23157,7 +23157,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://pim.murata.com/asset/pim4/inductor/JELF243A-0082_PDF_INDUCTOR"
 			(at 0 0 135)
 			(layer "F.Fab")
 			(hide yes)
@@ -23706,7 +23706,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C307380.pdf"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -23858,7 +23858,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://pim.murata.com/asset/pim4/inductor/JELF243A-0082_PDF_INDUCTOR"
 			(at 0 0 135)
 			(layer "F.Fab")
 			(hide yes)
@@ -24021,7 +24021,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.we-online.com/catalog/datasheet/61400416021.pdf"
+		(property "Datasheet" "https://www.we-online.com/components/products/datasheet/61400416021.pdf"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -24318,7 +24318,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://pim.murata.com/en-us/pim/details/?partNum=GRM188R60J476ME15D"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -24477,7 +24477,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://product.samsungsem.com/mlcc/CL10A106KP8NNN.do"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -24923,7 +24923,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C1884625.pdf"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -25071,7 +25071,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C29266.pdf"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -25219,7 +25219,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C29266.pdf"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -25378,7 +25378,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C25120.pdf"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -25537,7 +25537,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C852624.pdf"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -25696,7 +25696,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C307380.pdf"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -27382,7 +27382,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.usb.org/sites/default/files/documents/usb_type-c.zip"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C2765186.pdf"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -27776,7 +27776,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C307380.pdf"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -28025,7 +28025,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C60474.pdf"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -28184,7 +28184,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://pim.murata.com/en-us/pim/details/?partNum=GRM188R60J476ME15D"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -28491,7 +28491,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C88914.pdf"
 			(at 0 0 45)
 			(layer "F.Fab")
 			(hide yes)
@@ -28646,7 +28646,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C17291088.pdf"
 			(at 0 0 45)
 			(layer "F.Fab")
 			(hide yes)
@@ -28801,7 +28801,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C307380.pdf"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -29101,7 +29101,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.ftdichip.com/Support/Documents/DataSheets/ICs/DS_FT2232H.pdf"
+		(property "Datasheet" "https://ftdichip.com/wp-content/uploads/2024/09/DS_FT2232H.pdf"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -30160,7 +30160,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C505464.pdf"
 			(at 0 0 135)
 			(layer "F.Fab")
 			(hide yes)
@@ -30463,7 +30463,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C165980.pdf"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -30648,7 +30648,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.sameskydevices.com/product/resource/pj-063ah.pdf"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -30972,7 +30972,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C165980.pdf"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -31484,7 +31484,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C1884625.pdf"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -31854,7 +31854,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.te.com/commerce/DocumentDelivery/DDEController?Action=srchrtrv&DocNm=conmhf1-smd-g-t-ds&DocType=Data%20Sheet&DocLang=English&PartCntxt=CONMHF1-SMD-G-T&DocFormat=pdf"
+		(property "Datasheet" "https://www.te.com/en/product-CONMHF1-SMD-G-T.html"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -32184,7 +32184,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.hirose.com/en/product/document?clcode=CL0580-0506-9-09&productname=FH19SC-22S-0.5SH(09)&series=FH19C__FH19SC&documenttype=2DDrawing&lang=en&documentid=0000990627"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C3168185.pdf"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -32775,7 +32775,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C165980.pdf"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -33333,7 +33333,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C1884625.pdf"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -33481,7 +33481,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C165980.pdf"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -33666,7 +33666,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C307380.pdf"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -34283,7 +34283,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://product.samsungsem.com/mlcc/CL05A475KP5NRN.do"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -34431,7 +34431,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C852624.pdf"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -34749,7 +34749,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C29266.pdf"
 			(at 0 0 45)
 			(layer "F.Fab")
 			(hide yes)
@@ -34910,7 +34910,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C307380.pdf"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -35170,7 +35170,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C852624.pdf"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -35665,7 +35665,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C852624.pdf"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -35824,7 +35824,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C165980.pdf"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -36510,7 +36510,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C165980.pdf"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -36695,7 +36695,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C60474.pdf"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -36854,7 +36854,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C852624.pdf"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -37010,7 +37010,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.analog.com/media/en/technical-documentation/data-sheets/AD9364.pdf"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -38910,7 +38910,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C307380.pdf"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -39064,7 +39064,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" "http://www.ti.com/lit/ds/symlink/tps62130.pdf"
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/tps62130a.pdf"
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -39733,7 +39733,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C144785.pdf"
 			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
@@ -39898,7 +39898,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C513708.pdf"
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -40063,7 +40063,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C144785.pdf"
 			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
@@ -40227,7 +40227,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" "http://www.ti.com/lit/ds/symlink/tps62130.pdf"
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/tps62130a.pdf"
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -40896,7 +40896,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C307380.pdf"
 			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
@@ -41055,7 +41055,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C86295.pdf"
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -41220,7 +41220,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://product.samsungsem.com/mlcc/CL05A475KP5NRN.do"
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -41558,7 +41558,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C161488.pdf"
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -41717,7 +41717,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://product.samsungsem.com/mlcc/CL10A106KP8NNN.do"
 			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
@@ -41882,7 +41882,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C86295.pdf"
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -42047,7 +42047,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C598848.pdf"
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -42505,7 +42505,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C2909316.pdf"
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -42670,7 +42670,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C481918.pdf"
 			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
@@ -42835,7 +42835,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://pim.murata.com/en-us/pim/details/?partNum=GRM188R60J476ME15D"
 			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
@@ -43000,7 +43000,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C2906865.pdf"
 			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
@@ -43338,7 +43338,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://product.samsungsem.com/mlcc/CL10A106KP8NNN.do"
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -43503,7 +43503,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C29266.pdf"
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -43668,7 +43668,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C6663208.pdf"
 			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
@@ -43822,7 +43822,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://product.samsungsem.com/mlcc/CL10A335KP8NNN.do"
 			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
@@ -43987,7 +43987,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://product.samsungsem.com/mlcc/CL10A106KP8NNN.do"
 			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
@@ -44152,7 +44152,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C852856.pdf"
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -44317,7 +44317,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C29266.pdf"
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -44482,7 +44482,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.coilcraft.com/getmedia/50632d43-da1b-4cdb-8ab4-3029cab51df3/xfl4020.pdf"
 			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
@@ -44683,7 +44683,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://product.samsungsem.com/mlcc/CL10A106KP8NNN.do"
 			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
@@ -44848,7 +44848,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C513708.pdf"
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -45013,7 +45013,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C852856.pdf"
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -45178,7 +45178,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C4290147.pdf"
 			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
@@ -45343,7 +45343,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C60474.pdf"
 			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
@@ -45508,7 +45508,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C384976.pdf"
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -45667,7 +45667,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://product.samsungsem.com/mlcc/CL05A475KP5NRN.do"
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -45832,7 +45832,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C1884625.pdf"
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -45997,7 +45997,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://product.samsungsem.com/mlcc/CL10A106KP8NNN.do"
 			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
@@ -46151,7 +46151,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://product.samsungsem.com/mlcc/CL10A106KP8NNN.do"
 			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
@@ -46489,7 +46489,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C85837.pdf"
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -46643,7 +46643,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C20345.pdf"
 			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
@@ -46807,7 +46807,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" "http://www.ti.com/lit/ds/symlink/tps62130.pdf"
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/tps62130a.pdf"
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -47476,7 +47476,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C29266.pdf"
 			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
@@ -47641,7 +47641,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://pim.murata.com/en-us/pim/details/?partNum=GRM188R60J476ME15D"
 			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
@@ -48220,7 +48220,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C384976.pdf"
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -48379,7 +48379,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C60474.pdf"
 			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
@@ -48544,7 +48544,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://product.samsungsem.com/mlcc/CL10A106KP8NNN.do"
 			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
@@ -48709,7 +48709,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C60474.pdf"
 			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
@@ -48874,7 +48874,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C602037.pdf"
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -49039,7 +49039,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C106232.pdf"
 			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
@@ -49204,7 +49204,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C852624.pdf"
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -49369,7 +49369,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C60474.pdf"
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -49534,7 +49534,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C2075901.pdf"
 			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
@@ -49699,7 +49699,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://product.samsungsem.com/mlcc/CL05A475KP5NRN.do"
 			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
@@ -49864,7 +49864,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://product.samsungsem.com/mlcc/CL05A475KP5NRN.do"
 			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
@@ -50029,7 +50029,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C513708.pdf"
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -50194,7 +50194,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://product.samsungsem.com/mlcc/CL05A475KP5NRN.do"
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -50359,7 +50359,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C71626.pdf"
 			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
@@ -50524,7 +50524,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C2906865.pdf"
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -50689,7 +50689,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C481918.pdf"
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -51027,7 +51027,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C1884625.pdf"
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -51192,7 +51192,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C86295.pdf"
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -51357,7 +51357,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C307380.pdf"
 			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
@@ -51516,7 +51516,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://pim.murata.com/en-us/pim/details/?partNum=GRM188R60J476ME15D"
 			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
@@ -51681,7 +51681,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C161488.pdf"
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -51840,7 +51840,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C60474.pdf"
 			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
@@ -52005,7 +52005,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C29266.pdf"
 			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
@@ -52170,7 +52170,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C60474.pdf"
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -52335,7 +52335,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://product.samsungsem.com/mlcc/CL10A106KP8NNN.do"
 			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
@@ -52500,7 +52500,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C481918.pdf"
 			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
@@ -53732,7 +53732,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C852904.pdf"
 			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
@@ -53897,7 +53897,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C60474.pdf"
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -54062,7 +54062,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C2906901.pdf"
 			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
@@ -54227,7 +54227,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://product.samsungsem.com/mlcc/CL05A475KP5NRN.do"
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -54392,7 +54392,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C1884625.pdf"
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -54557,7 +54557,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C60474.pdf"
 			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
@@ -54722,7 +54722,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://product.samsungsem.com/mlcc/CL05A475KP5NRN.do"
 			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
@@ -54887,7 +54887,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C307380.pdf"
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -55046,7 +55046,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C60474.pdf"
 			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
@@ -55211,7 +55211,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C60474.pdf"
 			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
@@ -55376,7 +55376,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C161488.pdf"
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -55535,7 +55535,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C29266.pdf"
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -55700,7 +55700,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C60474.pdf"
 			(at 0 0 180)
 			(layer "B.Fab")
 			(hide yes)
@@ -55854,7 +55854,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C307380.pdf"
 			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
@@ -56013,7 +56013,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C60474.pdf"
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -56178,7 +56178,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C513708.pdf"
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -56343,7 +56343,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C60474.pdf"
 			(at 0 0 270)
 			(layer "B.Fab")
 			(hide yes)
@@ -56508,7 +56508,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C60474.pdf"
 			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
@@ -56673,7 +56673,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://pim.murata.com/en-us/pim/details/?partNum=GRM188R60J476ME15D"
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -56838,7 +56838,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C29266.pdf"
 			(at 0 0 45)
 			(layer "B.Fab")
 			(hide yes)
@@ -57004,7 +57004,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" "http://www.ti.com/lit/ds/symlink/tps62130.pdf"
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/tps62130a.pdf"
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -57673,7 +57673,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://product.samsungsem.com/mlcc/CL05A475KP5NRN.do"
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -57838,7 +57838,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C1884625.pdf"
 			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
@@ -58003,7 +58003,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C307380.pdf"
 			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
@@ -58162,7 +58162,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C7467320.pdf"
 			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
@@ -58327,7 +58327,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://product.samsungsem.com/mlcc/CL05A475KP5NRN.do"
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -58492,7 +58492,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C161488.pdf"
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -58650,7 +58650,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" "http://www.ti.com/lit/ds/symlink/tps62130.pdf"
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/tps62130a.pdf"
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -59319,7 +59319,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C60474.pdf"
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -59484,7 +59484,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C60474.pdf"
 			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
@@ -59649,7 +59649,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://product.samsungsem.com/mlcc/CL05A475KP5NRN.do"
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -59814,7 +59814,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://product.samsungsem.com/mlcc/CL05A475KP5NRN.do"
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -59979,7 +59979,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C29266.pdf"
 			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
@@ -60144,7 +60144,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://pim.murata.com/en-us/pim/details/?partNum=GRM188R60J476ME15D"
 			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
@@ -60669,7 +60669,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C29266.pdf"
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -60834,7 +60834,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C29266.pdf"
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -60999,7 +60999,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C161488.pdf"
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -61158,7 +61158,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C2906952.pdf"
 			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
@@ -61323,7 +61323,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C60474.pdf"
 			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
@@ -61488,7 +61488,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C307380.pdf"
 			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
@@ -61646,7 +61646,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C83270.pdf"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -61930,7 +61930,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://product.samsungsem.com/mlcc/CL05A475KP5NRN.do"
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -62428,7 +62428,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C29266.pdf"
 			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
@@ -62873,7 +62873,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C20345.pdf"
 			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
@@ -63038,7 +63038,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C29266.pdf"
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -63202,7 +63202,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C144785.pdf"
 			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
@@ -63366,7 +63366,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://pim.murata.com/en-us/pim/details/?partNum=GRM188R60J476ME15D"
 			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
@@ -63531,7 +63531,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C29266.pdf"
 			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
@@ -63696,7 +63696,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C1884625.pdf"
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -63861,7 +63861,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://product.samsungsem.com/mlcc/CL05A475KP5NRN.do"
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -64026,7 +64026,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://product.samsungsem.com/mlcc/CL10A106KP8NNN.do"
 			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
@@ -64191,7 +64191,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C307380.pdf"
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -64350,7 +64350,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C307380.pdf"
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -64509,7 +64509,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C29266.pdf"
 			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
@@ -64674,7 +64674,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C481918.pdf"
 			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
@@ -64839,7 +64839,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://pim.murata.com/en-us/pim/details/?partNum=GRM188R60J476ME15D"
 			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
@@ -65004,7 +65004,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.coilcraft.com/getmedia/50632d43-da1b-4cdb-8ab4-3029cab51df3/xfl4020.pdf"
 			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
@@ -65205,7 +65205,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C513708.pdf"
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -65370,7 +65370,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C505464.pdf"
 			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
@@ -65529,7 +65529,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C86295.pdf"
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -65694,7 +65694,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C60474.pdf"
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -66032,7 +66032,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C60474.pdf"
 			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
@@ -66197,7 +66197,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" "http://ww1.microchip.com/downloads/en/DeviceDoc/20001749K.pdf"
+		(property "Datasheet" "https://ww1.microchip.com/downloads/en/DeviceDoc/20001749K.pdf"
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -66609,7 +66609,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://product.samsungsem.com/mlcc/CL05A475KP5NRN.do"
 			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
@@ -66774,7 +66774,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C29266.pdf"
 			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
@@ -66939,7 +66939,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C29266.pdf"
 			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
@@ -67104,7 +67104,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C60474.pdf"
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -67269,7 +67269,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C60474.pdf"
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -67434,7 +67434,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C60474.pdf"
 			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
@@ -67599,7 +67599,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://product.samsungsem.com/mlcc/CL10A106KP8NNN.do"
 			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
@@ -67764,7 +67764,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C29266.pdf"
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -67929,7 +67929,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://pim.murata.com/en-us/pim/details/?partNum=GRM188R60J476ME15D"
 			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
@@ -68094,7 +68094,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C307380.pdf"
 			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
@@ -68253,7 +68253,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C29266.pdf"
 			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
@@ -68418,7 +68418,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C29266.pdf"
 			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
@@ -68583,7 +68583,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.coilcraft.com/getmedia/50632d43-da1b-4cdb-8ab4-3029cab51df3/xfl4020.pdf"
 			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
@@ -68784,7 +68784,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C481918.pdf"
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -68949,7 +68949,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.coilcraft.com/getmedia/50632d43-da1b-4cdb-8ab4-3029cab51df3/xfl4020.pdf"
 			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
@@ -69150,7 +69150,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C6663208.pdf"
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -69304,7 +69304,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.coilcraft.com/getmedia/50632d43-da1b-4cdb-8ab4-3029cab51df3/xfl4020.pdf"
 			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
@@ -69505,7 +69505,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C29266.pdf"
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -69670,7 +69670,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://product.samsungsem.com/mlcc/CL10A106KP8NNN.do"
 			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
@@ -69824,7 +69824,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C29266.pdf"
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -69989,7 +69989,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C307380.pdf"
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -70148,7 +70148,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C60474.pdf"
 			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)

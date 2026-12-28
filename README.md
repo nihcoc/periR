@@ -189,7 +189,7 @@ The CM4 software is written for 64-bit Raspberry Pi OS. The FPGA design uses Ana
 
 ## Schematics
 
-Rev B, four sheets. Click a sheet to open it at full size, or get them all as a [PDF](HARDWARE/PeriSDR_schematics.pdf).
+Rev B, four sheets. Click a sheet to open it at full size, or get them all as a [PDF](HARDWARE/PeriSDR_schematics.pdf). Each sheet lists its reference documents at the bottom right. The references are clickable in the PDF and in KiCad, where most parts also link to their data sheet.
 
 **FPGA:** Artix-7 I/O, configuration, flash, clock and PCIe
 

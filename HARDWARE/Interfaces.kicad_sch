@@ -10617,6 +10617,115 @@
 		)
 		(uuid "bf73647d-e6c4-4488-887c-5448dcc2bd9c")
 	)
+	(text "REFERENCES"
+		(exclude_from_sim no)
+		(at 302 255.4 0)
+		(effects
+			(font
+				(size 1.6 1.6)
+				(thickness 0.3)
+				(bold yes)
+			)
+			(justify left)
+		)
+		(uuid "7bbded6b-a386-4809-b439-ae539dc05f28")
+	)
+	(text "[1] Compute Module 4 data sheet"
+		(exclude_from_sim no)
+		(at 302 258.2 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+			(href "https://datasheets.raspberrypi.com/cm4/cm4-datasheet.pdf")
+		)
+		(uuid "cfd805b8-77fd-41f3-a659-367266a3d980")
+	)
+	(text "[2] Compute Module 4 IO Board"
+		(exclude_from_sim no)
+		(at 302 260.3 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+			(href "https://datasheets.raspberrypi.com/cm4io/cm4io-datasheet.pdf")
+		)
+		(uuid "22368917-75dc-49c5-92d3-201892364d45")
+	)
+	(text "[3] FT2232H data sheet"
+		(exclude_from_sim no)
+		(at 302 262.4 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+			(href "https://ftdichip.com/wp-content/uploads/2024/09/DS_FT2232H.pdf")
+		)
+		(uuid "03528c03-51ee-4fef-913e-e1de7ce7067f")
+	)
+	(text "[4] USB Type-C specification"
+		(exclude_from_sim no)
+		(at 302 264.5 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+			(href "https://www.usb.org/usb-type-cr-cable-and-connector-specification")
+		)
+		(uuid "4038a4c7-24c6-4d8f-8a23-03e18a4a38c7")
+	)
+	(text "[5] TPS22919 SD card power switch"
+		(exclude_from_sim no)
+		(at 302 266.6 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+			(href "https://www.ti.com/lit/ds/symlink/tps22919.pdf")
+		)
+		(uuid "d2559772-4648-46a0-80f8-8f8cfc95f17f")
+	)
+	(text "[6] J5 as bought: HDMI-001S"
+		(exclude_from_sim no)
+		(at 355 258.2 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+			(href "https://www.lcsc.com/datasheet/C720616.pdf")
+		)
+		(uuid "be1f04a0-4faf-4614-a749-bb295a5f5596")
+	)
+	(text "[7] J7 as bought: PUBFA-R23A-003"
+		(exclude_from_sim no)
+		(at 355 260.3 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+			(href "https://www.lcsc.com/datasheet/C55061480.pdf")
+		)
+		(uuid "2d511cde-7324-4375-8366-a25b2150bf7e")
+	)
+	(text "[8] J2 as bought: TF-CARD H1.8"
+		(exclude_from_sim no)
+		(at 355 262.4 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+			(href "https://www.lcsc.com/datasheet/C7529389.pdf")
+		)
+		(uuid "30e5ed05-cebb-4d6c-8beb-52aa498f1ab7")
+	)
 	(text "CM4 INTERFACE"
 		(exclude_from_sim no)
 		(at 187.452 68.58 0)
@@ -17370,7 +17479,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C513708.pdf"
 			(at 234.95 115.57 0)
 			(hide yes)
 			(show_name no)
@@ -17773,7 +17882,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C60474.pdf"
 			(at 243.84 76.2 0)
 			(hide yes)
 			(show_name no)
@@ -18010,7 +18119,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C60474.pdf"
 			(at 205.74 76.2 0)
 			(hide yes)
 			(show_name no)
@@ -18248,7 +18357,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C29266.pdf"
 			(at 218.44 76.2 0)
 			(hide yes)
 			(show_name no)
@@ -18485,7 +18594,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://product.samsungsem.com/mlcc/CL05A475KP5NRN.do"
 			(at 231.14 76.2 0)
 			(hide yes)
 			(show_name no)
@@ -18722,7 +18831,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C384976.pdf"
 			(at 96.52 279.4 0)
 			(hide yes)
 			(show_name no)
@@ -18804,7 +18913,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C852624.pdf"
 			(at 308.61 185.42 0)
 			(hide yes)
 			(show_name no)
@@ -19118,7 +19227,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C165980.pdf"
 			(at 318.77 172.72 0)
 			(hide yes)
 			(show_name no)
@@ -19211,7 +19320,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C513708.pdf"
 			(at 242.57 271.78 0)
 			(hide yes)
 			(show_name no)
@@ -19369,7 +19478,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C852624.pdf"
 			(at 153.67 217.17 0)
 			(hide yes)
 			(show_name no)
@@ -19449,7 +19558,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C852624.pdf"
 			(at 391.16 205.74 0)
 			(hide yes)
 			(show_name no)
@@ -19728,7 +19837,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C165980.pdf"
 			(at 285.75 185.42 0)
 			(hide yes)
 			(show_name no)
@@ -19819,7 +19928,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C165980.pdf"
 			(at 285.75 204.47 0)
 			(hide yes)
 			(show_name no)
@@ -19911,7 +20020,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.ftdichip.com/Support/Documents/DataSheets/ICs/DS_FT2232H.pdf"
+		(property "Datasheet" "https://ftdichip.com/wp-content/uploads/2024/09/DS_FT2232H.pdf"
 			(at 198.12 227.33 0)
 			(hide yes)
 			(show_name no)
@@ -20178,7 +20287,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C60474.pdf"
 			(at 189.23 163.83 0)
 			(hide yes)
 			(show_name no)
@@ -20336,7 +20445,7 @@
 				(justify left top)
 			)
 		)
-		(property "Datasheet" "https://www.we-online.com/catalog/datasheet/685119134923.pdf"
+		(property "Datasheet" "https://www.we-online.com/components/products/datasheet/685119134923.pdf"
 			(at 195.58 227.94 0)
 			(hide yes)
 			(show_name no)
@@ -20777,7 +20886,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C852624.pdf"
 			(at 354.33 166.37 0)
 			(hide yes)
 			(show_name no)
@@ -20859,7 +20968,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C165980.pdf"
 			(at 367.03 231.14 0)
 			(hide yes)
 			(show_name no)
@@ -21031,7 +21140,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C852624.pdf"
 			(at 278.13 233.68 0)
 			(hide yes)
 			(show_name no)
@@ -21112,7 +21221,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://product.samsungsem.com/mlcc/CL05A475KP5NRN.do"
 			(at 116.84 189.23 0)
 			(hide yes)
 			(show_name no)
@@ -21193,7 +21302,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C60474.pdf"
 			(at 212.09 165.1 0)
 			(hide yes)
 			(show_name no)
@@ -21352,7 +21461,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C2906865.pdf"
 			(at 127 149.86 0)
 			(hide yes)
 			(show_name no)
@@ -21745,7 +21854,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://product.samsungsem.com/mlcc/CL05A475KP5NRN.do"
 			(at 107.95 189.23 0)
 			(hide yes)
 			(show_name no)
@@ -22138,7 +22247,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C165980.pdf"
 			(at 367.03 191.77 0)
 			(hide yes)
 			(show_name no)
@@ -22229,7 +22338,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C852856.pdf"
 			(at 82.55 210.82 0)
 			(hide yes)
 			(show_name no)
@@ -22623,7 +22732,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C852624.pdf"
 			(at 274.32 179.07 0)
 			(hide yes)
 			(show_name no)
@@ -22705,7 +22814,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C852624.pdf"
 			(at 330.2 166.37 0)
 			(hide yes)
 			(show_name no)
@@ -23618,7 +23727,7 @@
 				(justify left top)
 			)
 		)
-		(property "Datasheet" "https://www.hirose.com/en/product/document?clcode=CL0580-0506-9-09&productname=FH19SC-22S-0.5SH(09)&series=FH19C__FH19SC&documenttype=2DDrawing&lang=en&documentid=0000990627"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C3168185.pdf"
 			(at 293.37 219.05 0)
 			(hide yes)
 			(show_name no)
@@ -23982,7 +24091,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C1884625.pdf"
 			(at 242.57 257.81 0)
 			(hide yes)
 			(show_name no)
@@ -24291,7 +24400,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C852624.pdf"
 			(at 330.2 185.42 0)
 			(hide yes)
 			(show_name no)
@@ -24371,7 +24480,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C20345.pdf"
 			(at 97.79 182.88 0)
 			(hide yes)
 			(show_name no)
@@ -24623,7 +24732,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C165980.pdf"
 			(at 341.63 219.71 0)
 			(hide yes)
 			(show_name no)
@@ -24714,7 +24823,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C165980.pdf"
 			(at 365.76 172.72 0)
 			(hide yes)
 			(show_name no)
@@ -24807,7 +24916,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C513708.pdf"
 			(at 135.89 233.68 0)
 			(hide yes)
 			(show_name no)
@@ -24889,7 +24998,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://product.samsungsem.com/mlcc/CL10A335KP8NNN.do"
 			(at 156.21 187.96 0)
 			(hide yes)
 			(show_name no)
@@ -25216,7 +25325,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C165980.pdf"
 			(at 384.81 209.55 0)
 			(hide yes)
 			(show_name no)
@@ -25307,7 +25416,7 @@
 				(justify left top)
 			)
 		)
-		(property "Datasheet" "https://www.we-online.com/catalog/datasheet/61400416021.pdf"
+		(property "Datasheet" "https://www.we-online.com/components/products/datasheet/61400416021.pdf"
 			(at 173.99 344.78 0)
 			(hide yes)
 			(show_name no)
@@ -25461,7 +25570,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C60474.pdf"
 			(at 245.11 165.1 0)
 			(hide yes)
 			(show_name no)
@@ -25541,7 +25650,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C165980.pdf"
 			(at 320.04 191.77 0)
 			(hide yes)
 			(show_name no)
@@ -26618,7 +26727,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C165980.pdf"
 			(at 287.02 237.49 0)
 			(hide yes)
 			(show_name no)
@@ -26789,7 +26898,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C852624.pdf"
 			(at 307.34 166.37 0)
 			(hide yes)
 			(show_name no)
@@ -26945,7 +27054,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C2906865.pdf"
 			(at 137.16 252.73 0)
 			(hide yes)
 			(show_name no)
@@ -27026,7 +27135,7 @@
 				(justify left top)
 			)
 		)
-		(property "Datasheet" "http://ww1.microchip.com/downloads/en/DeviceDoc/20001749K.pdf"
+		(property "Datasheet" "https://ww1.microchip.com/downloads/en/DeviceDoc/20001749K.pdf"
 			(at 101.6 440.03 0)
 			(hide yes)
 			(show_name no)
@@ -27836,7 +27945,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C20345.pdf"
 			(at 97.79 168.91 0)
 			(hide yes)
 			(show_name no)
@@ -27995,7 +28104,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C60474.pdf"
 			(at 200.66 163.83 0)
 			(hide yes)
 			(show_name no)
@@ -28075,7 +28184,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C852624.pdf"
 			(at 351.79 234.95 0)
 			(hide yes)
 			(show_name no)
@@ -28314,7 +28423,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C513708.pdf"
 			(at 127 233.68 0)
 			(hide yes)
 			(show_name no)
@@ -28474,7 +28583,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C60474.pdf"
 			(at 179.07 163.83 0)
 			(hide yes)
 			(show_name no)
@@ -28712,7 +28821,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C852624.pdf"
 			(at 355.6 185.42 0)
 			(hide yes)
 			(show_name no)
@@ -28792,7 +28901,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C852624.pdf"
 			(at 335.28 223.52 0)
 			(hide yes)
 			(show_name no)
@@ -29028,7 +29137,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C165980.pdf"
 			(at 341.63 191.77 0)
 			(hide yes)
 			(show_name no)
@@ -29120,7 +29229,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C60474.pdf"
 			(at 124.46 189.23 0)
 			(hide yes)
 			(show_name no)
@@ -29280,7 +29389,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C852624.pdf"
 			(at 274.32 198.12 0)
 			(hide yes)
 			(show_name no)
@@ -29360,7 +29469,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.usb.org/sites/default/files/documents/usb_type-c.zip"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C2765186.pdf"
 			(at 39.37 222.25 0)
 			(hide yes)
 			(show_name no)
@@ -29479,7 +29588,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C2909316.pdf"
 			(at 153.67 212.09 0)
 			(hide yes)
 			(show_name no)
@@ -29638,7 +29747,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C60474.pdf"
 			(at 222.25 165.1 0)
 			(hide yes)
 			(show_name no)
@@ -29719,7 +29828,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C60474.pdf"
 			(at 233.68 165.1 0)
 			(hide yes)
 			(show_name no)
@@ -29799,7 +29908,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C852856.pdf"
 			(at 82.55 215.9 0)
 			(hide yes)
 			(show_name no)
@@ -30036,7 +30145,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C513708.pdf"
 			(at 144.78 233.68 0)
 			(hide yes)
 			(show_name no)
@@ -30117,7 +30226,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C384976.pdf"
 			(at 149.86 276.86 0)
 			(hide yes)
 			(show_name no)
@@ -30197,7 +30306,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C165980.pdf"
 			(at 341.63 172.72 0)
 			(hide yes)
 			(show_name no)
@@ -30524,7 +30633,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C60474.pdf"
 			(at 132.08 189.23 0)
 			(hide yes)
 			(show_name no)
@@ -30836,7 +30945,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C852624.pdf"
 			(at 241.3 233.68 0)
 			(hide yes)
 			(show_name no)
@@ -31347,7 +31456,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C60474.pdf"
 			(at 45.72 261.62 0)
 			(hide yes)
 			(show_name no)
@@ -31596,7 +31705,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://product.samsungsem.com/mlcc/CL10A106KP8NNN.do"
 			(at 77.47 261.62 0)
 			(hide yes)
 			(show_name no)

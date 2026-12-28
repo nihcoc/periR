@@ -8575,6 +8575,127 @@
 		)
 		(uuid "ea39ead3-da6f-4671-b078-9d20d5b170bf")
 	)
+	(text "REFERENCES"
+		(exclude_from_sim no)
+		(at 302 255.4 0)
+		(effects
+			(font
+				(size 1.6 1.6)
+				(thickness 0.3)
+				(bold yes)
+			)
+			(justify left)
+		)
+		(uuid "6162d209-5fe8-4e48-956a-2e4c6450593b")
+	)
+	(text "[1] DS181 Artix-7 data sheet"
+		(exclude_from_sim no)
+		(at 302 258.2 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+			(href "https://docs.amd.com/v/u/en-US/ds181_Artix_7_Data_Sheet")
+		)
+		(uuid "f8ab153c-bfea-4d7a-8749-4343fd3e76af")
+	)
+	(text "[2] UG470 Configuration (SPI flash, mode pins)"
+		(exclude_from_sim no)
+		(at 302 260.3 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+			(href "https://docs.amd.com/v/u/en-US/ug470_7Series_Config")
+		)
+		(uuid "602c73d3-37ba-4d2e-bdb7-a555f0acec42")
+	)
+	(text "[3] UG471 SelectIO (LVDS_25)"
+		(exclude_from_sim no)
+		(at 302 262.4 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+			(href "https://docs.amd.com/v/u/en-US/ug471_7Series_SelectIO")
+		)
+		(uuid "b7429de9-9ea1-49eb-ac28-b4a4b21c4ff1")
+	)
+	(text "[4] UG472 Clocking (clock-capable pins)"
+		(exclude_from_sim no)
+		(at 302 264.5 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+			(href "https://docs.amd.com/v/u/en-US/ug472_7Series_Clocking")
+		)
+		(uuid "91c7bbd7-a4d6-4bcf-8ee7-3859262c8112")
+	)
+	(text "[5] UG475 Package and pinout"
+		(exclude_from_sim no)
+		(at 302 266.6 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+			(href "https://docs.amd.com/v/u/en-US/ug475_7Series_Pkg_Pinout")
+		)
+		(uuid "ad44dc32-1925-4bfc-b9fe-949ed426f09d")
+	)
+	(text "[6] UG482 GTP transceivers (PCIe)"
+		(exclude_from_sim no)
+		(at 355 258.2 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+			(href "https://docs.amd.com/v/u/en-US/ug482_7Series_GTP_Transceivers")
+		)
+		(uuid "01a870f7-2ae6-4f22-a1cc-fbd73faa8401")
+	)
+	(text "[7] UG483 PCB design (decoupling)"
+		(exclude_from_sim no)
+		(at 355 260.3 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+			(href "https://docs.amd.com/v/u/en-US/ug483_7Series_PCB")
+		)
+		(uuid "285eb2f2-0f8b-47e0-b296-c109921edba0")
+	)
+	(text "[8] Compute Module 4 data sheet (PCIe)"
+		(exclude_from_sim no)
+		(at 355 262.4 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+			(href "https://datasheets.raspberrypi.com/cm4/cm4-datasheet.pdf")
+		)
+		(uuid "e023bc03-9fb6-4302-8b61-40133f083d37")
+	)
+	(text "[9] All AMD Artix-7 documents"
+		(exclude_from_sim no)
+		(at 355 264.5 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+			(href "https://docs.amd.com/search/all?value-filters=Document_Type_custom~%2522Data+Sheet%2522_%2522Introductory+Resources%257CSelection+Guide%2522_%2522Introductory+Resources%257CWhite+Paper%2522*Product_custom~%2522Adaptive+SoCs+%2526+FPGAs%257CFPGA%257CArtix+7%2522&content-lang=en-US")
+		)
+		(uuid "d4a7df07-a5d6-425f-b972-69cc91f25c65")
+	)
 	(text "VCCO34\n\n"
 		(exclude_from_sim no)
 		(at 228.854 214.63 0)
@@ -8667,6 +8788,7 @@
 				(size 1.27 1.27)
 				(color 0 0 0 1)
 			)
+			(href "https://docs.amd.com/v/u/en-US/ds181_Artix_7_Data_Sheet")
 		)
 		(uuid "43595eef-3913-413c-8834-170a2df5c8a4")
 	)
@@ -8718,6 +8840,7 @@
 				(size 1.27 1.27)
 				(color 0 0 0 1)
 			)
+			(href "https://docs.amd.com/v/u/en-US/ug482_7Series_GTP_Transceivers")
 		)
 		(uuid "673f369c-5f2d-44c4-afdf-94b0b41533e3")
 	)
@@ -8836,6 +8959,7 @@
 				(color 0 0 0 1)
 			)
 			(justify left)
+			(href "https://docs.amd.com/v/u/en-US/ug483_7Series_PCB")
 		)
 		(uuid "e3afc88e-cf2f-4b8c-8932-8c10e790878d")
 	)
@@ -8846,7 +8970,7 @@
 			(font
 				(size 1.27 1.27)
 			)
-			(href "https://www.lcsc.com/datasheet/C2653519.pdf")
+			(href "https://www.lcsc.com/datasheet/C598848.pdf")
 		)
 		(uuid "e9abbf40-0a08-4479-8453-8d8899789e05")
 	)
@@ -8882,27 +9006,6 @@
 			)
 		)
 		(uuid "fc95c6ab-23f2-4f80-b418-0ac85c83ac94")
-	)
-	(text_box "Reference Docs"
-		(exclude_from_sim no)
-		(at 384.81 256.54 0)
-		(size 20.32 10.16)
-		(margins 0.9525 0.9525 0.9525 0.9525)
-		(stroke
-			(width 0)
-			(type solid)
-		)
-		(fill
-			(type none)
-		)
-		(effects
-			(font
-				(size 2.54 2.54)
-			)
-			(justify left top)
-			(href "https://docs.amd.com/search/all?value-filters=Document_Type_custom~%2522Data+Sheet%2522_%2522Introductory+Resources%257CSelection+Guide%2522_%2522Introductory+Resources%257CWhite+Paper%2522*Product_custom~%2522Adaptive+SoCs+%2526+FPGAs%257CFPGA%257CArtix+7%2522&content-lang=en-US")
-		)
-		(uuid "0845bcd3-bf76-4749-8322-63fed6023729")
 	)
 	(junction
 		(at 401.32 167.64)
@@ -17705,7 +17808,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://product.samsungsem.com/mlcc/CL05A475KP5NRN.do"
 			(at 246.38 213.36 0)
 			(hide yes)
 			(show_name no)
@@ -17865,7 +17968,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C29266.pdf"
 			(at 278.13 256.54 0)
 			(hide yes)
 			(show_name no)
@@ -18257,7 +18360,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://product.samsungsem.com/mlcc/CL05A475KP5NRN.do"
 			(at 236.22 234.95 0)
 			(hide yes)
 			(show_name no)
@@ -18338,7 +18441,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C29266.pdf"
 			(at 278.13 234.95 0)
 			(hide yes)
 			(show_name no)
@@ -18652,7 +18755,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://product.samsungsem.com/mlcc/CL05A475KP5NRN.do"
 			(at 236.22 213.36 0)
 			(hide yes)
 			(show_name no)
@@ -18733,7 +18836,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C29266.pdf"
 			(at 184.15 242.57 0)
 			(hide yes)
 			(show_name no)
@@ -18893,7 +18996,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C29266.pdf"
 			(at 257.81 234.95 0)
 			(hide yes)
 			(show_name no)
@@ -19288,7 +19391,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C29266.pdf"
 			(at 278.13 213.36 0)
 			(hide yes)
 			(show_name no)
@@ -19369,7 +19472,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C29266.pdf"
 			(at 257.81 213.36 0)
 			(hide yes)
 			(show_name no)
@@ -19450,7 +19553,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://pim.murata.com/en-us/pim/details/?partNum=GRM188R60J476ME15D"
 			(at 257.81 278.13 0)
 			(hide yes)
 			(show_name no)
@@ -19531,7 +19634,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C6663208.pdf"
 			(at 142.24 220.98 0)
 			(hide yes)
 			(show_name no)
@@ -19612,7 +19715,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C29266.pdf"
 			(at 288.29 256.54 0)
 			(hide yes)
 			(show_name no)
@@ -19693,7 +19796,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C29266.pdf"
 			(at 288.29 234.95 0)
 			(hide yes)
 			(show_name no)
@@ -20241,7 +20344,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://product.samsungsem.com/mlcc/CL05A475KP5NRN.do"
 			(at 236.22 256.54 0)
 			(hide yes)
 			(show_name no)
@@ -20320,7 +20423,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://docs.amd.com/v/u/en-US/ds181_Artix_7_Data_Sheet"
 			(at 44.45 248.92 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -21927,7 +22030,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C60474.pdf"
 			(at 95.25 276.86 0)
 			(hide yes)
 			(show_name no)
@@ -22008,7 +22111,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://product.samsungsem.com/mlcc/CL05A475KP5NRN.do"
 			(at 163.83 219.71 0)
 			(hide yes)
 			(show_name no)
@@ -22244,7 +22347,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C29266.pdf"
 			(at 267.97 256.54 0)
 			(hide yes)
 			(show_name no)
@@ -22791,7 +22894,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C29266.pdf"
 			(at 267.97 213.36 0)
 			(hide yes)
 			(show_name no)
@@ -22948,7 +23051,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://docs.amd.com/v/u/en-US/ds181_Artix_7_Data_Sheet"
 			(at 373.38 175.26 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -23994,7 +24097,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://docs.amd.com/v/u/en-US/ds181_Artix_7_Data_Sheet"
 			(at 214.63 99.06 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -25041,7 +25144,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C106232.pdf"
 			(at 99.06 210.82 0)
 			(hide yes)
 			(show_name no)
@@ -25279,7 +25382,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C60474.pdf"
 			(at 279.4 165.1 0)
 			(hide yes)
 			(show_name no)
@@ -25358,7 +25461,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://docs.amd.com/v/u/en-US/ds181_Artix_7_Data_Sheet"
 			(at 83.82 102.87 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -26482,7 +26585,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://product.samsungsem.com/mlcc/CL05A475KP5NRN.do"
 			(at 173.99 219.71 0)
 			(hide yes)
 			(show_name no)
@@ -26641,7 +26744,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C60474.pdf"
 			(at 215.9 224.79 0)
 			(hide yes)
 			(show_name no)
@@ -27188,7 +27291,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://docs.amd.com/v/u/en-US/ds181_Artix_7_Data_Sheet"
 			(at 374.65 54.61 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -28234,7 +28337,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C60474.pdf"
 			(at 209.55 266.7 0)
 			(hide yes)
 			(show_name no)
@@ -28394,7 +28497,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C60474.pdf"
 			(at 199.39 266.7 0)
 			(hide yes)
 			(show_name no)
@@ -28633,7 +28736,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://pim.murata.com/en-us/pim/details/?partNum=GRM188R60J476ME15D"
 			(at 287.02 278.13 0)
 			(hide yes)
 			(show_name no)
@@ -28714,7 +28817,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C60474.pdf"
 			(at 100.33 276.86 0)
 			(hide yes)
 			(show_name no)
@@ -28951,7 +29054,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://pim.murata.com/en-us/pim/details/?partNum=GRM188R60J476ME15D"
 			(at 113.03 271.78 0)
 			(hide yes)
 			(show_name no)
@@ -29108,7 +29211,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C852624.pdf"
 			(at 228.6 182.88 0)
 			(hide yes)
 			(show_name no)
@@ -29266,7 +29369,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C29266.pdf"
 			(at 127 271.78 0)
 			(hide yes)
 			(show_name no)
@@ -29738,7 +29841,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C1884625.pdf"
 			(at 295.91 72.39 0)
 			(hide yes)
 			(show_name no)
@@ -29898,7 +30001,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://product.samsungsem.com/mlcc/CL05A475KP5NRN.do"
 			(at 246.38 256.54 0)
 			(hide yes)
 			(show_name no)
@@ -29979,7 +30082,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C29266.pdf"
 			(at 163.83 242.57 0)
 			(hide yes)
 			(show_name no)
@@ -30060,7 +30163,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://product.samsungsem.com/mlcc/CL05A475KP5NRN.do"
 			(at 204.47 280.67 0)
 			(hide yes)
 			(show_name no)
@@ -30454,7 +30557,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://product.samsungsem.com/mlcc/CL05A475KP5NRN.do"
 			(at 130.81 220.98 0)
 			(hide yes)
 			(show_name no)
@@ -30692,7 +30795,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C60474.pdf"
 			(at 156.21 273.05 0)
 			(hide yes)
 			(show_name no)
@@ -30771,7 +30874,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C852624.pdf"
 			(at 276.86 83.82 0)
 			(hide yes)
 			(show_name no)
@@ -31008,7 +31111,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C29266.pdf"
 			(at 257.81 256.54 0)
 			(hide yes)
 			(show_name no)
@@ -31089,7 +31192,7 @@
 				(justify left top)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C598848.pdf"
 			(at 311.15 316.84 0)
 			(hide yes)
 			(show_name no)
@@ -31375,7 +31478,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C852624.pdf"
 			(at 276.86 60.96 0)
 			(hide yes)
 			(show_name no)
@@ -31613,7 +31716,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C29266.pdf"
 			(at 140.97 243.84 0)
 			(hide yes)
 			(show_name no)
@@ -31694,7 +31797,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C29266.pdf"
 			(at 288.29 213.36 0)
 			(hide yes)
 			(show_name no)
@@ -31931,7 +32034,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C29266.pdf"
 			(at 130.81 243.84 0)
 			(hide yes)
 			(show_name no)
@@ -32246,7 +32349,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C29266.pdf"
 			(at 120.65 243.84 0)
 			(hide yes)
 			(show_name no)
@@ -32405,7 +32508,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C29266.pdf"
 			(at 173.99 242.57 0)
 			(hide yes)
 			(show_name no)
@@ -32486,7 +32589,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C6663208.pdf"
 			(at 185.42 219.71 0)
 			(hide yes)
 			(show_name no)
@@ -32567,7 +32670,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C60474.pdf"
 			(at 264.16 132.08 0)
 			(hide yes)
 			(show_name no)
@@ -32648,7 +32751,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://product.samsungsem.com/mlcc/CL05A475KP5NRN.do"
 			(at 210.82 238.76 0)
 			(hide yes)
 			(show_name no)
@@ -32885,7 +32988,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C60474.pdf"
 			(at 205.74 224.79 0)
 			(hide yes)
 			(show_name no)
@@ -32966,7 +33069,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C71626.pdf"
 			(at 307.34 72.39 0)
 			(hide yes)
 			(show_name no)
@@ -33047,7 +33150,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://product.samsungsem.com/mlcc/CL05A475KP5NRN.do"
 			(at 246.38 234.95 0)
 			(hide yes)
 			(show_name no)
@@ -33282,7 +33385,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://docs.amd.com/v/u/en-US/ds181_Artix_7_Data_Sheet"
 			(at 55.88 207.01 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -34326,7 +34429,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C852624.pdf"
 			(at 276.86 34.29 0)
 			(hide yes)
 			(show_name no)
@@ -34794,7 +34897,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C1884625.pdf"
 			(at 318.77 72.39 0)
 			(hide yes)
 			(show_name no)
@@ -34875,7 +34978,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C29266.pdf"
 			(at 267.97 234.95 0)
 			(hide yes)
 			(show_name no)
@@ -35112,7 +35215,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://product.samsungsem.com/mlcc/CL05A475KP5NRN.do"
 			(at 120.65 220.98 0)
 			(hide yes)
 			(show_name no)
@@ -35425,7 +35528,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C1884625.pdf"
 			(at 236.22 48.26 0)
 			(hide yes)
 			(show_name no)
@@ -35593,7 +35696,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C1884625.pdf"
 			(at 248.92 48.26 0)
 			(hide yes)
 			(show_name no)
@@ -35761,7 +35864,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C1884625.pdf"
 			(at 236.22 78.74 0)
 			(hide yes)
 			(show_name no)
@@ -35929,7 +36032,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C1884625.pdf"
 			(at 248.92 78.74 0)
 			(hide yes)
 			(show_name no)
@@ -36108,7 +36211,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://product.samsungsem.com/mlcc/CL05A475KP5NRN.do"
 			(at 243.84 109.22 0)
 			(hide yes)
 			(show_name no)

@@ -12180,6 +12180,115 @@
 		)
 		(uuid "efd94fec-b0a2-4c3d-8e6e-275d8d3f4393")
 	)
+	(text "REFERENCES"
+		(exclude_from_sim no)
+		(at 302 255.4 0)
+		(effects
+			(font
+				(size 1.6 1.6)
+				(thickness 0.3)
+				(bold yes)
+			)
+			(justify left)
+		)
+		(uuid "ffb052f3-dfdd-42e3-954d-be6b3efea55f")
+	)
+	(text "[1] FreeSRP schematic"
+		(exclude_from_sim no)
+		(at 302 258.2 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+			(href "https://github.com/myriadrf/FreeSRP/blob/master/schematics/FreeSRP.pdf")
+		)
+		(uuid "bbeee115-a01d-45c8-b048-59b66b244eb0")
+	)
+	(text "[2] AD-FMCOMMS4-EBZ schematic"
+		(exclude_from_sim no)
+		(at 302 260.3 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+			(href "https://wiki.analog.com/_media/resources/eval/user-guides/ad-fmcomms4-ebz/02_037516b_top.pdf")
+		)
+		(uuid "53ceff3b-b9bc-4856-b725-609f0dd6951e")
+	)
+	(text "[3] AD9364 design files (ADI form)"
+		(exclude_from_sim no)
+		(at 302 262.4 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+			(href "https://form.analog.com/Form_Pages/Catalina/CatalinaDesign.aspx?prodid=AD9364")
+		)
+		(uuid "b917118a-f67b-40dd-be4b-ec538f2d3c52")
+	)
+	(text "[4] Schematic review, ADI EngineerZone"
+		(exclude_from_sim no)
+		(at 302 264.5 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+			(href "https://ez.analog.com/rf/wide-band-rf-transceivers/design-support/f/q-a/601812/ad9364-artix-7-sdr-schematic-review-clocking-power-rf-front-end")
+		)
+		(uuid "72161f33-6c8a-453f-8a73-a9b9049a13a3")
+	)
+	(text "[5] AD9364 data sheet"
+		(exclude_from_sim no)
+		(at 302 266.6 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+			(href "https://www.analog.com/media/en/technical-documentation/data-sheets/AD9364.pdf")
+		)
+		(uuid "c09661f8-0b7c-4ce1-8b00-e224b87650d8")
+	)
+	(text "[6] UG-673 AD9364 reference manual"
+		(exclude_from_sim no)
+		(at 355 258.2 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+			(href "https://www.analog.com/media/cn/technical-documentation/user-guides/AD9364_Reference_Manual_UG-673.pdf")
+		)
+		(uuid "1dd556c6-f44e-48ca-8512-64d2c1c98bfe")
+	)
+	(text "[7] UG471 SelectIO (LVDS_25)"
+		(exclude_from_sim no)
+		(at 355 260.3 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+			(href "https://docs.amd.com/v/u/en-US/ug471_7Series_SelectIO")
+		)
+		(uuid "6216f189-8dd6-4090-9f89-caf6fd9fbe98")
+	)
+	(text "[8] PGA-102+ amplifier (choke, DC blocks)"
+		(exclude_from_sim no)
+		(at 355 262.4 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+			(href "https://www.minicircuits.com/pdfs/PGA-102+.pdf")
+		)
+		(uuid "88414f81-ef7b-4591-a6c4-1bcdd2bfd2b4")
+	)
 	(text "FPGA INTEFACE(LVDS_25)"
 		(exclude_from_sim no)
 		(at 342.9 18.542 0)
@@ -12205,17 +12314,6 @@
 			)
 		)
 		(uuid "23178b95-ace7-4e63-9da5-e1f20d30c0ed")
-	)
-	(text "[2]"
-		(exclude_from_sim no)
-		(at 335.534 256.794 0)
-		(effects
-			(font
-				(size 2.54 2.54)
-			)
-			(href "https://wiki.analog.com/_media/resources/eval/user-guides/ad-fmcomms4-ebz/02_037516b_top.pdf")
-		)
-		(uuid "28f81ec8-87d7-4b87-af90-2003dde5ede1")
 	)
 	(text "RECIEVER\n"
 		(exclude_from_sim no)
@@ -12243,38 +12341,6 @@
 		)
 		(uuid "8c77b324-f961-4e2a-ba5e-9a1ebb8723d8")
 	)
-	(text "References:\n"
-		(exclude_from_sim no)
-		(at 313.69 256.54 0)
-		(effects
-			(font
-				(size 2.54 2.54)
-			)
-		)
-		(uuid "b289c477-188f-45d5-a23e-6e938010a692")
-	)
-	(text "[3]"
-		(exclude_from_sim no)
-		(at 341.122 256.794 0)
-		(effects
-			(font
-				(size 2.54 2.54)
-			)
-			(href "https://form.analog.com/Form_Pages/Catalina/CatalinaDesign.aspx?prodid=AD9364")
-		)
-		(uuid "b49d02bf-6f23-484f-8ef6-0dc782718075")
-	)
-	(text "[4]"
-		(exclude_from_sim no)
-		(at 346.71 256.794 0)
-		(effects
-			(font
-				(size 2.54 2.54)
-			)
-			(href "https://ez.analog.com/rf/wide-band-rf-transceivers/design-support/f/q-a/601812/ad9364-artix-7-sdr-schematic-review-clocking-power-rf-front-end")
-		)
-		(uuid "b65b7036-324c-49c0-a9a4-1f194a24fd51")
-	)
 	(text "POWER\n"
 		(exclude_from_sim no)
 		(at 74.422 16.764 0)
@@ -12300,17 +12366,6 @@
 			)
 		)
 		(uuid "eeb0b83c-e8e8-40cb-8362-4405172b85db")
-	)
-	(text "[1]"
-		(exclude_from_sim no)
-		(at 329.946 256.794 0)
-		(effects
-			(font
-				(size 2.54 2.54)
-			)
-			(href "https://github.com/myriadrf/FreeSRP/blob/master/schematics/FreeSRP.pdf")
-		)
-		(uuid "fa0e4c4b-da49-45f3-8f76-c2c175ffb0e5")
 	)
 	(junction
 		(at 110.49 67.31)
@@ -16418,7 +16473,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C60474.pdf"
 			(at 185.42 232.41 0)
 			(hide yes)
 			(show_name no)
@@ -16655,7 +16710,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C505464.pdf"
 			(at 198.12 232.41 0)
 			(hide yes)
 			(show_name no)
@@ -16892,7 +16947,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://product.samsungsem.com/mlcc/CL10A106KP8NNN.do"
 			(at 238.76 64.77 0)
 			(hide yes)
 			(show_name no)
@@ -17128,7 +17183,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://product.samsungsem.com/mlcc/CL10A106KP8NNN.do"
 			(at 251.46 64.77 0)
 			(hide yes)
 			(show_name no)
@@ -17364,7 +17419,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C307380.pdf"
 			(at 205.74 86.36 0)
 			(hide yes)
 			(show_name no)
@@ -17601,7 +17656,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C307380.pdf"
 			(at 218.44 86.36 0)
 			(hide yes)
 			(show_name no)
@@ -17838,7 +17893,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://product.samsungsem.com/mlcc/CL05A475KP5NRN.do"
 			(at 266.7 40.64 0)
 			(hide yes)
 			(show_name no)
@@ -18310,7 +18365,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C307380.pdf"
 			(at 182.88 64.77 0)
 			(hide yes)
 			(show_name no)
@@ -19033,7 +19088,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C25120.pdf"
 			(at 120.65 116.84 0)
 			(hide yes)
 			(show_name no)
@@ -19114,7 +19169,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C307380.pdf"
 			(at 187.96 86.36 0)
 			(hide yes)
 			(show_name no)
@@ -19273,7 +19328,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://product.samsungsem.com/mlcc/CL10A106KP8NNN.do"
 			(at 215.9 64.77 0)
 			(hide yes)
 			(show_name no)
@@ -19588,7 +19643,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.analog.com/media/en/technical-documentation/data-sheets/AD9364.pdf"
 			(at 210.82 166.37 0)
 			(hide yes)
 			(show_name no)
@@ -20340,7 +20395,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C307380.pdf"
 			(at 162.56 64.77 0)
 			(hide yes)
 			(show_name no)
@@ -20420,7 +20475,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C2906901.pdf"
 			(at 35.56 50.8 0)
 			(hide yes)
 			(show_name no)
@@ -20580,7 +20635,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://pim.murata.com/asset/pim4/inductor/JELF243A-0082_PDF_INDUCTOR"
 			(at 143.51 220.98 0)
 			(hide yes)
 			(show_name no)
@@ -20739,7 +20794,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C307380.pdf"
 			(at 213.36 35.56 0)
 			(hide yes)
 			(show_name no)
@@ -20819,7 +20874,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C505464.pdf"
 			(at 135.89 207.01 0)
 			(hide yes)
 			(show_name no)
@@ -20901,7 +20956,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.minicircuits.com/pdfs/TCM1-63AX+.pdf"
 			(at 334.01 210.82 0)
 			(hide yes)
 			(show_name no)
@@ -21096,7 +21151,7 @@
 				(justify left top)
 			)
 		)
-		(property "Datasheet" "https://www.te.com/commerce/DocumentDelivery/DDEController?Action=srchrtrv&DocNm=conmhf1-smd-g-t-ds&DocType=Data%20Sheet&DocLang=English&PartCntxt=CONMHF1-SMD-G-T&DocFormat=pdf"
+		(property "Datasheet" "https://www.te.com/en/product-CONMHF1-SMD-G-T.html"
 			(at -103.48 128.27 0)
 			(hide yes)
 			(show_name no)
@@ -21398,7 +21453,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C2906865.pdf"
 			(at 151.13 161.29 0)
 			(hide yes)
 			(show_name no)
@@ -21477,7 +21532,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C29266.pdf"
 			(at 25.4 180.34 0)
 			(hide yes)
 			(show_name no)
@@ -21558,7 +21613,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C307380.pdf"
 			(at 243.84 35.56 0)
 			(hide yes)
 			(show_name no)
@@ -21639,7 +21694,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C307380.pdf"
 			(at 172.72 35.56 0)
 			(hide yes)
 			(show_name no)
@@ -21719,7 +21774,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C85837.pdf"
 			(at 186.69 261.62 0)
 			(hide yes)
 			(show_name no)
@@ -21878,7 +21933,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C307380.pdf"
 			(at 203.2 64.77 0)
 			(hide yes)
 			(show_name no)
@@ -22036,7 +22091,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C307380.pdf"
 			(at 233.68 35.56 0)
 			(hide yes)
 			(show_name no)
@@ -22115,7 +22170,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C88914.pdf"
 			(at 25.4 195.58 0)
 			(hide yes)
 			(show_name no)
@@ -22196,7 +22251,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C307380.pdf"
 			(at 193.04 35.56 0)
 			(hide yes)
 			(show_name no)
@@ -22434,7 +22489,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C60474.pdf"
 			(at 153.67 232.41 0)
 			(hide yes)
 			(show_name no)
@@ -22515,7 +22570,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.analog.com/media/en/technical-documentation/data-sheets/AD9364.pdf"
 			(at 342.9 45.72 0)
 			(hide yes)
 			(show_name no)
@@ -23269,7 +23324,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://product.samsungsem.com/mlcc/CL10A106KP8NNN.do"
 			(at 193.04 273.05 0)
 			(hide yes)
 			(show_name no)
@@ -23429,7 +23484,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://product.samsungsem.com/mlcc/CL10A106KP8NNN.do"
 			(at 181.61 273.05 0)
 			(hide yes)
 			(show_name no)
@@ -23589,7 +23644,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://pim.murata.com/asset/pim4/inductor/JELF243A-0082_PDF_INDUCTOR"
 			(at 151.13 220.98 0)
 			(hide yes)
 			(show_name no)
@@ -23747,7 +23802,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C505464.pdf"
 			(at 300.99 213.36 0)
 			(hide yes)
 			(show_name no)
@@ -23908,7 +23963,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://suddendocs.samtec.com/prints/sma-j-p-x-st-em1-mkt.pdf"
 			(at 379.73 214.63 0)
 			(hide yes)
 			(show_name no)
@@ -24046,7 +24101,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C307380.pdf"
 			(at 182.88 35.56 0)
 			(hide yes)
 			(show_name no)
@@ -24126,7 +24181,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C29266.pdf"
 			(at 25.4 50.8 0)
 			(hide yes)
 			(show_name no)
@@ -24208,7 +24263,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C513708.pdf"
 			(at 161.29 144.78 0)
 			(hide yes)
 			(show_name no)
@@ -24289,7 +24344,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.minicircuits.com/pdfs/TCM1-63AX+.pdf"
 			(at 113.03 209.55 0)
 			(hide yes)
 			(show_name no)
@@ -24737,7 +24792,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C505464.pdf"
 			(at 300.99 208.28 0)
 			(hide yes)
 			(show_name no)
@@ -24818,7 +24873,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://product.samsungsem.com/mlcc/CL10A106KP8NNN.do"
 			(at 226.06 64.77 0)
 			(hide yes)
 			(show_name no)
@@ -24899,7 +24954,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C307380.pdf"
 			(at 223.52 35.56 0)
 			(hide yes)
 			(show_name no)
@@ -24981,7 +25036,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://pim.murata.com/asset/pim4/inductor/JELF243A-0082_PDF_INDUCTOR"
 			(at 33.02 200.66 0)
 			(hide yes)
 			(show_name no)
@@ -25444,7 +25499,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.analog.com/media/en/technical-documentation/data-sheets/AD9364.pdf"
 			(at 74.93 58.42 0)
 			(hide yes)
 			(show_name no)
@@ -26119,7 +26174,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C307380.pdf"
 			(at 68.58 165.1 0)
 			(hide yes)
 			(show_name no)
@@ -26278,7 +26333,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C307380.pdf"
 			(at 259.08 129.54 0)
 			(hide yes)
 			(show_name no)
@@ -26515,7 +26570,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C307380.pdf"
 			(at 175.26 86.36 0)
 			(hide yes)
 			(show_name no)
@@ -26906,7 +26961,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C2906901.pdf"
 			(at 116.84 57.15 0)
 			(hide yes)
 			(show_name no)
@@ -27066,7 +27121,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://product.samsungsem.com/mlcc/CL10A106KP8NNN.do"
 			(at 166.37 232.41 0)
 			(hide yes)
 			(show_name no)
@@ -27147,7 +27202,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C307380.pdf"
 			(at 162.56 35.56 0)
 			(hide yes)
 			(show_name no)
@@ -27305,7 +27360,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C505464.pdf"
 			(at 135.89 212.09 0)
 			(hide yes)
 			(show_name no)
@@ -27530,7 +27585,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C307380.pdf"
 			(at 203.2 35.56 0)
 			(hide yes)
 			(show_name no)
@@ -27689,7 +27744,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C505464.pdf"
 			(at 142.24 232.41 0)
 			(hide yes)
 			(show_name no)
@@ -27768,7 +27823,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C29266.pdf"
 			(at 129.54 57.15 0)
 			(hide yes)
 			(show_name no)
@@ -27849,7 +27904,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://product.samsungsem.com/mlcc/CL05A475KP5NRN.do"
 			(at 76.2 165.1 0)
 			(hide yes)
 			(show_name no)
@@ -27928,7 +27983,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C17291088.pdf"
 			(at 25.4 187.96 0)
 			(hide yes)
 			(show_name no)
@@ -28087,7 +28142,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C307380.pdf"
 			(at 172.72 64.77 0)
 			(hide yes)
 			(show_name no)
@@ -28403,7 +28458,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C307380.pdf"
 			(at 193.04 64.77 0)
 			(hide yes)
 			(show_name no)
@@ -28484,7 +28539,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://suddendocs.samtec.com/prints/sma-j-p-x-st-em1-mkt.pdf"
 			(at 54.61 209.55 0)
 			(hide yes)
 			(show_name no)
@@ -28775,7 +28830,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C307380.pdf"
 			(at 120.65 152.4 0)
 			(hide yes)
 			(show_name no)
@@ -28894,7 +28949,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C505464.pdf"
 			(at 40.64 254.0 0)
 			(hide yes)
 			(show_name no)
@@ -28993,7 +29048,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C505464.pdf"
 			(at 86.36 254.0 0)
 			(hide yes)
 			(show_name no)
