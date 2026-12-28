@@ -2,7 +2,7 @@
 
 Status: review of the rev A design as committed in `perir-main` (`references/repositories/perir-main/HARDWARE/`, commit pinned in `references/manifest.lock.json`), done 2026-11-01. The owner has decided to revise the board (2026-11-01); this list is the input for that revision.
 
-**Method.** Every pad of `PeriSDR.kicad_pcb` (KiCad 10, 1,627 pads) was extracted with its net and pin function, and the connectivity was checked against the vendor documents in `references/docs/`: AMD UG470 (configuration), UG472 (clocking), UG482 (GTP), the package file `xc7a50tcsg325pkg.txt`; the AD9364 data sheet Rev. C, UG-672 and UG-673; the FT2232H data sheet v2.9; the CM4 data sheet. This is a **connectivity review only**: layout (impedance, length matching, decoupling placement, stack-up), RF matching and thermal design were not reviewed. Items marked *VERIFY* depend on a part data sheet that is not in `references/` (PGA-102+, TPS62130A, MT25QU128, TCM1-63AX+, ECS-TXO-32CSMV). Pad references below are `ref.pad`.
+**Method.** Every pad of `PeriSDR.kicad_pcb` (KiCad 10, 1,627 pads) was extracted with its net and pin function, and the connectivity was checked against the vendor documents in `references/docs/`: AMD UG470 (configuration), UG472 (clocking), UG482 (GTP), the package file `xc7a50tcsg325pkg.txt`; the AD9364 data sheet Rev. C, UG-672 and UG-673; the FT2232H data sheet v2.9; the CM4 data sheet. This is a **connectivity review only**: layout (impedance, length matching, decoupling placement, stack-up), RF matching and thermal design were not reviewed. Items marked *VERIFY* depend on a part data sheet that is not in `references/` (PGA-102+, TPS62130A, MT25QU128, TCM1-63AX+, ECS-TXO-32CSMV; all of these except MT25QU128 have been added since). Pad references below are `ref.pad`.
 
 **Addendum 2026-11-11.** Section 7 adds an impedance and length-matching review of the newer board file `periR - BoardFiles/PeriSDR.kicad_pcb` (saved 2026-09-26; pad-to-net identical to the `perir-main` copy) against the JLC06161H-3313A stack-up the owner has chosen (items B21-B28).
 
@@ -60,7 +60,7 @@ Status: review of the rev A design as committed in `perir-main` (`references/rep
 
 - With B1 fixed, Q18 needs no special clocking: ADI's `IBUFGDS` + `BUFG` path is used as is.
 - The microSD slot J2 is wired to the CM4 SD pins, which only works with a **CM4 Lite** (no eMMC). The owner has one; it boots from the card in J2. For that `SD_PWR_ON` needs a pull-up (CM4 data sheet section 2.11), which is R145 since PCB step 34. Setting up the card: `docs/guides/install.md`. Flashing an eMMC CM4 through `nRPIBOOT` would need the CM4 USB port in device mode, which the USB-A host port with a grounded ID pin does not provide.
-- The display is an HDMI monitor on J5 (owner 2026-12-22, Q48). Checked at `11681ca`: all four TMDS pairs with their polarity, CEC, DDC and hot-plug go straight from the CM4's HDMI0 pins to the matching connector pins; pull-ups, the hot-plug pull-down and ESD parts for the control lines are on the CM4 (data sheet pin table); 5 V comes through F1. The TMDS pairs have no ESD part, as on the Raspberry Pi 4. The DSI connector J6 stays unused.
+- The display is an HDMI monitor on J5 (owner 2026-12-22, Q48). Checked at `a60a896`: all four TMDS pairs with their polarity, CEC, DDC and hot-plug go straight from the CM4's HDMI0 pins to the matching connector pins; pull-ups, the hot-plug pull-down and ESD parts for the control lines are on the CM4 (data sheet pin table); 5 V comes through F1. The TMDS pairs have no ESD part, as on the Raspberry Pi 4. The DSI connector J6 stays unused.
 - B7 (FT2232H channel B as JTAG) would add an FPGA programming path to the USB guide (Section 23).
 
 ## 7. Impedance and length matching (JLC06161H-3313A, added 2026-11-11)
@@ -158,7 +158,7 @@ The L3 numbers assume B21 is done (GND on L4 under the bus). If L4 stays a power
 
 ## 8. Owner decisions for the rev B work (2026-11-11)
 
-Rev B is edited in `periR - BoardFiles/` (top-level `PeriSDR.kicad_*`; its own git repository, rev A baseline commit `0c27225`). KiCad 10.0.8 `kicad-cli` is used for ERC/DRC.
+Rev B is edited in `periR - BoardFiles/` (top-level `PeriSDR.kicad_*`; its own git repository, rev A baseline commit `70ef958`). KiCad 10.0.8 `kicad-cli` is used for ERC/DRC.
 
 | Item | Decision (owner) |
 |---|---|
@@ -172,22 +172,22 @@ Rev B is edited in `periR - BoardFiles/` (top-level `PeriSDR.kicad_*`; its own g
 
 Defaults taken where the owner was not asked (change on request): B3 LED topology per the CM4 data sheet; B13 `FSW` level per the TPS62130A data sheet; B10 `AUXADC` to GND; B15 `VCCBATT` to GND; B16 pull-ups on flash `RESET#` and `FCS_B`; B18 XADC `VP`/`VN` to `GNDADC`; B19 `CLK_OUT` not moved; J13 stays removed (the PCB has two SMAs); EEPROM is a 3.3 V 93LC46B-class SOIC-8 (Q1).
 
-**Status 2026-11-11 (evening).** The rev B **schematic** is done in `periR - BoardFiles/` (B1-B6, B9-B12, B14-B18, C322; B15 ties `VCCBATT` to +1V8 rather than GND; C95 joins on the TCXO side of the new series capacitor C327; B13 needs no change, the TPS62130A data sheet recommends `FSW` on `PG`). The owner then asked for `PeriSDR.kicad_pcb` to be put back to the rev A baseline, so the **PCB is rev A and does not match the rev B schematic**. The scripted PCB attempt (part placement, eFuse/USB/RF copper) is kept in the board repository history (commits `dde2ef3`..`84b5651`) and `tools/revb/`, not in the current file. The 74 pins in `fpga/constraints/perir_pins.xdc` match the rev B schematic netlist.
+**Status 2026-11-11 (evening).** The rev B **schematic** is done in `periR - BoardFiles/` (B1-B6, B9-B12, B14-B18, C322; B15 ties `VCCBATT` to +1V8 rather than GND; C95 joins on the TCXO side of the new series capacitor C327; B13 needs no change, the TPS62130A data sheet recommends `FSW` on `PG`). The owner then asked for `PeriSDR.kicad_pcb` to be put back to the rev A baseline, so the **PCB is rev A and does not match the rev B schematic**. The scripted PCB attempt (part placement, eFuse/USB/RF copper) is kept in the board repository history (commits `aaf2724`..`3ef49e0`) and `tools/revb/`, not in the current file. The 74 pins in `fpga/constraints/perir_pins.xdc` match the rev B schematic netlist.
 
-**Status 2026-12-22.** The rev B **PCB** is done (board repository commit `83e02f0`, steps 5-23) and matches the schematic. **B11 changed:** `CTRL_IN0-3` are tied to GND at the AD9364 instead of going to N2/N4/L2/P5, so the FPGA design no longer has these outputs. The remaining 70 constrained pins match the PCB pads. Matching on the PCB (track lengths): AD9364 receive pairs 31.8-35.4 mm, transmit pairs 36.2-36.4 mm, at most 0.11 mm within a pair. That is about 25 ps across the receive bus at most, far inside what the interface tuning at run time covers, so no I/O timing constraint changed.
+**Status 2026-12-22.** The rev B **PCB** is done (board repository commit `5642f14`, steps 5-23) and matches the schematic. **B11 changed:** `CTRL_IN0-3` are tied to GND at the AD9364 instead of going to N2/N4/L2/P5, so the FPGA design no longer has these outputs. The remaining 70 constrained pins match the PCB pads. Matching on the PCB (track lengths): AD9364 receive pairs 31.8-35.4 mm, transmit pairs 36.2-36.4 mm, at most 0.11 mm within a pair. That is about 25 ps across the receive bus at most, far inside what the interface tuning at run time covers, so no I/O timing constraint changed.
 
-**Update 2026-12-22, board commit `87d8639` (step 25).** `CTRL_IN2` is now routed to FPGA pin J6 (27.3 mm, 2 vias) for hybrid AGC; `CTRL_IN0`, `1` and `3` stay grounded. The FPGA design drives it, and all 71 constrained pins match the PCB pads. `docs/interface_map.md` section 8 says what happens when image and board do not match.
+**Update 2026-12-22, board commit `fd66ac0` (step 25).** `CTRL_IN2` is now routed to FPGA pin J6 (27.3 mm, 2 vias) for hybrid AGC; `CTRL_IN0`, `1` and `3` stay grounded. The FPGA design drives it, and all 71 constrained pins match the PCB pads. `docs/interface_map.md` section 8 says what happens when image and board do not match.
 
-**Update 2026-12-22, board commit `be961cb` (step 26).** All AD9364 pairs are delay matched and have no extra layer changes (2 vias per line; before, 4 on `DATA_CLK` and `RX_D0`). The FPGA ends of three pairs moved: `DATA_CLK` to R2/R1 (MRCC), `RX_D0` to P4/P3, `TX_D5` to N1/P1. The table uses the track lengths in the PCB file with the delays per mm of section 7, without vias, and the FPGA package delays from Vivado's part data. The AD9364's own package delays are not known here.
+**Update 2026-12-22, board commit `f8cff57` (step 26).** All AD9364 pairs are delay matched and have no extra layer changes (2 vias per line; before, 4 on `DATA_CLK` and `RX_D0`). The FPGA ends of three pairs moved: `DATA_CLK` to R2/R1 (MRCC), `RX_D0` to P4/P3, `TX_D5` to N1/P1. The table uses the track lengths in the PCB file with the delays per mm of section 7, without vias, and the FPGA package delays from Vivado's part data. The AD9364's own package delays are not known here.
 
 | Bus | Track lengths | Board skew between pairs | FPGA package delay | Skew between pairs, board and FPGA package | Data against its clock |
 |---|---|---|---|---|---|
-| receive (`DATA_CLK`, frame, D0-D5; L6) | 34.4-34.6 mm (31.8-35.4 at `87d8639`) | about 1 ps | 42-72 ps | 21 ps | -21 to +1 ps |
+| receive (`DATA_CLK`, frame, D0-D5; L6) | 34.4-34.6 mm (31.8-35.4 at `fd66ac0`) | about 1 ps | 42-72 ps | 21 ps | -21 to +1 ps |
 | transmit (`FB_CLK`, frame, D0-D5; L3) | 36.3-36.4 mm | about 0.4 ps | 49-79 ps | 27 ps | -16 to +12 ps |
 
 Within a pair, P and N differ by less than 0.2 ps on the board and by up to 13 ps with the FPGA package (`RX_D4`, `RX_D5`, pins that did not change). The remaining skew does not matter: at the highest rate, 122.88 MHz DDR, one bit is 4.07 ns, so 27 ps is 0.7 % of it, less than one FPGA `IDELAYE2` step (78 ps) and one AD9364 delay step (about 0.3 ns). **Nothing in the firmware uses a trace length or delay:** the XDC has no AD9364 I/O delays, and the ADI driver finds the interface delays when the RF part starts, so only the pins changed.
 
-**Update 2026-12-22, board commit `11681ca` (steps 28-34).** Compared with `be961cb`, no pad of the FPGA, the AD9364, the FT2232H, the flash or the clocks changed net, and all 71 constrained pins still match. **The firmware and the host software need no change, and `build/delay-matched-pins/` remains the image for this board.**
+**Update 2026-12-22, board commit `a60a896` (steps 28-34).** Compared with `f8cff57`, no pad of the FPGA, the AD9364, the FT2232H, the flash or the clocks changed net, and all 71 constrained pins still match. **The firmware and the host software need no change, and `build/delay-matched-pins/` remains the image for this board.**
 
 | Step | Board change | Effect on firmware and software |
 |---|---|---|
@@ -198,6 +198,21 @@ Within a pair, P and N differ by less than 0.2 ps on the board and by up to 13 p
 | 32 | shorter +1V8 link behind U2 | none; checked below |
 | 33 | `PRGM_B` straight, still P10 with R2 4.7 k to +1V8 | none: configuration from the x4 flash is unchanged |
 | 34 | R145 10 k from `SD_PWR_ON` to `+3.3V_CM4` | none in code; needed to boot a CM4 Lite from the card |
+
+**Update 2026-12-23, board commit `947b4af` (steps 35-36).** Compared pad by pad with `a60a896`: no pad on the board changed net, and all 71 constrained pins still match. **No firmware or software change; the image stays `build/delay-matched-pins/`.**
+
+| Step | Board change | Effect on firmware and software |
+|---|---|---|
+| 35 | Y4 (12 MHz, FT2232H) gets pads for its real 3.2 x 2.5 mm size; order fields of Y4 and IC3 corrected | none: same frequency, and the EEPROM type is the one the guide names (93LC46B) |
+| 36 | J9 gets pads for the USB-C connector in stock (another contact order); R27, R28 and nearby vias moved | none: D+, D-, CC and VBUS go to the same parts |
+
+**Update 2026-12-28, board commit `8955ba1` (steps 37-39).** All pad nets, tracks and vias are the same as at step 36, and all 71 constrained pins still match. **No firmware or software change; the image stays `build/delay-matched-pins/`.**
+
+| Step | Board change | Effect on firmware and software |
+|---|---|---|
+| 37 (`78c7c8e`) | open hardware logo removed from the back silkscreen | none |
+| 38 (`3b91555`) | 3D model completed, with top markings on the chips | none |
+| 39 (`8955ba1`) | datasheet links on the parts and a REFERENCES list on the FPGA, Interfaces, Transceiver and power sheets | none; the links are in the `Datasheet` field of each part, and a few parts without a link remain (for example F1 and J1) |
 
 **+1V8 link (step 32), INFERRED by calculation: sufficient.** Balls U8 (`VCCO_14`), R10 (`VCCO_0`) and J10 (`VCCADC_0`) get +1V8 from one plane via at T11 (0.2 mm drill) and 2.4 mm of 0.23 mm wide, 35 um thick front trace. U8 is one of seven `VCCO_14` balls and R10 one of two `VCCO_0` balls; the others have their own feeds.
 

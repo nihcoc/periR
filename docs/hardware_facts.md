@@ -91,7 +91,7 @@ Control and SPI (CONFIRMED-PCB). The `AD_SPI_*` nets exist only between U2 and U
 | EN_AGC | M4 (L10P) | G5 | |
 | SYNC_IN | T5 (L21N) | H5 | |
 | CLK_OUT | R5 (L21P, DQS) | J6 | AD9364 clock output into FPGA (non-clock-capable pin). |
-| CTRL_IN0-3, CTRL_OUT0-7 | not connected to the FPGA | | Rev B: CTRL_IN2 goes to FPGA J6 (board commit `87d8639`), CTRL_IN0, 1 and 3 are tied to GND at the chip. Rev A: Labels exist only on the TRX sheet (sch 15143-16415). Inputs float. The author journal (line 278) says "global bus": not supported by the netlist. |
+| CTRL_IN0-3, CTRL_OUT0-7 | not connected to the FPGA | | Rev B: CTRL_IN2 goes to FPGA J6 (board commit `fd66ac0`), CTRL_IN0, 1 and 3 are tied to GND at the chip. Rev A: Labels exist only on the TRX sheet (sch 15143-16415). Inputs float. The author journal (line 278) says "global bus": not supported by the netlist. |
 | GPO_0-3, AUXADC | NC | | AUXDAC1 goes to `Net-(U4B-AUXDAC1)`, destination not traced. |
 
 - `VDD_INTERFACE` (H12) = +2V5 (pcb:33525), same rail as FPGA VCCO_34. VDD_GPO = +1V3. CONFIRMED-PCB. Absolute maximum and LVDS level compatibility: see the "documents added" table below (AD9364 data sheet Table 11 and LVDS specifications, DS181 Table 11); the worst-case margin is open question 31.
@@ -100,7 +100,7 @@ Control and SPI (CONFIRMED-PCB). The `AD_SPI_*` nets exist only between U2 and U
 ## RF front end
 
 - RX path: SMA J14, ESD diode D5, balun T6 (TCM1-63AX+), 18 pF series caps C120/C121, AD9364 RX1A_P/N (M1/M2). TX path: AD9364 TX1A_P/N (M7/M8), 330 nH bias inductors L13/L14 from `+1V3_TX` plus 18 pF C317/C318, balun T4, amplifier U11 PGA-102+, ESD diode D12, SMA J12. Connectivity CONFIRMED-PCB; roles INFERRED from topology.
-- **Rev B at board commit `11681ca`** (values from the PCB file and `fab_revb/bom_parts.csv`): C120, C121, C317, C318 are 1 nF (`CC0201KRX7R9BB102`), so the low end of the tuning range is no longer attenuated by 18 pF; L11 (supply choke of U11, 43 nH on rev A), L13 and L14 are 330 nH `LQW18CNR33J00D`; C342 100 nF and C343 1 nF are added from `+1V3_TX` to GND at L14. The software does not use these values: its limits (70 MHz-6 GHz, gain) are those of the AD9364. The gain and level over frequency are not measured.
+- **Rev B at board commit `a60a896`** (values from the PCB file and `fab_revb/bom_parts.csv`): C120, C121, C317, C318 are 1 nF (`CC0201KRX7R9BB102`), so the low end of the tuning range is no longer attenuated by 18 pF; L11 (supply choke of U11, 43 nH on rev A), L13 and L14 are 330 nH `LQW18CNR33J00D`; C342 100 nF and C343 1 nF are added from `+1V3_TX` to GND at L14. The software does not use these values: its limits (70 MHz-6 GHz, gain) are those of the AD9364. The gain and level over frequency are not measured.
 - No RF switch IC appears in the netlist. U11 has no enable net and is fed from `+3V3_TX` (IC13, always on when +5V is present). So there is no PA enable; TXNRX and ENABLE are the only AD9364 TX/RX state controls. The page-1 notes "verify RX-TX switching" and "verify POWER LABELING" are TOP:21 and TOP:34 and remain OPEN.
 - BOM lists three SMA connectors (J12, J13, J14), the schematic and PCB have two (J12, J14).
 
@@ -141,7 +141,7 @@ Control and SPI (CONFIRMED-PCB). The `AD_SPI_*` nets exist only between U2 and U
   - Async 245 FIFO (section 3.1.4.3, Table 3.7 "Channel A and Channel B FT245 Style Asynchronous FIFO Configured Pin Descriptions"): the only signals listed are D[7:0] (ADBUS, pins 24..16), RXF# (pin 26, output), TXE# (27, output), RD# (28, input), WR# (29, input) and SIWU (30, input). "To enter this mode the external EEPROM must be set to make port A or B or both 245 mode. In this mode, data is written or read on the falling edge of the RD# or WR# signals." RXF# and TXE# are tri-stated with an internal 200 k pull-up to VCCIO during reset. SIWU: "Tie this pin to VCCIO if not used."
   - Synchronous 245 FIFO (Table 3.6, channel A only): pin 32 is `CLKOUT` (OUTPUT, 60 MHz clock driven from the chip) and pin 33 is `OE#` (INPUT). The pin-function mode table gives ACBUS5 = CLKOUT and ACBUS6 = OE# under the sync 245 FIFO mode only; the extract does not preserve the exact column alignment, so the entries for ACBUS5/6 in the Async 245 column were not read (shown as "**" in the extract). Conclusion supported by Table 3.7 and Table 3.6: ACBUS5/ACBUS6 have no defined function in Async 245 mode, and the schematic's net names `CLK` and `OE` are the synchronous-mode names. In sync mode pin 32 would be a chip output and pin 33 a chip input; in async mode their behaviour is not specified. Rule for the design: C13 (`CLK`) and B17 (`OE`) are FPGA inputs only, never driven, and not used for timing. The datasheet did not say whether those pins float, drive, or are pulled in async mode (UNCONFIRMED), so the FPGA must not rely on a level on them.
   - The FT2232H datasheet notes for async timing (setup/hold, pulse widths) were not extracted in Phase 0; Phase 4 re-read Table 4.2 with its min/max columns from the PDF (row below, `docs/fpga-design.md` section 11).
-- Crystal Y4 12 MHz with C89/C90 27 pF. RESET# pulled to +3V3 by R26 1 k. PWREN# and SUSPEND# NC. USB D+/D- to USB-C J9.
+- Crystal Y4 12 MHz with C89/C90 27 pF. Rev B from step 35 (`962f747`) has pads for the listed part, YXC `X322512MSB4SI`, 3.2 x 2.5 mm; earlier layouts had 2.0 x 1.6 mm pads. RESET# pulled to +3V3 by R26 1 k. PWREN# and SUSPEND# NC. USB D+/D- to USB-C J9; from step 36 (`947b4af`) its pads fit the Shouhan `TYPE-C 16PIN 2MD(073)`, on the same nets as before.
 - TN_167 (FIFO basics) and the D2XX guide could not be downloaded (ftdichip.com returns 403 and a Cloudflare check; not bypassed); the owner supplied them, they are in `references/docs/`.
 
 ## Clocks
@@ -171,7 +171,7 @@ A 200 MHz IDELAYCTRL reference (`DELAY_REFCLK_FREQUENCY` default 200, `axi_ad936
 
 - Sequence: +1V0, then +1V8, then {+1V2, +2V5, +3V3}. The 1.3 V rails are enabled from +1V8 and are not in this chain. AD9364 symbol has no 1.8 V supply pin.
 - PWR sheet text (sch:2522-2561) reads "3.3v AMP", "1.0V,1.8V,1.5V,2.5V,3.3V ZYNQ", "1.3V TRANSCEIVER", "5V". The "1.5V" and "ZYNQ" text is stale (no 1.5 V regulator exists; the +1V2 regulator U9 is not named). Consistent with the open "verify POWER LABELING" note.
-- 5 V input assumed from barrel jack J10 (BOM `DC-005-A200`): INFERRED. USB-C versus barrel path not traced. Destination of `1V3_PG` not traced. Sequencing, PG thresholds, current limits need TPS62130A/ADP1754 datasheets (not fetched).
+- 5 V input assumed from barrel jack J10 (BOM `DC-005-A200`): INFERRED. **Rev B: do not buy the `DC-005-A200`.** It does not fit J10 (its side pin has no hole) and is rated 3 A; `fab_revb/bom_parts.csv` (`8955ba1`) says to buy the CUI `PJ-063AH`. USB-C versus barrel path not traced. Destination of `1V3_PG` not traced. Sequencing, PG thresholds, current limits need the TPS62130A datasheet (now in `references/docs/`, not read for this) and the ADP1754 datasheet (not fetched).
 
 ## Status LEDs
 

@@ -57,7 +57,8 @@ python3 examples/gnuradio/perir_rx_fft.py
 ```
 
 `samp_rate` (plain variable, 1 MS/s), `center_freq` (QT range, 70 MHz to 6 GHz) and `rx_gain`
-(QT range, 0 to 74 dB, manual gain) are GRC variables; change `samp_rate` in GRC, or edit the
+(QT range, 0 to 74 dB, manual gain; the radio reaches 73 dB at most, less above 1.3 GHz, and
+SoapyPeriR limits higher values) are GRC variables; change `samp_rate` in GRC, or edit the
 generated script, for PCIe rates. The Soapy Custom Source uses driver `perir`, antenna `RX1A`
 (SoapyPeriR's only RX port) and analogue bandwidth = `samp_rate`; put `transport=usb`,
 `transport=pcie` or `serial=...` in its device arguments to pick a board. To regenerate the

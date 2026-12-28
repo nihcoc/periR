@@ -18,7 +18,7 @@ rev B board, which is laid out but not made yet (Q50).
 | `host/tools/`, `host/udev/` | `perir_cli.cpp`, two rules | `perir` command-line tool; udev rules for USB and `/dev/perirN` |
 | `python/` | `perir/`, `pyproject.toml` | ctypes binding, generated constants |
 | `soapy/SoapyPeriR/` | `SoapyPeriR.cpp` | SoapySDR 0.8 module, driver `perir` |
-| `software/` | `dsp/`, `core/`, `ui/` | handheld UI (Qt 5 Widgets, 720x1280 portrait) |
+| `software/` | `dsp/`, `core/`, `ui/` | handheld UI (Qt 5 Widgets; side by side on a wide HDMI monitor, stacked on a tall screen) |
 | `examples/` | GRC + Python, SoapySDR scripts, C++ client | application examples |
 | `third_party/adi-no-os/` | 26 files | unmodified ADI no-OS `2023_R2` AD9361 driver subset |
 | `docs/` | 14 documents + `guides/` | contracts, as-built notes, open questions, user guides |
@@ -26,17 +26,17 @@ rev B board, which is laid out but not made yet (Q50).
 About 17,600 lines of periR-authored source (RTL, constraints, Tcl, C/C++, Python, build files),
 without `third_party/`.
 
-## 2. Changes by phase (git history, local `main`, nothing pushed)
+## 2. Changes by phase (git history of local `main`, commit numbers since the 2026-12-25 rewrite)
 
 | Phase | Commits | What was added |
 |---|---|---|
-| 0-1 | `f744698`..`fdbdc79` | discovery, hardware facts, interface map, rev A review, the five contracts (architecture, FPGA design, register map, data formats, host API), decisions D1-D9 |
-| 2 | `acbae3e`..`e80a561` | register generator; CDC, FIFOs, SPI bridge, registers, crossbar; RX/TX paths, ADI wrapper, clocks; XDC and Tcl flow; self-review fixes |
-| 3 | `715ab4a`..`b35e6fc` | XDMA endpoint, block builder/parser, AXI-Lite CDC; kernel module and uapi; review fixes |
-| 4 | `ebbea3a`..`da95b54` | FT2232HL Async 245 bridge, USB protocol, CIC and CS8; review fixes |
-| 5 | `8b1d69b`..`0ab7c3f` | doc refresh; `libperir`, RF layer, USB and PCIe transports; Python binding; review fixes |
-| 6 | `2170dea`..`66c1674` | SoapyPeriR, `perir` tool, handheld UI, examples; review fixes |
-| 7 | `c855f2c`, `2e957e1` and the final commit | reconciliation, CM4 build option and toolchain, kernel-tree pin, module Makefile for spaces in paths, README and guides, this report |
+| 0-1 | `c423ffc`..`7c4eb73` | discovery, hardware facts, interface map, rev A review, the five contracts (architecture, FPGA design, register map, data formats, host API), decisions D1-D9 |
+| 2 | `02069b2`..`e155148` | register generator; CDC, FIFOs, SPI bridge, registers, crossbar; RX/TX paths, ADI wrapper, clocks; XDC and Tcl flow; self-review fixes |
+| 3 | `c877940`..`6e2989c` | XDMA endpoint, block builder/parser, AXI-Lite CDC; kernel module and uapi; review fixes |
+| 4 | `80848db`..`f27596c` | FT2232HL Async 245 bridge, USB protocol, CIC and CS8; review fixes |
+| 5 | `a722409`..`c994513` | doc refresh; `libperir`, RF layer, USB and PCIe transports; Python binding; review fixes |
+| 6 | `bf9cd1a`..`546460e` | SoapyPeriR, `perir` tool, handheld UI, examples; review fixes |
+| 7 | `84b59ca`, `3394e5d` and the final commit | reconciliation, CM4 build option and toolchain, kernel-tree pin, module Makefile for spaces in paths, README and guides, this report |
 
 Every phase was self-reviewed for run-time bugs and approved by the owner before the next began; Phase 7 was approved on 2026-11-08, which completes the staged plan.
 
@@ -124,22 +124,26 @@ the line says otherwise. Nothing ran on hardware.
 
 ### Changes for the rev B PCB (22 December 2026)
 
-Compared with board repository commits `83e02f0`, `87d8639`, `be961cb` and `11681ca`; details in `docs/interface_map.md` section 8.
+Compared with board repository commits `5642f14`, `fd66ac0`, `f8cff57`, `a60a896`, `947b4af` and `8955ba1`; details in `docs/interface_map.md` section 8.
 
-- **Three LVDS pairs moved at the FPGA** (PCB step 26, `be961cb`): `DATA_CLK` to R2/R1, `RX_D0` to P4/P3,
+- **Three LVDS pairs moved at the FPGA** (PCB step 26, `f8cff57`): `DATA_CLK` to R2/R1, `RX_D0` to P4/P3,
   `TX_D5` to N1/P1. Images built before this change do not fit that board, and new images do not fit
   earlier boards: a wrong image makes the FPGA and the AD9364 drive the same pair
   (`docs/interface_map.md` section 8).
-- **AD9364 `CTRL_IN2` is on FPGA pin J6** (board commit `87d8639`); `CTRL_IN0`, `1` and `3` are grounded
+- **AD9364 `CTRL_IN2` is on FPGA pin J6** (board commit `fd66ac0`); `CTRL_IN0`, `1` and `3` are grounded
   on the PCB. The FPGA makes one 4 us pulse per `AD_CTRL.GAIN_UPDATE` write.
 - **Hybrid AGC is available through `perir_gain_update`** (API 1.2): one call allows one gain change, and
-  without calls the gain does not move. Images from `b03acd2` and `79ac72c` do not have the output, and
+  without calls the gain does not move. Images from `ee7a838` and `f95df94` do not have the output, and
   libperir refuses the mode with them. Never run on hardware.
 - **FT2232H EEPROM guide**: self powered and suspend on DBUS7 low, as the VBUS sense circuit needs.
-- **PCB steps 28-34 (`11681ca`) need no firmware or software change:** no pin moved, and nothing in the
+- **PCB steps 28-34 (`a60a896`) need no firmware or software change:** no pin moved, and nothing in the
   code depends on the RF part values that changed. The image stays `build/delay-matched-pins/`. The
   guides now cover the CM4 Lite (microSD card, no eMMC) and warn that JTAG is 1.8 V only
   (`docs/board_revision_review.md` section 8).
+- **PCB steps 35-36 (`947b4af`) need no firmware or software change:** new pads for the crystal Y4 and the
+  USB-C connector J9; no pad on the board changed net.
+- **PCB steps 37-39 (`8955ba1`) need no firmware or software change:** silkscreen, 3D model, and datasheet links
+  and reference lists in the schematic; pad nets, tracks and vias are unchanged.
 - The other board changes need nothing in the firmware.
 
 Builds with these fixes (fresh directories, same commands as above):
@@ -147,10 +151,10 @@ Builds with these fixes (fresh directories, same commands as above):
 | Build | Result |
 |---|---|
 | Bitstream and flash image | exit 0; 0 critical warnings; timing met in two builds of the same RTL that differ only in the build ID: WNS +0.563 and +0.085 ns, WHS +0.033 and +0.022 ns (placement changes with every build, so the margin is small); bus skew met (3.76-4.34 ns margin); `report_cdc` critical items only the 2 inside the AMD XDMA IP, 8 FT_D CDC-1 waived; 21,015 LUTs, 26,888 FFs, 68.5 of 75 BRAM tiles |
-| Bitstream after the reset change above (`f1688a8`), three builds with different placement (default, `ExtraNetDelay_high`, `Explore`) | exit 0; 0 critical warnings; WNS +0.680, +0.416, +0.580 ns; WHS +0.036, +0.027, +0.036 ns; bus skew met; `report_cdc` critical items only the 2 inside the AMD XDMA IP; 21,001 LUTs, 68.5 of 75 BRAM tiles (default build) |
-| Bitstream and flash image for the rev B PCB (`b03acd2`: `CTRL_IN` outputs removed) | exit 0; 0 critical warnings; WNS +0.621 ns, WHS +0.034 ns; bus skew met (3.76-4.25 ns margin); `report_cdc` critical items only the 2 inside the AMD XDMA IP, 8 FT_D CDC-1 waived; 20,985 LUTs, 26,884 FFs, 68.5 of 75 BRAM tiles; all 70 placed pins match the PCB pads |
-| Bitstream and flash image with `CTRL_IN2` on J6 (`2a78941`, `build/ctrl-in2-agc/`), for board `87d8639` only (hybrid AGC) and `83e02f0`, not from PCB step 26 on | exit 0; 0 critical warnings; WNS +0.723 ns (RX FIFO into `perir_rx_block`), WHS +0.006 ns (one path in the ADI register readback; the next is +0.036); bus skew met (3.75-4.34 ns margin); `report_cdc` critical items only the 2 inside the AMD XDMA IP, 8 FT_D CDC-1 waived; 20,967 LUTs, 26,896 FFs, 68.5 of 75 BRAM tiles; all 71 placed pins match the PCB pads. Trial runs from the same synthesis: route `Explore` +0.723/+0.006, place and route `Explore` +0.476/+0.006, place `ExtraNetDelay_high` +0.397/+0.028 ns; the default run was kept |
-| Bitstream and flash image with the PCB step 26 pins (`118c9a4`, `build/delay-matched-pins/`), only for boards from `be961cb` on | exit 0; 0 critical warnings; WNS +0.401 ns (`perir_rx_block` into the XDMA core), WHS +0.025 ns (inside the XDMA core); `rf_clk` WNS +1.159 ns; `DATA_CLK` from R2/R1 (IOB_X1Y24) to BUFGCTRL_X0Y1 on the dedicated clock route, no `CLOCK_DEDICATED_ROUTE`, no clock placement DRC; bus skew met (3.84-4.24 ns margin); `report_cdc` critical items only the 2 inside the AMD XDMA IP, 8 FT_D CDC-1 waived; 21,056 LUTs, 26,895 FFs, 68.5 of 75 BRAM tiles; all 71 placed pins match the PCB pads |
+| Bitstream after the reset change above (`790d818`), three builds with different placement (default, `ExtraNetDelay_high`, `Explore`) | exit 0; 0 critical warnings; WNS +0.680, +0.416, +0.580 ns; WHS +0.036, +0.027, +0.036 ns; bus skew met; `report_cdc` critical items only the 2 inside the AMD XDMA IP; 21,001 LUTs, 68.5 of 75 BRAM tiles (default build) |
+| Bitstream and flash image for the rev B PCB (`ee7a838`: `CTRL_IN` outputs removed) | exit 0; 0 critical warnings; WNS +0.621 ns, WHS +0.034 ns; bus skew met (3.76-4.25 ns margin); `report_cdc` critical items only the 2 inside the AMD XDMA IP, 8 FT_D CDC-1 waived; 20,985 LUTs, 26,884 FFs, 68.5 of 75 BRAM tiles; all 70 placed pins match the PCB pads |
+| Bitstream and flash image with `CTRL_IN2` on J6 (`a910ca9`, recorded in the image as `2a78941`; `build/ctrl-in2-agc/`), for board `fd66ac0` only (hybrid AGC) and `5642f14`, not from PCB step 26 on | exit 0; 0 critical warnings; WNS +0.723 ns (RX FIFO into `perir_rx_block`), WHS +0.006 ns (one path in the ADI register readback; the next is +0.036); bus skew met (3.75-4.34 ns margin); `report_cdc` critical items only the 2 inside the AMD XDMA IP, 8 FT_D CDC-1 waived; 20,967 LUTs, 26,896 FFs, 68.5 of 75 BRAM tiles; all 71 placed pins match the PCB pads. Trial runs from the same synthesis: route `Explore` +0.723/+0.006, place and route `Explore` +0.476/+0.006, place `ExtraNetDelay_high` +0.397/+0.028 ns; the default run was kept |
+| Bitstream and flash image with the PCB step 26 pins (`6b7be52`, recorded in the image as `118c9a4`; `build/delay-matched-pins/`), only for boards from `f8cff57` on | exit 0; 0 critical warnings; WNS +0.401 ns (`perir_rx_block` into the XDMA core), WHS +0.025 ns (inside the XDMA core); `rf_clk` WNS +1.159 ns; `DATA_CLK` from R2/R1 (IOB_X1Y24) to BUFGCTRL_X0Y1 on the dedicated clock route, no `CLOCK_DEDICATED_ROUTE`, no clock placement DRC; bus skew met (3.84-4.24 ns margin); `report_cdc` critical items only the 2 inside the AMD XDMA IP, 8 FT_D CDC-1 waived; 21,056 LUTs, 26,895 FFs, 68.5 of 75 BRAM tiles; all 71 placed pins match the PCB pads |
 | `verilator --lint-only -Wall` of `perir_top` with everything below it (stubs for the AMD and ADI IP) | no errors; warnings only for unused ADI outputs, unconnected MMCM pins and the FIFO reset register that is used both ways on purpose |
 | `libperir` + `perir` tool for Linux, Windows and CM4 arm64; SoapyPeriR; UI; C++ example | exit 0, 0 warnings |
 | Kernel module x86_64 (6.8.0-138) and arm64 (Raspberry Pi 6.18.60, `31a348853`, full `Image modules` build) | exit 0 with `-Werror` |

@@ -26,7 +26,7 @@ Status: Phase 1 design contract, **implemented and Built** with Vivado 2023.2: A
 | TX amplifier enable (rev B) | `TX_PA_EN` (D9) | out | `LVCMOS33`, bank 15; from `AD_CTRL.TX_PA_EN`, external pull-down keeps it off before configuration |
 | AD9364 gain update (rev B) | `AD_CI2` (J6) = `CTRL_IN2` | out | `LVCMOS25`, bank 34; 4 us pulse per `AD_CTRL.GAIN_UPDATE` write, low otherwise (`perir_regs.v`) |
 
-Pins above are rev A. Rev B (`docs/board_revision_review.md` B1, Q18) moves `DATA_CLK` to a clock-capable pair. Since PCB step 26 (`be961cb`): `DATA_CLK` on R2/R1 (`IO_L13P/N_T2_MRCC_34`), `RX_D0` on P4/P3, `TX_D5` on N1/P1; the XDC follows that board (`docs/interface_map.md` section 8). All AD9364 signals stay in bank 34 (one clock region), so the receive data and its clock remain together.
+Pins above are rev A. Rev B (`docs/board_revision_review.md` B1, Q18) moves `DATA_CLK` to a clock-capable pair. Since PCB step 26 (`f8cff57`): `DATA_CLK` on R2/R1 (`IO_L13P/N_T2_MRCC_34`), `RX_D0` on P4/P3, `TX_D5` on N1/P1; the XDC follows that board (`docs/interface_map.md` section 8). All AD9364 signals stay in bank 34 (one clock region), so the receive data and its clock remain together.
 
 I/O standards are DESIGN inferred from bank voltages (UG471: `LVDS_25` requires an HR bank at 2.5 V, `DIFF_TERM` for inputs; `docs/hardware_facts.md`); the XDC is written in Phase 2.
 

@@ -5,7 +5,7 @@ the pinned ADI `axi_ad9361` sources in place, generates the AMD XDMA IP from a s
 configuration, and writes the bitstream, the SPI-flash image and reports. **Built** on Ubuntu
 22.04.5 with Vivado v2023.2 (results in `docs/final_report.md` and `docs/fpga-design.md` sections
 9-11). The design targets the rev B board (laid out, not made yet, Q50) with the pins of PCB
-step 26 and later (first at board commit `be961cb`, last checked at `11681ca`). **Check that image and board match before loading**
+step 26 and later (first at board commit `f8cff57`, last checked at `8955ba1`, step 39). **Check that image and board match before loading**
 (`docs/interface_map.md` section 8): with the wrong one the FPGA and the AD9364 drive the same LVDS pair.
 
 ## From a clean checkout

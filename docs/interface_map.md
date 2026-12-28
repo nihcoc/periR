@@ -103,14 +103,14 @@ FPGA bank 15 (+3V3) matches FT VCCIO (+3V3). Channel B is unused. FT2232H datash
 
 ## 8. Rev B pinout
 
-Sections 1-7 above describe rev A as built; this section is the pinout the FPGA design targets. The owner asked on 2026-11-07 that design work proceed as if `docs/board_revision_review.md` B1-B14 were done. **The rev B PCB exists since December 2026** (`periR - BoardFiles/`, board repository; first fitting commit `be961cb`, step 26; last checked `11681ca`, step 34). On 2026-12-22 every `PACKAGE_PIN` line of `fpga/constraints/` (71 pins) was compared with the pads of that PCB: net, P/N polarity and the pin at the other end all match, and the PCB pads agree with the schematic netlist (Q50). A bitstream built from these constraints fits only boards from step 26 on: rev A and the earlier rev B layouts have three LVDS pairs on other pins (see "Which image fits which board" below).
+Sections 1-7 above describe rev A as built; this section is the pinout the FPGA design targets. The owner asked on 2026-11-07 that design work proceed as if `docs/board_revision_review.md` B1-B14 were done. **The rev B PCB exists since December 2026** (`periR - BoardFiles/`, board repository; first fitting commit `f8cff57`, step 26; last checked `8955ba1`, step 39). On 2026-12-22 every `PACKAGE_PIN` line of `fpga/constraints/` (71 pins) was compared with the pads of that PCB: net, P/N polarity and the pin at the other end all match, and the PCB pads agree with the schematic netlist (Q50). A bitstream built from these constraints fits only boards from step 26 on: rev A and the earlier rev B layouts have three LVDS pairs on other pins (see "Which image fits which board" below).
 
 | Change | Signal | FPGA ball(s) | FPGA function | Standard | Note |
 |---|---|---|---|---|---|
 | B1 | `AD_DATA_CLK_P/N` | **R2 / R1** (P4 / P3 before step 26) | `IO_L13P/N_T2_MRCC_34` | `LVDS_25`, `DIFF_TERM TRUE` | clock-capable; ADI `IBUFGDS` + `BUFG` unchanged |
 | B1 | `AD_RX_D0_P/N` | **P4 / P3** (N1 / P1 before step 26; P4 / P3 is also the rev A pair) | `IO_L12P/N_T1_MRCC_34` | `LVDS_25`, `DIFF_TERM TRUE` | data pin, same bank and clock region as `DATA_CLK` |
 | step 26 | `AD_TX_D5_P/N` | **N1 / P1** (R2 / R1 before step 26) | `IO_L9P/N_T1_DQS_34` | `LVDS_25` out | data pin, same bank |
-| B11 | `AD_CI2` = AD9364 `CTRL_IN2` (D6) | **J6** | `IO_0_34` | `LVCMOS25` out | PCB step 25 (`87d8639`), no pull resistor. Gain-update pulse for hybrid AGC, low otherwise |
+| B11 | `AD_CI2` = AD9364 `CTRL_IN2` (D6) | **J6** | `IO_0_34` | `LVCMOS25` out | PCB step 25 (`fd66ac0`), no pull resistor. Gain-update pulse for hybrid AGC, low otherwise |
 | B11 | AD9364 `CTRL_IN0`, `1`, `3` (C5, C6, D5) | none | | | tied to GND at the AD9364, not in the FPGA design. The pins first proposed (N2, N4, L2, P5) are unconnected on the PCB |
 | B14 | `TX_PA_EN` (IC13 `EN`) | **D9** | `IO_L2P_T0_AD8P_15` | `LVCMOS33` out | active high; R141 (10 k to GND) keeps the TX amplifier off until the FPGA is configured (`PUDC_B` high disables internal pull-ups). Rerouted in PCB step 31, same pin |
 | B3 | `STAT_LED1..4` | B9, B10, A9, A10 (unchanged) | bank 15 | `LVCMOS33` out | LEDs turned round: FPGA -> resistor -> anode, cathode -> GND, so **active high** |
@@ -120,9 +120,17 @@ Unused bank-34 pins on rev B (no copper on the PCB): N2, N4, L2, P5, R6 (`IO_25_
 
 **`AD_CI2` before configuration.** `PUDC_B` is high, so J6 floats until the FPGA is configured, and the AD9364 is not held in reset then (`RESETB` has a pull-up). This does not matter: `CTRL_IN2` does nothing in the AD9364's default register state, and after configuration the FPGA drives it low and holds the AD9364 in reset until the host starts it. A `PULLDOWN` in the XDC would change nothing: it is not active before configuration, and the pin is driven afterwards.
 
-**Which image fits which board.** PCB step 26 moved three LVDS pairs, so an image fits only one of the two pinouts. **Never load an image on a board of the other pinout.** `BUILD_INFO.txt` and the `BUILD_ID` register give the firmware commit of an image; the board has no revision that software can read.
+**Which image fits which board.** PCB step 26 moved three LVDS pairs, so an image fits only one of the two pinouts. **Never load an image on a board of the other pinout.** `BUILD_INFO.txt` and the `BUILD_ID` register give the firmware commit of an image; the board has no revision that software can read. Both git histories were rewritten on 2026-12-25 (commit messages only, same files), so images built before that carry the old commit number:
 
-| Image | Rev A | Rev B up to step 25 (`83e02f0`, `87d8639`) | Rev B from step 26 (`be961cb` to `11681ca`; also the drafts `7186f02`, `22f35ef`) |
+| Image | Commit number in the image | Same source in the current history |
+|---|---|---|
+| `build/delay-matched-pins/` | `118c9a4` (`BUILD_ID` 0x118c9a40) | `6b7be52` |
+| `build/ctrl-in2-agc/` | `2a78941` (`BUILD_ID` 0x2a789412) | `a910ca9` |
+| `build/board-rev-b-sync/` | `b03acd2` (`BUILD_ID` 0xb03acd27) | `ee7a838` |
+
+Which image fits which board:
+
+| Image | Rev A | Rev B up to step 25 (`5642f14`, `fd66ac0`) | Rev B from step 26 (`f8cff57` to `8955ba1`; also the drafts `7f3f803`, `92d225c`) |
 |---|---|---|---|
 | built from `delay-matched-pins` or later | **no** (N1/P1 driven from both ends) | **no** (N1/P1 driven from both ends) | **yes** |
 | older rev B images, up to and including `build/ctrl-in2-agc/` | no (its `DATA_CLK` and `RX_D0` are swapped; no pin driven from both ends) | yes | **no** (R2/R1 driven from both ends) |
@@ -138,9 +146,9 @@ In both cases one LVDS pair has two outputs against each other. The FPGA side dr
 
 | Image | Board | Result |
 |---|---|---|
-| with `CAPS.GAIN_UPDATE` | from `87d8639` on | hybrid AGC as designed |
-| `build/ctrl-in2-agc/` | `83e02f0` (J6 open, `CTRL_IN2` grounded) | no conflict on any pin; hybrid AGC is accepted but the gain never moves. The software cannot detect this |
-| older (`79ac72c`, `b03acd2`) | `87d8639` | J6 is an unused pin, which Vivado's default setting pulls down weakly, so `CTRL_IN2` stays low; hybrid AGC is refused (`PERIR_E_UNSUPPORTED`) |
+| with `CAPS.GAIN_UPDATE` | from `fd66ac0` on | hybrid AGC as designed |
+| `build/ctrl-in2-agc/` | `5642f14` (J6 open, `CTRL_IN2` grounded) | no conflict on any pin; hybrid AGC is accepted but the gain never moves. The software cannot detect this |
+| older (`f95df94`, `ee7a838`) | `fd66ac0` | J6 is an unused pin, which Vivado's default setting pulls down weakly, so `CTRL_IN2` stays low; hybrid AGC is refused (`PERIR_E_UNSUPPORTED`) |
 
 Rev B changes with **no FPGA pin impact**: B2 (FT2232H TEST to GND), B4 (QSPI D02/D03 pull-ups), B5 (TX amplifier DC blocking), B6 (TCXO AC coupling), B7 (FT2232H channel B as FPGA JTAG: uses the dedicated JTAG pins, adds an FPGA programming path for the USB guide and a channel-B EEPROM setting), B8 (standard JTAG header), B10 (AUXADC to GND), B12 (input protection), B13 (FSW fixed). B15-B20 are minor and are assumed done where they are board-only; B19 (`CLK_OUT` to a clock-capable pin) is **not** assumed, because the design does not use `CLK_OUT` as a clock.
 
