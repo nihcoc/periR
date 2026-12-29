@@ -23,8 +23,8 @@ Artix-7 FPGA · AD9364 transceiver · Raspberry Pi Compute Module 4
 > I use AI in this project, mainly [Claude](https://claude.com/claude-code) by Anthropic.
 >
 > - **Rev A hardware ([earlier files](https://github.com/nihcoc/periR/tree/efbe96b/HARDWARE)):** the schematics and PCB layout are my own work. I used AI to find datasheets and reference designs, help choose parts and clear up concepts, as noted in my [hardware journal](perir-journal.md).
-> - **Rev B hardware (current files):** Claude reviewed my rev A design, then made the schematic and PCB layout changes at my direction.
-> - **Firmware and software:** Claude wrote most of the FPGA design, the CM4 PCIe driver, the host library and apps, and their documentation, building on existing Analog Devices and AMD code. I made the design decisions and approved each phase. (I haven't verified any of the code as of December 2026. Consider it as a placeholder for now.)
+> - **Rev B hardware (current files):** I revised and took advise from claude about my rev A design, then it made the schematic and PCB layout changes at my direction.
+> - **Firmware and software:** Claude wrote most of the FPGA design, the CM4 PCIe driver, the host library and apps, and their documentation, building on existing Analog Devices and AMD code. I made the design decisions and approved each phase. (I haven't verified any of the code as of December 2026.)
 
 ## About
 
